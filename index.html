@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2f5d50">
+<meta name="theme-color" content="#1d5ea8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nasz dom">
 <title>Nasz dom</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏡</text></svg>">
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2a27;--muted:#6b7672;--line:#e6e2d9;--green:#2f5d50;--green-soft:#e3efe9;
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2a27;--muted:#6b7672;--line:#e6e2d9;--green:#1d5ea8;--green-soft:#e2edf9;
 --red:#c0392b;--red-soft:#fbe7e4;--amber:#d98e04;--r:14px;--m:#d0558f;--i:#3b7dd8;--o:#3aa76d}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -86,6 +86,21 @@ nav button.on{color:var(--green);font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
 .info{background:var(--bg);border-radius:10px;padding:10px;margin:6px 0;font-size:14px}
+.t3{width:100%;border-collapse:collapse;font-size:14px}
+.t3 th{font-size:12px;color:var(--muted);font-weight:600;text-align:right;padding:4px 4px;border-bottom:1px solid var(--line)}
+.t3 th:first-child,.t3 td:first-child{text-align:left}
+.t3 td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.t3 tr.g td{font-weight:700;cursor:pointer}
+.t3 tr.sub td{font-size:13px;color:#444}
+.t3 tr.sub td:first-child{padding-left:16px}
+.t3 tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.mp{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.mp select{flex:1;font-weight:700;text-align:center}
+.mp button{background:var(--card);border:1px solid var(--line);border-radius:10px;min-width:40px;height:40px;font-size:16px}
+.imp td select{min-width:130px;font-size:13px;padding:6px}
+.monthrow{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:4px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:14px;text-align:right;cursor:pointer}
+.monthrow>:first-child{text-align:left;font-weight:600}
+.monthrow.h{font-size:12px;color:var(--muted);cursor:default}
 </style>
 </head>
 <body>
@@ -101,7 +116,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, addDoc, deleteDoc, updateDoc, query, where, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const WERSJA="2.0";
+const WERSJA="3.0";
 const firebaseConfig={apiKey:"AIzaSyCRk-tB5W1NaDHa_5vAj6-w5KKvCTCGrZ8",authDomain:"nasz-dom-44207.firebaseapp.com",projectId:"nasz-dom-44207",
   storageBucket:"nasz-dom-44207.firebasestorage.app",messagingSenderId:"980889237360",appId:"1:980889237360:web:277a19127637b838c681b5"};
 const DOMOWNICY={"moniczka199030@gmail.com":{imie:"Monika",kod:"M",jezyk:"pl"},"sobolila582@gmail.com":{imie:"Illia",kod:"I",jezyk:"ru"}};
@@ -129,7 +144,7 @@ const TX={
   important:"Ważny dzień (nie jest wolny)",nothing:"Nic nie zaplanowane.",today:"dziś",tomorrow:"jutro",inDays:"za {n} dni",
   both:"Oboje",shopEmpty:"Lista jest pusta.",shopAdd:"Dopisz (np. mleko)",removeBought:"Usuń kupione",shopList:"Lista zakupów",
   confirmDel:"Usunąć?",enterAmount:"Wpisz kwotę.",enterNameDate:"Wpisz nazwę i datę.",addedBy:"dodał(a)",version:"wersja",
-  monthPlanTitle:"Plan na miesiąc",gotowkaNote:"z gotówki Illii",zostajeNote:"przychody minus wszystkie zaplanowane wydatki"},
+  monthPlanTitle:"Plan na miesiąc",gotowkaNote:"z gotówki Illii",zostajeNote:"przychody minus wszystkie zaplanowane wydatki",nowBtn:"Dziś",category:"Kategoria",summary:"Plan i wydatki",tapGroup:"Kliknij grupę, żeby zobaczyć szczegóły.",where:"Gdzie",yearGoal:"Cel roczny",saved:"Zebrane",cash:"Gotówka",addGoal:"+ cel",imports:"Wyciągi",impTitle:"Wczytaj wyciąg z banku",impInfo:"Wybierz pliki z banku: ING i VeloBank (CSV), CA24 i Millennium (PDF). Możesz kilka naraz. Pliki są czytane tylko na tym urządzeniu – do bazy trafiają tylko data, kwota, opis i kategoria.",impChoose:"Wybierz pliki",impNone:"Brak wydatków do zaimportowania w tych plikach.",impSkip:"— pomiń —",impSave:"Zapisz zaznaczone wydatki",impStatusT:"przelew własny",impStatusL:"zapamiętane",impStatusA:"automatycznie",impStatusQ:"do przypisania",impDone:"Zapisano {n} wydatków.",impReading:"Czytam pliki…",impSkipped:"Pominięto {n} wpływów (przychody, zwroty, przelewy od siebie).",impUnknown:"Nie rozpoznano formatu pliku: {f}",fullTable:"Pełna tabela",compact:"Widok na telefon",tapMonth:"Kliknij miesiąc, żeby zobaczyć szczegóły.",name2:"Nazwa",left2:"Zostało",editDebts:"Zmień zobowiązania"},
  ru:{logout:"Выйти",login:"Войти через Google",welcome:"Добро пожаловать в «Наш дом»",loginInfo:"Войдите через аккаунт Google.",noAccess:"Нет доступа",
   tStart:"Главная",tFin:"Финансы",tCal:"Календарь",tShop:"Покупки",howWeStand:"Как у нас дела?",onAccounts:"На счетах и наличными",
   thisMonth:"Этот месяц",income:"Доходы",expenses:"Расходы",left:"Остаётся",planned:"План",spent:"Потрачено",debts:"Кредиты и обязательства",
@@ -147,7 +162,7 @@ const TX={
   important:"Важный день (не выходной)",nothing:"Ничего не запланировано.",today:"сегодня",tomorrow:"завтра",inDays:"через {n} дн.",
   both:"Оба",shopEmpty:"Список пуст.",shopAdd:"Добавить (напр. молоко)",removeBought:"Удалить купленное",shopList:"Список покупок",
   confirmDel:"Удалить?",enterAmount:"Введите сумму.",enterNameDate:"Введите название и дату.",addedBy:"добавил(а)",version:"версия",
-  monthPlanTitle:"План на месяц",gotowkaNote:"из наличных Ильи",zostajeNote:"доходы минус все запланированные расходы"}
+  monthPlanTitle:"План на месяц",gotowkaNote:"из наличных Ильи",zostajeNote:"доходы минус все запланированные расходы",nowBtn:"Сегодня",category:"Категория",summary:"План и расходы",tapGroup:"Нажмите на группу, чтобы увидеть подробности.",where:"Где",yearGoal:"Цель на год",saved:"Собрано",cash:"Наличные",addGoal:"+ цель",imports:"Выписки",impTitle:"Загрузить выписку из банка",impInfo:"Выберите файлы из банка: ING и VeloBank (CSV), CA24 и Millennium (PDF). Можно несколько сразу. Файлы читаются только на этом устройстве – в базу попадают только дата, сумма, описание и категория.",impChoose:"Выбрать файлы",impNone:"В этих файлах нет расходов для импорта.",impSkip:"— пропустить —",impSave:"Сохранить отмеченные расходы",impStatusT:"свой перевод",impStatusL:"запомнено",impStatusA:"автоматически",impStatusQ:"нужно выбрать",impDone:"Сохранено расходов: {n}.",impReading:"Читаю файлы…",impSkipped:"Пропущено поступлений: {n} (доходы, возвраты, свои переводы).",impUnknown:"Неизвестный формат файла: {f}",fullTable:"Полная таблица",compact:"Вид для телефона",tapMonth:"Нажмите на месяц, чтобы увидеть подробности.",name2:"Название",left2:"Осталось",editDebts:"Изменить обязательства"}
 };
 let LANG=localStorage.getItem("lang")||"pl";
 const t=(k,v={})=>(TX[LANG][k]||TX.pl[k]||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]);
@@ -218,10 +233,90 @@ function sklepy(d){ // zwraca {txt,cls}
  return null;
 }
 
+
+function plNum(s){s=String(s).trim();let neg=false;if(s.endsWith("-")){neg=true;s=s.slice(0,-1)}if(s.startsWith("-")){neg=true;s=s.slice(1)}
+ s=s.replace(/[\s\u00a0]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",",".");const n=parseFloat(s);return isNaN(n)?0:(neg?-n:n)}
+async function pdfLines(pdfjs,data){
+ const doc=await pdfjs.getDocument({data}).promise;const out=[];
+ for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p);const tc=await pg.getTextContent();
+  const rows=[];tc.items.forEach(it=>{if(!it.str.trim())return;const y=Math.round(it.transform[5]);const x=it.transform[4];
+   let r=rows.find(r=>Math.abs(r.y-y)<=2);if(!r){r={y,it:[]};rows.push(r)}r.it.push({x,s:it.str})});
+  rows.sort((a,b)=>b.y-a.y).forEach(r=>out.push(r.it.sort((a,b)=>a.x-b.x).map(i=>i.s).join(" ").replace(/\s+/g," ").trim()))}
+ return out}
+function parseCA24(L){
+ const tx=[];let cur=null;const AM="(-?\\d{1,3}(?:[ \\u00a0]\\d{3})*,\\d{2})";
+ const re=new RegExp("^(\\d{4}-\\d{2}-\\d{2}) Opis operacji: (.*?) "+AM+" "+AM+"$");
+ for(const l of L){const m=l.match(re);
+  if(m){cur={bank:"CA24",data:m[1],typ:m[2],kwota:plNum(m[3]),opis:"",tytul:"",kontr:""};tx.push(cur);continue}
+  if(!cur)continue;
+  let mm;if(mm=l.match(/^Miejsce transakcji: (.*?)( Data transakcji:.*)?$/))cur.opis=mm[1];
+  else if(mm=l.match(/^Tytuł operacji: (.*)$/))cur.tytul=mm[1];
+  else if(mm=l.match(/^Odbiorca: (.*)$/))cur.kontr=cur.kontr||mm[1];
+  else if(/^(SALDO KOŃCOWE|DOKUMENT SPORZĄDZONY)/.test(l))cur=null}
+ return tx.map(t=>({...t,opis:t.opis||[t.typ,t.tytul,t.kontr].filter(Boolean).join(" · ")}))}
+function parseMillennium(L){
+ const tx=[];let cur=null;const re=/^(\d{4}-\d{2}-\d{2}) (\d{4}-\d{2}-\d{2}) (.+?) ([\d.]+,\d{2}-?) ([\d.]+,\d{2}-?)$/;
+ for(const l of L){const m=l.match(re);
+  if(m){cur={bank:"Millennium",data:m[1],typ:m[3],kwota:plNum(m[4]),extra:[]};tx.push(cur);continue}
+  if(!cur)continue;
+  if(/^(SUMA |SALDO |www\.bankmillennium|strona |DATA|KSIĘG|WAL\. OPIS|RACHUNKI BIEŻĄCE|Informujemy)/.test(l)){if(/^(SUMA |RACHUNKI|Informujemy)/.test(l))cur=null;continue}
+  if(/^(Karta:|Dnia:|Kwota transakcji:|ZLECENIODAWCA:|DATA NADANIA:|Na nr tel)/.test(l))continue;
+  cur.extra.push(l)}
+ return tx.map(t=>{const ex=t.extra.filter(x=>!/^(Z R-ku|Na R-k):/.test(x));const rk=t.extra.find(x=>/^(Z R-ku|Na R-k):/.test(x));
+  return{bank:t.bank,data:t.data,typ:t.typ,kwota:t.kwota,opis:(ex.slice(0,2).join(" · ")||t.typ),kontr:ex[0]||""}})}
+function splitCsv(line,sep){const out=[];let cur="",q=false;for(let i=0;i<line.length;i++){const c=line[i];
+ if(c==='"'){if(q&&line[i+1]==='"'){cur+='"';i++}else q=!q}else if(c===sep&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out.map(s=>s.trim())}
+function parseING(text){
+ const L=text.split(/\r?\n/);const h=L.findIndex(l=>l.startsWith('"Data transakcji"'));if(h<0)return[];const tx=[];
+ for(const l of L.slice(h+1)){const c=splitCsv(l,";");if(!/^\d{4}-\d{2}-\d{2}$/.test(c[0]||""))continue;if(!c[8])continue; // blokady pomijamy
+  tx.push({bank:"ING",data:c[0],typ:(c[6]||"").trim(),kwota:plNum(c[8]),opis:(c[2]||"").replace(/\s+/g," ").trim(),tytul:(c[3]||"").replace(/\s+/g," ").trim(),kontr:(c[2]||"").trim()})}
+ return tx.map(t=>({...t,opis:/Przelew|PRZELEW/.test(t.typ)||!t.opis?[t.opis,t.tytul].filter(Boolean).join(" · "):t.opis}))}
+function parseVelo(text){
+ const L=text.split(/\r?\n/);const h=L.findIndex(l=>l.startsWith("Data księgowania"));if(h<0)return[];const tx=[];
+ for(const l of L.slice(h+1)){const c=splitCsv(l,",");if(!/^\d{4}-\d{2}-\d{2}$/.test(c[1]||""))continue;
+  let op=(c[5]||"").split("|")[0];if(/VeloBank/i.test(op)){const m=(c[7]||"").match(/PLN w ([^,]+)/)||(c[7]||"").match(/^([^,]+),/);op=m?m[1]:op}
+  tx.push({bank:"VeloBank",data:c[1],typ:c[2],kwota:plNum(c[3]),opis:[op,/Przelew/.test(c[2])?c[7]:""].filter(Boolean).join(" · "),tytul:c[7]||"",kontr:c[5]||""})}
+ return tx}
+
+// ================= wyciągi: reguły =================
+const REGULY=[
+ [/WŁASN|WLASN|PRZELEW WŁASNY|WPŁATOMAT|SPŁATA KARTY|SPLATA KARTY|SPŁATA ZADŁUŻENIA KARTY|KREDYTU NR 107638|OSZCZĘDNOŚCI$/i,"__T"],
+ [/ALIOR BANK BLIK/i,"sta_rata346z"],[/SPŁATA RATY KREDYTU|^CA24 · SPLATA/i,"sta_rata129z"],
+ [/TAURON/i,"sta_prad"],[/24\.PLAY\.PL/i,"sta_internettv"],[/DOLADOWANIA\.PLAY/i,"sta_telefonmoj"],[/PREMIUMMOBILE/i,"sta_telefonmeza"],
+ [/FITNESS|XTREME FIT/i,"sta_siownia"],[/CDA PL/i,"sta_cda"],[/PLAYSTATION/i,"sta_playstation"],[/NETFLIX/i,"sta_netflix"],[/DISNEY/i,"sta_disney"],
+ [/HBO|MAX\.COM/i,"sta_hbo"],[/AMAZON|PRIME VIDEO/i,"sta_prime"],[/FITATU/i,"sta_fitatu"],[/FUNDACJ/i,"sta_fundacje"],
+ [/APTEKA|DOZ |ZIKO|LEKOSFERA/i,"zdr_leki"],[/SZPITAL|LUX ?MED|MEDICOVER|PRZYCHODNIA|ENEL-MED/i,"zdr_wizytylekarskie"],
+ [/ORLEN|SHELL|BP-|MOYA|CIRCLE K|LOTOS|AMIC|STACJA PALIW/i,"zmi_paliwo"],
+ [/MAXI ZOO|ZOOPLUS|KAKADU|WETERYNAR/i,"zmi_zwierzetakarmawetery"],
+ [/ROSSMANN|HEBE|TEDI|PEPCO/i,"zmi_chemia"],
+ [/BIEDRONKA|DINO |LIDL|KAUFLAND|ALDI|STOKROTKA|AUCHAN|ZABKA|ŻABKA|NETTO|CARREFOUR|LEWIATAN|POLOMARKET|PIEKARNIA|DOLNICKI|INTERMARCHE|MIĘSNY/i,"zmi_jedzenie"],
+ [/KFC|MCDONALD|KEBAB|PIZZ|BURGER|RESTAURAC|SUSHI|NALEŚNIK/i,"oso_restauracje"],
+ [/DEICHMANN|CCC|SINSAY|RESERVED|HOUSE |CROPP|H&M|ZALANDO/i,"oso_ubraniaibuty"],
+ [/TABAK|INMEDIO|RUCH /i,"oso_veloneo"],[/ILLIA SOBOL|ILLLIA|^ILLIA/i,"oso_drobnewydatkimeza"],
+ [/KOKONKI|REKODZIEL|EMPIK/i,"oso_hobbydekoracje"]];
+const kluczOp=o=>String(o||"").toUpperCase().replace(/[^A-ZĄĆĘŁŃÓŚŹŻ ]/g," ").split(/\s+/).filter(w=>w.length>=3&&!["POL","PLN","SKLEP"].includes(w)).slice(0,2).join(" ");
+function kategoria(tx){
+ const txt=(tx.opis+" "+(tx.tytul||"")+" "+(tx.kontr||"")).toUpperCase();
+ const k=kluczOp(tx.opis);if(k&&S.reguly[k]!==undefined)return{pid:S.reguly[k],st:"L"};
+ for(const[re,pid]of REGULY){if(re.test(txt))return pid==="__T"?{pid:"",st:"T"}:{pid,st:"A"}}
+ if(/DYLONG MONIKA|MONIKA DYLONG/i.test(txt)&&!/RATY KREDYTU/i.test(txt))return{pid:"",st:"T"};
+ return{pid:"",st:"Q"}}
+function hashId(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+let PDFJS=null;
+async function czytajPlik(f){
+ const buf=await f.arrayBuffer();
+ if(/\.pdf$/i.test(f.name)||new TextDecoder().decode(buf.slice(0,5))==="%PDF-"){
+  if(!PDFJS){PDFJS=await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs");PDFJS.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.mjs"}
+  const L=await pdfLines(PDFJS,new Uint8Array(buf));const all=L.join("\n");
+  if(/Credit Agricole/i.test(all))return parseCA24(L);if(/millennium/i.test(all))return parseMillennium(L);return null}
+ let txt=new TextDecoder("utf-8").decode(buf);if(txt.includes("\uFFFD"))txt=new TextDecoder("windows-1250").decode(buf);
+ if(/Data księgowania,Data operacji/.test(txt))return parseVelo(txt);
+ if(/"Data transakcji"/.test(txt))return parseING(txt);return null}
+
 // ================= stan =================
 const S={user:null,tab:"start",fin:"plan",miesiac:dzisM(),rok:new Date().getFullYear(),
  plan:{},ust:{konta:[],cele:[]},zob:[],salda:{},wydatki:[],wydRok:[],zakupy:[],wydarzenia:[],
- edit:{},formWyd:false,calM:dzisM(),calSel:iso(new Date())};
+ edit:{},formWyd:false,calM:dzisM(),calSel:iso(new Date()),imp:[],impInfo:"",reguly:{},rokFull:false};
 let unsubs=[],unsubW=null,unsubWR=null;
 
 function dzisM(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
@@ -281,6 +376,7 @@ async function seed(){
 function sub(){
  unsubs.push(onSnapshot(doc(db,"dom","ustawienia"),s=>{S.ust=s.data()||{konta:[],cele:[]};render()}));
  unsubs.push(onSnapshot(doc(db,"dom","zobowiazania"),s=>{S.zob=s.data()?.lista||[];render()}));
+ unsubs.push(onSnapshot(doc(db,"dom","reguly"),s=>{S.reguly=s.data()?.map||{}}));
  unsubs.push(onSnapshot(collection(db,"plan"),s=>{S.plan={};s.docs.forEach(d=>S.plan[d.id]=d.data());render()}));
  unsubs.push(onSnapshot(collection(db,"salda"),s=>{S.salda={};s.docs.forEach(d=>S.salda[d.id]=d.data());render()}));
  unsubs.push(onSnapshot(collection(db,"zakupy"),s=>{S.zakupy=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
@@ -300,7 +396,7 @@ function render(){
  if(!S.user||!DOMOWNICY[S.user.email])return;
  const key=el=>el.id||[...el.attributes].filter(a=>a.name.startsWith("data-")).map(a=>a.name+"="+a.value).join("&");
  const keep={};let fok=null;
- $app.querySelectorAll("input,select,textarea").forEach(el=>{if(el.type!=="checkbox"||el.id)keep[key(el)]=el.type==="checkbox"?el.checked:el.value});
+ $app.querySelectorAll("input,select,textarea").forEach(el=>{if(el.dataset.nokeep!==undefined||el.type==="file")return;if(el.type!=="checkbox"||el.id)keep[key(el)]=el.type==="checkbox"?el.checked:el.value});
  if(document.activeElement&&$app.contains(document.activeElement))fok=key(document.activeElement);
  const v={start,finanse,kalendarz,zakupy}[S.tab];$app.innerHTML=v();
  $app.querySelectorAll("input,select,textarea").forEach(el=>{const k=key(el);if(!(k in keep))return;
@@ -321,36 +417,55 @@ function ostatnieSalda(){const k=Object.keys(S.salda).filter(x=>Object.keys(S.sa
 const sumSald=m=>sum(Object.values(S.salda[m]?.wartosci||{}));
 
 // ================= START =================
+function mp(){
+ const y=+S.miesiac.slice(0,4);const opts=[];for(let yy=y-1;yy<=y+1;yy++)for(let m=1;m<=12;m++){const k=yy+"-"+String(m).padStart(2,"0");opts.push(`<option value="${k}" ${k===S.miesiac?"selected":""}>${mName(k)}</option>`)}
+ return `<div class="mp"><button data-act="mies" data-d="-1">‹</button><select data-nokeep data-mp="1">${opts.join("")}</select><button data-act="mies" data-d="1">›</button><button data-act="mDzis" style="padding:0 10px;font-size:14px">${t("nowBtn")}</button></div>`}
+function podsumowanieHTML(m){
+ const pm=planM(m);const wyd={},wydG={};S.wydRok.filter(w=>w.miesiac===m).forEach(w=>{wyd[w.pozycjaId]=(wyd[w.pozycjaId]||0)+num(w.kwota);wydG[w.grupa]=(wydG[w.grupa]||0)+num(w.kwota)});
+ const wydTot=sum(Object.values(wyd));
+ const rows=GRUPY.map(g=>{const p=pm.poz.filter(x=>x.grupa===g.id);const ps=sum(p.map(x=>x.kw));const ws=wydG[g.id]||0;if(!ps&&!ws)return"";
+  const open=S.edit["g_"+g.id];
+  const sub=open?p.filter(x=>x.kw||wyd[x.id]).map(x=>`<tr class="sub"><td>${esc(x.nazwa)}</td><td>${zl(x.kw)}</td><td class="${(wyd[x.id]||0)>x.kw&&x.kw>0?"neg":""}">${wyd[x.id]?zl(wyd[x.id]):"–"}</td></tr>`).join(""):"";
+  return `<tr class="g" data-act="tog" data-k="g_${g.id}"><td><span style="color:${g.kolor}">■</span> ${esc(g[LANG])} <span class="muted">${open?"▾":"▸"}</span></td><td>${zl(ps)}</td><td class="${ws>ps&&ps>0?"neg":""}">${ws?zl(ws):"–"}</td></tr>${sub}`}).join("");
+ return `<table class="t3"><tr><th>${t("category")}</th><th>${t("planned")}</th><th>${t("spent")}</th></tr>
+  <tr class="g"><td><span style="color:var(--green)">■</span> ${t("income")}</td><td>${zl(pm.P)}</td><td></td></tr>${rows}
+  <tr class="tot"><td>${t("expenses")}</td><td>${zl(pm.W)}</td><td>${wydTot?zl(wydTot):"–"}</td></tr>
+  <tr class="tot" style="border-top:none"><td>${t("left")}</td><td class="${pm.P-pm.W<0?"neg":"pos"}">${zl(pm.P-pm.W)}</td><td class="${wydTot&&pm.P-wydTot<0?"neg":""}">${wydTot?zl(pm.P-wydTot):"–"}</td></tr></table>
+  <p class="muted" style="margin:6px 0 0">${t("tapGroup")}</p>`}
+function zobTabela(){
+ const L=S.zob.map(z=>({...z,...zobInfo(z)}));
+ return `<table class="t3"><tr><th>${t("name2")}</th><th>${t("rata")}</th><th>${t("left2")}</th><th>${t("debtLeft")}</th><th>${t("end")}</th></tr>
+ ${L.map(z=>`<tr><td>${esc(z.nazwa)}${z.koniec?`<div class="bar"><i style="width:${z.proc}%"></i></div>`:""}</td><td>${zl(z.rata)}</td><td>${z.koniec?z.pozostalo+(num(z.wszystkich)?"/"+num(z.wszystkich):""):"–"}</td><td>${z.koniec?zl(z.kwota):"–"}</td><td>${z.koniec?mName(z.koniec,true):t("noEnd")}</td></tr>`).join("")}
+ <tr class="tot"><td>${t("total")}</td><td>${zl(sum(L.filter(z=>!z.koniec||z.pozostalo>0).map(z=>z.rata)))}</td><td></td><td>${zl(sum(L.map(z=>z.kwota||0)))}</td><td></td></tr></table>`}
 function start(){
- const ls=ostatnieSalda();const prev=ls?Object.keys(S.salda).filter(x=>x<ls).sort().pop():null;
+ const m=S.miesiac;const ls=S.salda[m]&&Object.keys(S.salda[m].wartosci||{}).length?m:ostatnieSalda();
+ const prev=ls?Object.keys(S.salda).filter(x=>x<ls&&Object.keys(S.salda[x].wartosci||{}).length).sort().pop():null;
  const tot=ls?sumSald(ls):0;const delta=prev?tot-sumSald(prev):null;
- const pm=planM(dzisM());const wyd=sum(S.wydRok.filter(w=>w.miesiac===dzisM()).map(w=>w.kwota));
- const zob=S.zob.map(z=>({...z,...zobInfo(z)}));const zobTot=sum(zob.map(z=>z.kwota||0));
- const day=new Date().getDate();
+ const day=new Date().getDate();const biez=m===dzisM();
  const platn=S.zob.filter(z=>!z.koniec||zobInfo(z).pozostalo>0).map(z=>({n:z.nazwa,d:num(z.dzien),k:z.rata})).sort((a,b)=>a.d-b.d);
- const ev=najblizsze(6);
- return `<div class="card"><h2>${t("howWeStand")}</h2>
+ return `${mp()}
+ <div class="card"><h2>${t("howWeStand")}</h2>
   ${ls?`<div class="muted">${t("onAccounts")} · ${mName(ls)}</div><div class="big">${zl(tot)}</div>
    ${delta!==null?`<div class="${delta<0?"neg":"pos"}" style="font-size:14px">${delta>=0?"▲":"▼"} ${zl(Math.abs(delta))} ${t("vsPrev")}</div>`:""}`:`<p class="muted">${t("noSaldo")}</p>`}</div>
- <div class="card"><h2>${t("thisMonth")} · ${mName(dzisM())}</h2>
-  <div class="stats"><div>${t("income")}<b>${zl(pm.P)}</b></div><div>${t("expenses")}<b>${zl(pm.W)}</b></div><div>${t("left")}<b class="${pm.P-pm.W<0?"neg":"pos"}">${zl(pm.P-pm.W)}</b></div></div>
-  ${wyd?`<p class="muted" style="margin:10px 0 0">${t("spent")}: <b>${zl(wyd)}</b> / ${t("planned")} ${zl(pm.W)}</p>`:""}</div>
- <div class="card"><h2>${t("debts")}</h2><div class="muted">${t("debtLeft")}</div><div class="big">${zl(zobTot)}</div>
-  ${zob.filter(z=>z.koniec).map(z=>`<div style="margin-top:8px"><div style="display:flex;justify-content:space-between"><span>${esc(z.nazwa)}</span><b>${zl(z.kwota)}</b></div>
-   <div class="muted">${z.pozostalo} ${t("ratesLeft")} · ${t("end")}: ${mName(z.koniec)}</div><div class="bar"><i style="width:${z.proc}%"></i></div></div>`).join("")}
-  <h3>${t("nextPay")}</h3>${platn.map(p=>`<div class="row"><span>${p.d<day?"✅":"⏳"} ${esc(p.n)}</span><span>${p.d}. · <b>${zl(p.k)}</b></span></div>`).join("")}</div>
- <div class="card"><h2>${t("upcoming")}</h2>${ev||`<p class="muted">${t("nothing")}</p>`}</div>
- <div class="card"><h2>${t("goals")}</h2>${celeHTML(false)}</div>`;
+ <div class="card"><h2>${t("summary")} · ${mName(m)}</h2>${podsumowanieHTML(m)}</div>
+ <div class="card"><h2>${t("debts")}<button class="btn light small" data-act="goZob">${t("edit")}</button></h2>${zobTabela()}
+  ${biez?`<h3>${t("nextPay")}</h3>${platn.map(p=>`<div class="row"><span>${p.d<day?"✅":"⏳"} ${esc(p.n)}</span><span>${p.d}. · <b>${zl(p.k)}</b></span></div>`).join("")}`:""}</div>
+ <div class="card"><h2>${t("goals")}<button class="btn light small" data-act="goCele">${t("edit")}</button></h2>${celeHTML(false)}</div>
+ <div class="card"><h2>${t("upcoming")}</h2>${najblizsze(6)||`<p class="muted">${t("nothing")}</p>`}</div>`;
 }
-function celeHTML(ed){return (S.ust.cele||[]).map((c,i)=>{const p=num(c.cel)>0?Math.min(100,num(c.zebrane)/num(c.cel)*100):0;
- return ed?`<div class="row"><span>${esc(c.ikona)} ${esc(c.nazwa)}</span><span style="display:flex;gap:6px"><input class="num" data-cz="${i}" inputmode="decimal" value="${num(c.zebrane)}"><input class="num" data-cc="${i}" inputmode="decimal" value="${num(c.cel)}"></span></div>`
- :`<div style="padding:5px 0"><div style="display:flex;justify-content:space-between"><span>${esc(c.ikona)} ${esc(c.nazwa)}</span><span><b>${zl(c.zebrane)}</b>${num(c.cel)>0?` <span class="muted">/ ${zl(c.cel)}</span>`:""}</span></div>${num(c.cel)>0?`<div class="bar"><i style="width:${p}%"></i></div>`:""}</div>`}).join("")}
+function celeHTML(ed){
+ const kontaOpt=v=>[...(S.ust.konta||[]),t("cash")].map(k=>`<option ${k===v?"selected":""}>${esc(k)}</option>`).join("");
+ if(ed) return (S.ust.cele||[]).map((c,i)=>`<div class="info form"><div style="display:flex;gap:6px"><input style="width:60px" data-ci="${i}" value="${esc(c.ikona)}"><input data-cn="${i}" value="${esc(c.nazwa)}"><button class="x" data-act="delCel" data-i="${i}">✕</button></div>
+   <div class="two"><label class="muted">${t("saved")}<input data-cz="${i}" inputmode="decimal" value="${num(c.zebrane)}"></label><label class="muted">${t("yearGoal")}<input data-cc="${i}" inputmode="decimal" value="${num(c.cel)}"></label></div>
+   <label class="muted">${t("where")}<select data-ck="${i}"><option value=""></option>${kontaOpt(c.konto)}</select></label></div>`).join("")+`<button class="btn light small" data-act="addCel">${t("addGoal")}</button>`;
+ return `<table class="t3"><tr><th>${t("goals")}</th><th>${t("saved")} / ${t("yearGoal")}</th></tr>${(S.ust.cele||[]).map(c=>{const p=num(c.cel)>0?Math.min(100,num(c.zebrane)/num(c.cel)*100):0;
+  return `<tr><td>${esc(c.ikona)} ${esc(c.nazwa)}${c.konto?`<div class="muted">📍 ${esc(c.konto)}</div>`:""}</td><td><b>${zl(c.zebrane)}</b>${num(c.cel)>0?` <span class="muted">/ ${zl(c.cel)}</span><div class="bar"><i style="width:${p}%"></i></div>`:""}</td></tr>`}).join("")}</table>`}
 
 // ================= FINANSE =================
 function finanse(){
- const seg=[["plan","plan"],["rok","year"],["zob","debts"],["salda","balances"],["stat","stats"],["cele","goals"]]
+ const seg=[["plan","plan"],["imp","imports"],["rok","year"],["zob","debts"],["salda","balances"],["stat","stats"],["cele","goals"]]
   .map(([id,k])=>`<button data-act="fin" data-v="${id}" class="${S.fin===id?"on":""}">${t(k)}</button>`).join("");
- return `<div class="seg">${seg}</div>`+({plan:fPlan,rok:fRok,zob:fZob,salda:fSalda,stat:fStat,cele:fCele}[S.fin])();
+ return `<div class="seg">${seg}</div>`+({plan:fPlan,imp:fImp,rok:fRok,zob:fZob,salda:fSalda,stat:fStat,cele:fCele}[S.fin])();
 }
 function fPlan(){
  const pm=planM(S.miesiac),ed=S.edit.plan;const wyd={};S.wydatki.forEach(w=>wyd[w.pozycjaId]=(wyd[w.pozycjaId]||0)+num(w.kwota));
@@ -362,7 +477,7 @@ function fPlan(){
  const opts=GRUPY.map(g=>`<optgroup label="${esc(g[LANG])}">${pm.poz.filter(x=>x.grupa===g.id).map(x=>`<option value="${esc(x.id)}">${esc(x.nazwa)}</option>`).join("")}</optgroup>`).join("");
  const listaW=[...S.wydatki].sort((a,b)=>(b.data||"").localeCompare(a.data||"")).map(w=>{const p=pm.poz.find(x=>x.id===w.pozycjaId);
   return `<div class="row"><div><b>${zl(w.kwota)}</b> · ${esc(w.opis||"")}<div class="muted">${esc(p?p.nazwa:"?")} · ${esc(w.data||"")} · ${esc(w.kto||"")}</div></div><button class="x" data-act="delWyd" data-id="${w.id}">✕</button></div>`}).join("");
- return `<div class="nav2"><button data-act="mies" data-d="-1">‹</button><b>${mName(S.miesiac)}</b><button data-act="mies" data-d="1">›</button></div>
+ return `${mp()}
  <div class="card"><div class="stats"><div>${t("income")}<b>${zl(pm.P)}</b></div><div>${t("expenses")}<b>${zl(pm.W)}</b></div><div>${t("left")}<b class="${pm.P-pm.W<0?"neg":"pos"}">${zl(pm.P-pm.W)}</b></div></div>
   <p class="muted" style="margin:8px 0 0">${t("left")} = ${t("zostajeNote")}</p></div>
  <button class="btn" style="width:100%;margin-bottom:12px" data-act="openWyd">${t("addExpense")}</button>
@@ -378,35 +493,35 @@ function fRok(){
  const y=S.rok,p=S.plan[y]||{przychody:[],pozycje:[]};const ms=[...Array(12)].map((_,i)=>i);
  const col=arr=>ms.map(i=>sum(arr.map(x=>x.k?.[i])));
  const P=col(p.przychody||[]);const rows=GRUPY.map(g=>({n:g[LANG],k:g.kolor,v:col((p.pozycje||[]).filter(x=>x.grupa===g.id))}));
- const W=ms.map(i=>sum(rows.map(r=>r.v[i])));
+ const W=ms.map(i=>sum(rows.map(r=>r.v[i])));const mk=i=>y+"-"+String(i+1).padStart(2,"0");
+ const wydM=ms.map(i=>sum(S.wydRok.filter(w=>w.miesiac===mk(i)).map(w=>w.kwota)));
  const td=v=>`<td>${v?zl(v):"–"}</td>`;
- return `<div class="nav2"><button data-act="rok" data-d="-1">‹</button><b>${y}</b><button data-act="rok" data-d="1">›</button></div>
- <div class="card tbl"><table><tr><th></th>${ms.map(i=>`<th>${mName(y+"-"+String(i+1).padStart(2,"0"),true)}</th>`).join("")}<th>${t("total")}</th></tr>
+ const nav=`<div class="nav2"><button data-act="rok" data-d="-1">‹</button><b>${y}</b><button data-act="rok" data-d="1">›</button></div>`;
+ const tog=`<button class="btn light small" data-act="rokFull">${S.rokFull?t("compact"):t("fullTable")}</button>`;
+ if(!S.rokFull) return nav+`<div class="card"><h2>${t("year")} ${y}${tog}</h2>
+  <div class="monthrow h"><span></span><span>${t("income")}</span><span>${t("expenses")}</span><span>${t("left")}</span></div>
+  ${ms.map(i=>`<div class="monthrow" data-act="goMonth" data-m="${mk(i)}"><span>${mName(mk(i),true)}${wydM[i]?`<div class="muted" style="font-weight:400">${t("spent")} ${zl(wydM[i])}</div>`:""}</span><span>${P[i]?zl(P[i]):"–"}</span><span>${W[i]?zl(W[i]):"–"}</span><span class="${P[i]-W[i]<0?"neg":"pos"}"><b>${zl(P[i]-W[i])}</b></span></div>`).join("")}
+  <div class="monthrow h" style="font-weight:700;color:var(--ink)"><span>${t("total")}</span><span>${zl(sum(P))}</span><span>${zl(sum(W))}</span><span>${zl(sum(P)-sum(W))}</span></div>
+  <p class="muted">${t("tapMonth")}</p></div>`;
+ return nav+`<div class="card"><h2>${t("year")} ${y}${tog}</h2><div class="tbl"><table><tr><th></th>${ms.map(i=>`<th>${mName(mk(i),true)}</th>`).join("")}<th>${t("total")}</th></tr>
  <tr><td><b>${t("income")}</b></td>${P.map(td).join("")}<td><b>${zl(sum(P))}</b></td></tr>
  ${rows.map(r=>`<tr><td><span style="color:${r.k}">■</span> ${esc(r.n)}</td>${r.v.map(td).join("")}<td>${zl(sum(r.v))}</td></tr>`).join("")}
  <tr><td><b>${t("expenses")}</b></td>${W.map(td).join("")}<td><b>${zl(sum(W))}</b></td></tr>
- <tr><td><b>${t("left")}</b></td>${ms.map(i=>`<td class="${P[i]-W[i]<0?"neg":""}"><b>${zl(P[i]-W[i])}</b></td>`).join("")}<td><b>${zl(sum(P)-sum(W))}</b></td></tr></table></div>
- <p class="muted">Szczegóły i zmiany w zakładce „${t("plan")}”.</p>`;
+ <tr><td><b>${t("left")}</b></td>${ms.map(i=>`<td class="${P[i]-W[i]<0?"neg":""}"><b>${zl(P[i]-W[i])}</b></td>`).join("")}<td><b>${zl(sum(P)-sum(W))}</b></td></tr></table></div></div>`;
 }
 function fZob(){
- const ed=S.edit.zob;const L=S.zob.map(z=>({...z,...zobInfo(z)}));
- if(ed) return `<div class="card"><h2>${t("debts")}<span style="display:flex;gap:6px"><button class="btn small" data-act="saveZob">${t("save")}</button><button class="btn light small" data-act="tog" data-k="zob">${t("cancel")}</button></span></h2>
+ if(S.edit.zob) return `<div class="card"><h2>${t("debts")}<span style="display:flex;gap:6px"><button class="btn small" data-act="saveZob">${t("save")}</button><button class="btn light small" data-act="tog" data-k="zob">${t("cancel")}</button></span></h2>
   ${S.zob.map((z,i)=>`<div class="info form"><div style="display:flex;gap:6px"><input data-zn="${i}" value="${esc(z.nazwa)}"><button class="x" data-act="delZob" data-i="${i}">✕</button></div>
    <div class="two"><label class="muted">${t("rata")}<input data-zr="${i}" inputmode="decimal" value="${num(z.rata)}"></label><label class="muted">${t("payDay")}<input data-zd="${i}" inputmode="numeric" value="${num(z.dzien)||""}"></label></div>
    <div class="two"><label class="muted">${t("allRates")}<input data-zw="${i}" inputmode="numeric" value="${num(z.wszystkich)||""}"></label><label class="muted">${t("endMonth")}<input type="month" data-zk="${i}" value="${esc(z.koniec||"")}"></label></div></div>`).join("")}
   <button class="btn light small" data-act="addZob">${t("addDebt")}</button></div>`;
- return `<div class="card"><h2>${t("debts")}<button class="btn light small" data-act="tog" data-k="zob">${t("edit")}</button></h2>
-  <div class="muted">${t("debtLeft")}</div><div class="big">${zl(sum(L.map(z=>z.kwota||0)))}</div>
-  <div class="muted">${zl(sum(L.filter(z=>!z.koniec||z.pozostalo>0).map(z=>z.rata)))} ${t("perMonth")}</div></div>
-  ${L.map(z=>`<div class="card"><h2>${esc(z.nazwa)}<span class="pill">${zl(z.rata)} / ${t("perMonth")}</span></h2>
-   ${z.koniec?`<div class="stats"><div>${t("ratesLeft")}<b>${z.pozostalo}${num(z.wszystkich)?" / "+num(z.wszystkich):""}</b></div><div>${t("debtLeft")}<b>${zl(z.kwota)}</b></div><div>${t("end")}<b>${mName(z.koniec,true)}</b></div></div>
-    <div class="bar" style="margin-top:10px"><i style="width:${z.proc}%"></i></div>`:`<p class="muted">${t("noEnd")} · ${t("payDay")}: ${num(z.dzien)||"–"}</p>`}</div>`).join("")}`;
+ return `<div class="card"><h2>${t("debts")}<button class="btn light small" data-act="tog" data-k="zob">${t("edit")}</button></h2>${zobTabela()}</div>`;
 }
 function fSalda(){
  const m=S.miesiac,ed=S.edit.salda,w=S.salda[m]?.wartosci||{};const prev=shiftM(m,-1),pw=S.salda[prev]?.wartosci;
  const k=S.ust.konta||[];const tot=sum(k.map(n=>w[n]));
  const hist=[...Array(12)].map((_,i)=>shiftM(m,i-11));const mx=Math.max(1,...hist.map(sumSald));
- return `<div class="nav2"><button data-act="mies" data-d="-1">‹</button><b>${mName(m)}</b><button data-act="mies" data-d="1">›</button></div>
+ return `${mp()}
  <div class="card"><h2>${t("accounts")}<span style="display:flex;gap:6px">${ed?`<button class="btn small" data-act="saveSalda">${t("save")}</button>`:""}<button class="btn light small" data-act="tog" data-k="salda">${ed?t("cancel"):t("edit")}</button></span></h2>
   ${k.map((n,i)=>ed?`<div class="row"><input data-kn="${i}" value="${esc(n)}" style="flex:1"><input class="num" data-kv="${i}" inputmode="decimal" value="${w[n]??""}"><button class="x" data-act="delKonto" data-i="${i}">✕</button></div>`
    :`<div class="row"><span>${esc(n)}</span><span>${pw&&w[n]!==undefined&&pw[n]!==undefined?`<span class="muted ${num(w[n])-num(pw[n])<0?"neg":""}">${num(w[n])-num(pw[n])>=0?"+":""}${zl(num(w[n])-num(pw[n]))} </span>`:""}<b>${w[n]!==undefined?zl(w[n]):"–"}</b></span></div>`).join("")}
@@ -427,8 +542,22 @@ function fStat(){
  <div class="card"><h2>${t("whereMoney")} · ${y}</h2>${hb(planG,pt)||"–"}</div>
  <div class="card"><h2>${t("whereSpent")} · ${y}</h2>${wt?hb(wydG,wt):`<p class="muted">${t("noSpent")}</p>`}</div>`;
 }
-function fCele(){const ed=S.edit.cele;return `<div class="card"><h2>${t("goals")}<span style="display:flex;gap:6px">${ed?`<button class="btn small" data-act="saveCele">${t("save")}</button>`:""}<button class="btn light small" data-act="tog" data-k="cele">${ed?t("cancel"):t("edit")}</button></span></h2>
- ${ed?`<p class="muted">← zebrane · cel →</p>`:""}${celeHTML(ed)}</div>`}
+function fCele(){const ed=S.edit.cele;return `<div class="card"><h2>${t("goals")}<span style="display:flex;gap:6px">${ed?`<button class="btn small" data-act="saveCele">${t("save")}</button>`:""}<button class="btn light small" data-act="tog" data-k="cele">${ed?t("cancel"):t("edit")}</button></span></h2>${celeHTML(ed)}</div>`}
+function fImp(){
+ const y=S.imp.length?null:null;
+ const optsFor=(rok,sel)=>{const pz=(S.plan[rok]?.pozycje)||[];return `<option value="">${t("impSkip")}</option>`+GRUPY.map(g=>`<optgroup label="${esc(g[LANG])}">${pz.filter(x=>x.grupa===g.id).map(x=>`<option value="${esc(x.id)}" ${x.id===sel?"selected":""}>${esc(x.nazwa)}</option>`).join("")}</optgroup>`).join("")};
+ const st={T:["impStatusT",""],L:["impStatusL",""],A:["impStatusA",""],Q:["impStatusQ","red"]};
+ const ile=S.imp.filter(r=>r.on&&r.pid).length;
+ return `<div class="card"><h2>${t("impTitle")}</h2><p class="muted">${t("impInfo")}</p>
+  <label class="btn" style="display:inline-block">${t("impChoose")}<input type="file" id="impF" accept=".csv,.pdf,text/csv,application/pdf" multiple style="display:none"></label>
+  ${S.impInfo?`<p class="muted">${esc(S.impInfo)}</p>`:""}</div>
+ ${S.imp.length?`<div class="card"><h2>${S.imp.length} · ${zl(sum(S.imp.filter(r=>r.on&&r.pid).map(r=>r.kwota)))}<button class="btn small" data-act="impSave">${t("impSave")} (${ile})</button></h2>
+  <table class="t3 imp"><tr><th></th><th>${t("desc")} / ${t("category")}</th><th>${t("amount")}</th></tr>
+  ${S.imp.map((r,i)=>`<tr><td><input type="checkbox" data-act="impOn" data-i="${i}" ${r.on?"checked":""}></td>
+   <td style="text-align:left;word-break:break-word">${esc(r.opis)}<div class="muted">${esc(r.data)} · ${esc(r.bank)} · <span class="pill ${st[r.st][1]}">${t(st[r.st][0])}</span></div>
+   <select data-nokeep data-impsel="${i}" style="margin-top:4px">${optsFor(r.data.slice(0,4),r.pid)}</select></td>
+   <td style="white-space:nowrap"><b>${zl(r.kwota)}</b></td></tr>`).join("")}</table></div>`:""}`;
+}
 
 // ================= KALENDARZ =================
 function evOnDay(k){const d=new Date(k+"T00:00:00");
@@ -484,7 +613,18 @@ function zakupy(){
 // ================= akcje =================
 $app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="zN")act("addZak")});
 $app.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if(!el)return;if(el.type==="checkbox"&&el.dataset.act!=="kup")return;act(el.dataset.act,el)});
-$app.addEventListener("change",e=>{if(e.target.id==="kTyp"){const r=document.getElementById("kR");if(r)r.checked=e.target.value==="urodziny"}});
+$app.addEventListener("change",async e=>{const el=e.target;
+ if(el.id==="kTyp"){const r=document.getElementById("kR");if(r)r.checked=el.value==="urodziny"}
+ if(el.dataset.mp){S.miesiac=el.value;S.rok=+S.miesiac.slice(0,4);S.wydatki=[];subW();subWR();render()}
+ if(el.dataset.impsel!==undefined){const r=S.imp[+el.dataset.impsel];r.pid=el.value;r.st=el.value?"L":"Q";r.on=!!el.value;const k=kluczOp(r.opis);
+  if(k){S.ucz=S.ucz||{};S.ucz[k]=el.value;S.imp.forEach(x=>{if(x!==r&&kluczOp(x.opis)===k&&x.st!=="T"){x.pid=el.value;x.st=el.value?"L":"Q";x.on=!!el.value}})}render()}
+ if(el.id==="impF"&&el.files.length){S.impInfo=t("impReading");S.imp=[];render();const out=[];let pomin=0;const bledy=[];
+  for(const f of el.files){try{const tx=await czytajPlik(f);if(!tx){bledy.push(f.name);continue}
+    tx.forEach(x=>{if(x.kwota>=0){pomin++;return}const k=kategoria(x);if(k.st==="T"){pomin++;return}
+     out.push({bank:x.bank,data:x.data,opis:x.opis,kwota:Math.round(-x.kwota*100)/100,pid:k.pid,st:k.st,on:!!k.pid})})}catch(err){bledy.push(f.name+" ("+err.message+")")}}
+  out.sort((a,b)=>b.data.localeCompare(a.data));S.imp=out;
+  S.impInfo=[out.length?"":t("impNone"),pomin?t("impSkipped",{n:pomin}):"",...bledy.map(f=>t("impUnknown",{f}))].filter(Boolean).join(" ");render()}
+});
 const q=s=>document.querySelector(s);
 async function savePlanDoc(y,p){await setDoc(doc(db,"plan",String(y)),p)}
 function planDoc(y){const p=S.plan[y]||{przychody:[],pozycje:[]};return JSON.parse(JSON.stringify({przychody:p.przychody||[],pozycje:p.pozycje||[]}))}
@@ -492,6 +632,23 @@ async function act(a,el){
  const v=id=>document.getElementById(id)?.value?.trim()||"";
  try{switch(a){
   case "fin":S.fin=el.dataset.v;S.edit={};render();break;
+  case "mDzis":S.miesiac=dzisM();S.rok=+S.miesiac.slice(0,4);S.wydatki=[];subW();subWR();render();break;
+  case "goZob":S.tab="finanse";S.fin="zob";S.edit={zob:true};navR();render();scrollTo(0,0);break;
+  case "goCele":S.tab="finanse";S.fin="cele";S.edit={cele:true};navR();render();scrollTo(0,0);break;
+  case "rokFull":S.rokFull=!S.rokFull;render();break;
+  case "goMonth":S.miesiac=el.dataset.m;S.fin="plan";S.wydatki=[];subW();render();scrollTo(0,0);break;
+  case "addCel":{const n=prompt(t("name")+":");if(n)await setDoc(doc(db,"dom","ustawienia"),{...S.ust,cele:[...(S.ust.cele||[]),{ikona:"🎯",nazwa:n,cel:0,zebrane:0,konto:""}]});break}
+  case "delCel":if(confirm(t("confirmDel")))await setDoc(doc(db,"dom","ustawienia"),{...S.ust,cele:S.ust.cele.filter((_,i)=>i!=el.dataset.i)});break;
+  case "impOn":S.imp[+el.dataset.i].on=el.checked;render();break;
+  case "impSave":{const rows=S.imp.filter(r=>r.on&&r.pid);if(!rows.length)return;
+   let b=writeBatch(db),n=0;const seen={};
+   for(const r of rows){const base=r.bank+"|"+r.data+"|"+r.kwota+"|"+r.opis;seen[base]=(seen[base]||0)+1;const id=hashId(base+"|"+seen[base]);
+    const poz=(S.plan[r.data.slice(0,4)]?.pozycje||[]).find(x=>x.id===r.pid);
+    b.set(doc(db,"wydatki","imp_"+id),{miesiac:r.data.slice(0,7),pozycjaId:r.pid,grupa:poz?.grupa||"",kwota:r.kwota,opis:r.opis,kto:ktoTxt(),data:r.data,zrodlo:r.bank,ts:serverTimestamp()});
+    if(++n%400===0){await b.commit();b=writeBatch(db)}}
+   await b.commit();
+   if(Object.keys(S.ucz||{}).length){await setDoc(doc(db,"dom","reguly"),{map:{...S.reguly,...S.ucz}});S.ucz={}}
+   S.impInfo=t("impDone",{n:rows.length});S.imp=[];render();break}
   case "tog":S.edit[el.dataset.k]=!S.edit[el.dataset.k];render();break;
   case "mies":S.miesiac=shiftM(S.miesiac,+el.dataset.d);S.rok=+S.miesiac.slice(0,4);S.edit={};S.wydatki=[];subW();subWR();render();break;
   case "rok":S.rok+=+el.dataset.d;S.miesiac=S.rok+S.miesiac.slice(4);subW();subWR();render();break;
@@ -527,7 +684,8 @@ async function act(a,el){
    await setDoc(doc(db,"salda",S.miesiac),{wartosci:w,kiedy:new Date().toLocaleString("pl-PL")+" ("+ktoTxt()+")"});S.edit.salda=false;render();break}
   case "addKonto":{const n=prompt(t("name")+":");if(n)await setDoc(doc(db,"dom","ustawienia"),{...S.ust,konta:[...S.ust.konta,n]});break}
   case "delKonto":if(confirm(t("confirmDel")))await setDoc(doc(db,"dom","ustawienia"),{...S.ust,konta:S.ust.konta.filter((_,i)=>i!=el.dataset.i)});break;
-  case "saveCele":{const cele=S.ust.cele.map((c,i)=>({...c,zebrane:num(q(`[data-cz="${i}"]`).value),cel:num(q(`[data-cc="${i}"]`).value)}));
+  case "saveCele":{const cele=S.ust.cele.map((c,i)=>({...c,ikona:q(`[data-ci="${i}"]`).value.trim()||"🎯",nazwa:q(`[data-cn="${i}"]`).value.trim()||c.nazwa,
+   zebrane:num(q(`[data-cz="${i}"]`).value),cel:num(q(`[data-cc="${i}"]`).value),konto:q(`[data-ck="${i}"]`).value||""}));
    await setDoc(doc(db,"dom","ustawienia"),{...S.ust,cele});S.edit.cele=false;render();break}
   case "calM":S.calM=shiftM(S.calM,+el.dataset.d);render();break;
   case "day":S.calSel=el.dataset.k;render();{const d=q("#kD");if(d)d.value=S.calSel}break;
