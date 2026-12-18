@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d5ea8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nasz dom">
+<title>Nasz dom</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏡</text></svg>">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2a27;--muted:#6b7672;--line:#e6e2d9;--green:#1d5ea8;--green-soft:#e2edf9;
+--red:#c0392b;--red-soft:#fbe7e4;--amber:#d98e04;--r:14px;--m:#d0558f;--i:#3b7dd8;--o:#3aa76d}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:var(--green);color:#fff;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;gap:8px}
+header h1{font-size:18px;margin:0}
+header .hb{display:flex;gap:6px}
+header button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:10px;padding:5px 9px;font-size:13px}
+main{max-width:760px;margin:0 auto;padding:12px}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h3{font-size:14px;margin:12px 0 6px;display:flex;justify-content:space-between}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);gap:10px}
+.row:last-child{border-bottom:none}
+.big{font-size:26px;font-weight:700}
+.neg{color:var(--red)}.pos{color:var(--green)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--green);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:600}
+.btn.light{background:var(--green-soft);color:var(--green)}
+.btn.small{padding:6px 10px;font-size:13px}
+.btn.red{background:var(--red-soft);color:var(--red)}
+.x{background:none;border:none;color:var(--muted);font-size:18px;padding:4px 8px}
+input,select,textarea{font:inherit;padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+input[type=checkbox]{width:22px;height:22px}
+.form{display:grid;gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nav2{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.nav2 b{font-size:18px}
+.nav2 button{background:var(--card);border:1px solid var(--line);border-radius:10px;width:42px;height:38px;font-size:18px}
+.seg{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:7px 12px;white-space:nowrap;font-size:14px}
+.seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{background:var(--bg);border-radius:10px;padding:8px;font-size:13px}
+.stats b{display:block;font-size:16px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;background:none;border:none;padding:9px 0 7px;font-size:12px;color:var(--muted)}
+nav button span{display:block;font-size:21px}
+nav button.on{color:var(--green);font-weight:700}
+.done{text-decoration:line-through;color:var(--muted)}
+.center{text-align:center;padding:36px 16px}
+.pill{font-size:12px;background:var(--green-soft);color:var(--green);border-radius:20px;padding:2px 8px;white-space:nowrap}
+.pill.red{background:var(--red-soft);color:var(--red)}
+.hidden{display:none}
+.num{width:100px;text-align:right}
+.grp{border-left:5px solid;padding-left:10px;margin:10px 0}
+.grp .gh{display:flex;justify-content:space-between;font-weight:700;padding:6px 0}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font-size:13px;min-width:900px}
+.tbl th,.tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left;position:sticky;left:0;background:#fff}
+.chart{display:flex;align-items:flex-end;gap:4px;height:140px;margin-top:8px}
+.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;color:var(--muted)}
+.chart .c .b2{display:flex;gap:2px;align-items:flex-end;height:100%;width:100%;justify-content:center}
+.chart .c i{display:block;width:40%;border-radius:3px 3px 0 0;min-height:1px}
+.hbar{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;margin:6px 0;font-size:14px}
+.hbar .bar{grid-column:1/3;margin-top:0}
+/* kalendarz */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal .wd{text-align:center;font-size:11px;color:var(--muted);padding:4px 0}
+.cal .d{background:var(--card);border-radius:8px;min-height:64px;padding:3px;font-size:11px;border:2px solid transparent;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:2px}
+.cal .d.out{opacity:.35}
+.cal .d.today{border-color:var(--green)}
+.cal .d.sel{border-color:var(--amber)}
+.cal .d .n{font-weight:700;font-size:13px;display:flex;justify-content:space-between}
+.cal .d.hol .n{color:var(--red)}
+.cal .d.sun .n{color:var(--red)}
+.cal .ev{border-radius:4px;padding:1px 3px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
+.cal .ev.hol{background:var(--red-soft);color:var(--red)}
+.cal .ev.imp{background:#f3ecfa;color:#7a4aa8}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.info{background:var(--bg);border-radius:10px;padding:10px;margin:6px 0;font-size:14px}
+.t3{width:100%;border-collapse:collapse;font-size:14px}
+.t3 th{font-size:12px;color:var(--muted);font-weight:600;text-align:right;padding:4px 4px;border-bottom:1px solid var(--line)}
+.t3 th:first-child,.t3 td:first-child{text-align:left}
+.t3 td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.t3 tr.g td{font-weight:700;cursor:pointer}
+.t3 tr.sub td{font-size:13px;color:#444}
+.t3 tr.sub td:first-child{padding-left:16px}
+.t3 tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.mp{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.mp select{flex:1;font-weight:700;text-align:center}
+.mp button{background:var(--card);border:1px solid var(--line);border-radius:10px;min-width:40px;height:40px;font-size:16px}
+.imp td select{min-width:130px;font-size:13px;padding:6px}
+.monthrow{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:4px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:14px;text-align:right;cursor:pointer}
+.monthrow>:first-child{text-align:left;font-weight:600}
+.monthrow.h{font-size:12px;color:var(--muted);cursor:default}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏡 Nasz dom</h1>
+  <div class="hb"><button id="lang">RU</button><button id="wyloguj" class="hidden">Wyloguj</button></div>
+</header>
+<main id="app"><div class="center muted">…</div></main>
+<nav id="nav" class="hidden"></nav>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, reauthenticateWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, addDoc, deleteDoc, updateDoc, query, where, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const WERSJA="5.1";
+const firebaseConfig={apiKey:"AIzaSyCRk-tB5W1NaDHa_5vAj6-w5KKvCTCGrZ8",authDomain:"nasz-dom-44207.firebaseapp.com",projectId:"nasz-dom-44207",
+  storageBucket:"nasz-dom-44207.firebasestorage.app",messagingSenderId:"980889237360",appId:"1:980889237360:web:277a19127637b838c681b5"};
+const DOMOWNICY={"moniczka199030@gmail.com":{imie:"Monika",kod:"M",jezyk:"pl"},"sobolila582@gmail.com":{imie:"Illia",kod:"I",jezyk:"ru"}};
+const SEED={"2026": {"przychody": [{"id": "przych_wyplatam", "nazwa": "Wypłata Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7725.63]}, {"id": "przych_premiam", "nazwa": "Premia Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1090.38]}, {"id": "przych_wyplatai", "nazwa": "Wypłata Illii", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2300.0]}, {"id": "przych_premiai", "nazwa": "Premia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13500.0]}, {"id": "przych_mama", "nazwa": "Od mamy na hipotekę", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2400.0]}, {"id": "przych_zwroty", "nazwa": "Zwroty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}], "pozycje": [{"id": "sta_prad", "grupa": "stale", "nazwa": "Prąd", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 250.0]}, {"id": "sta_wywozsmieci", "grupa": "stale", "nazwa": "Wywóz śmieci", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 86.0]}, {"id": "sta_woda", "grupa": "stale", "nazwa": "Woda", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 96.0]}, {"id": "sta_internettv", "grupa": "stale", "nazwa": "Internet + TV", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 131.99]}, {"id": "sta_telefonmoj", "grupa": "stale", "nazwa": "Telefon Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 120.0]}, {"id": "sta_telefonmeza", "grupa": "stale", "nazwa": "Telefon Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 24.7]}, {"id": "sta_podatekzadom", "grupa": "stale", "nazwa": "Podatek za dom", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_hipotek", "grupa": "stale", "nazwa": "Hipotek", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2400.0]}, {"id": "sta_abonamentrtv", "grupa": "stale", "nazwa": "Abonament RTV", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 58.0]}, {"id": "sta_dopatadopradumamy", "grupa": "stale", "nazwa": "Dopłata do prądu mamy", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50.0]}, {"id": "sta_siownia", "grupa": "stale", "nazwa": "Siłownia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 119.0]}, {"id": "sta_alimenty", "grupa": "stale", "nazwa": "Alimenty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 450.0]}, {"id": "sta_rata129z", "grupa": "stale", "nazwa": "Rata Arnold", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128.7]}, {"id": "sta_rata346z", "grupa": "stale", "nazwa": "Rata rowery", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 346.53]}, {"id": "sta_ike", "grupa": "stale", "nazwa": "IKE", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 300.0]}, {"id": "sta_ikze", "grupa": "stale", "nazwa": "IKZE", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 300.0]}, {"id": "sta_kartakredytowaing", "grupa": "stale", "nazwa": "Karta kredytowa ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_fundacje", "grupa": "stale", "nazwa": "Fundacje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45.0]}, {"id": "sta_cda", "grupa": "stale", "nazwa": "CDA", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23.99]}, {"id": "sta_prime", "grupa": "stale", "nazwa": "Prime", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_hbo", "grupa": "stale", "nazwa": "HBO", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 234.99]}, {"id": "sta_fitatu", "grupa": "stale", "nazwa": "Fitatu", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_allegrosmart", "grupa": "stale", "nazwa": "Allegro Smart", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_playstation", "grupa": "stale", "nazwa": "PlayStation", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_disney", "grupa": "stale", "nazwa": "Disney", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_netflix", "grupa": "stale", "nazwa": "Netflix", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_naukakursy", "grupa": "stale", "nazwa": "Nauka / kursy", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_kosmetyczka", "grupa": "osobiste", "nazwa": "Kosmetyczka", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 400.0]}, {"id": "oso_fryzjer", "grupa": "osobiste", "nazwa": "Fryzjer", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_ubraniaibuty", "grupa": "osobiste", "nazwa": "Ubrania i buty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_restauracje", "grupa": "osobiste", "nazwa": "Restauracje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_hobbydekoracje", "grupa": "osobiste", "nazwa": "Hobby / dekoracje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_drobnewydatkimeza", "grupa": "osobiste", "nazwa": "Drobne wydatki Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_drobnewydatkimonia", "grupa": "osobiste", "nazwa": "Drobne wydatki Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_leki", "grupa": "zdrowie", "nazwa": "Leki", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_wizytylekarskie", "grupa": "zdrowie", "nazwa": "Wizyty lekarskie", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_badaniadietetyk", "grupa": "zdrowie", "nazwa": "Badania, dietetyk", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_jedzenie", "grupa": "zmienne", "nazwa": "Jedzenie", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2500.0]}, {"id": "zmi_spizarniazapasy", "grupa": "zmienne", "nazwa": "Spiżarnia (zapasy)", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_chemia", "grupa": "zmienne", "nazwa": "Chemia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 150.0]}, {"id": "zmi_zwierzetakarmawetery", "grupa": "zmienne", "nazwa": "Zwierzęta (karma)", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_roslinyogrod", "grupa": "zmienne", "nazwa": "Rośliny / ogród", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_paliwo", "grupa": "zmienne", "nazwa": "Paliwo", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 200.0]}, {"id": "osz_poduszkafinansowa", "grupa": "oszczednosci", "nazwa": "Poduszka finansowa - w zależności od promocji bankow na konta oszczednosciowe", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_nadpatahipoteki", "grupa": "oszczednosci", "nazwa": "Nadpłata hipoteki - ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_oc", "grupa": "oszczednosci", "nazwa": "OC - ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_prezenty", "grupa": "oszczednosci", "nazwa": "Prezenty - ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_pelet", "grupa": "gotowka", "nazwa": "Pelet", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2000.0]}, {"id": "got_wydatkidrobne", "grupa": "gotowka", "nazwa": "Wydatki drobne", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 500.0]}, {"id": "got_naprawyautapaliwo", "grupa": "gotowka", "nazwa": "Naprawy auta / paliwo", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2000.0]}, {"id": "got_niezaplanowane", "grupa": "gotowka", "nazwa": "Niezaplanowane", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2000.0]}, {"id": "got_rezerwazdrowie", "grupa": "gotowka", "nazwa": "Rezerwa zdrowie", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2000.0]}, {"id": "got_wakacje", "grupa": "gotowka", "nazwa": "Wakacje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1000.0]}, {"id": "got_oszczednosci", "grupa": "gotowka", "nazwa": "Oszczednosci", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2000.0]}, {"id": "got_remont", "grupa": "gotowka", "nazwa": "Remont", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2000.0]}, {"id": "gwy_drobnewydatkiillia", "grupa": "gotwyd", "nazwa": "Drobne wydatki Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "gwy_drobnewydatkimonia", "grupa": "gotwyd", "nazwa": "Drobne wydatki Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 300.0]}]}, "2027": {"przychody": [{"id": "przych_wyplatam", "nazwa": "Wypłata Monia", "k": [7725.63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_premiam", "nazwa": "Premia Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_wyplatai", "nazwa": "Wypłata Illii", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_premiai", "nazwa": "Premia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_mama", "nazwa": "Od mamy na hipotekę", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_zwroty", "nazwa": "Zwroty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}], "pozycje": [{"id": "sta_prad", "grupa": "stale", "nazwa": "Prąd", "k": [250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0]}, {"id": "sta_wywozsmieci", "grupa": "stale", "nazwa": "Wywóz śmieci", "k": [86.0, 86.0, 86.0, 86.0, 86.0, 86.0, 86.0, 86.0, 86.0, 86.0, 86.0, 86.0]}, {"id": "sta_woda", "grupa": "stale", "nazwa": "Woda", "k": [96.0, 96.0, 96.0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_internettv", "grupa": "stale", "nazwa": "Internet + TV", "k": [131.99, 131.99, 131.99, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_telefonmoj", "grupa": "stale", "nazwa": "Telefon Monia", "k": [120.0, 120.0, 120.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0]}, {"id": "sta_telefonmeza", "grupa": "stale", "nazwa": "Telefon Illia", "k": [24.7, 24.7, 24.7, 24.7, 24.7, 24.7, 24.7, 24.7, 24.7, 24.7, 24.7, 24.7]}, {"id": "sta_podatekzadom", "grupa": "stale", "nazwa": "Podatek za dom", "k": [0, 0, 150.0, 0, 0, 150.0, 0, 0, 150.0, 0, 0, 0]}, {"id": "sta_hipotek", "grupa": "stale", "nazwa": "Hipotek", "k": [2400.0, 2400.0, 2400.0, 2400.0, 2400.0, 2400.0, 2400.0, 2400.0, 2400.0, 2400.0, 2400.0, 2400.0]}, {"id": "sta_abonamentrtv", "grupa": "stale", "nazwa": "Abonament RTV", "k": [0, 58.0, 0, 58.0, 0, 58.0, 0, 58.0, 0, 58.0, 0, 58.0]}, {"id": "sta_dopatadopradumamy", "grupa": "stale", "nazwa": "Dopłata do prądu mamy", "k": [50.0, 50.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_siownia", "grupa": "stale", "nazwa": "Siłownia", "k": [119.0, 119.0, 119.0, 119.0, 119.0, 119.0, 119.0, 119.0, 119.0, 119.0, 119.0, 119.0]}, {"id": "sta_alimenty", "grupa": "stale", "nazwa": "Alimenty", "k": [500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0]}, {"id": "sta_rata129z", "grupa": "stale", "nazwa": "Rata Arnold", "k": [128.7, 128.7, 128.7, 128.7, 128.7, 128.7, 128.7, 128.7, 128.7, 128.7, 128.7, 128.7]}, {"id": "sta_rata346z", "grupa": "stale", "nazwa": "Rata rowery", "k": [346.53, 346.53, 346.53, 346.53, 346.53, 346.53, 346.53, 346.53, 346.53, 346.53, 346.58, 0]}, {"id": "sta_ike", "grupa": "stale", "nazwa": "IKE", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_ikze", "grupa": "stale", "nazwa": "IKZE", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_kartakredytowaing", "grupa": "stale", "nazwa": "Karta kredytowa ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_fundacje", "grupa": "stale", "nazwa": "Fundacje", "k": [45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0]}, {"id": "sta_cda", "grupa": "stale", "nazwa": "CDA", "k": [23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99]}, {"id": "sta_prime", "grupa": "stale", "nazwa": "Prime", "k": [69.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_hbo", "grupa": "stale", "nazwa": "HBO", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 234.99]}, {"id": "sta_fitatu", "grupa": "stale", "nazwa": "Fitatu", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 99.0, 0]}, {"id": "sta_allegrosmart", "grupa": "stale", "nazwa": "Allegro Smart", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 60.0, 0, 0]}, {"id": "sta_playstation", "grupa": "stale", "nazwa": "PlayStation", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_disney", "grupa": "stale", "nazwa": "Disney", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_netflix", "grupa": "stale", "nazwa": "Netflix", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_naukakursy", "grupa": "stale", "nazwa": "Nauka / kursy", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_kosmetyczka", "grupa": "osobiste", "nazwa": "Kosmetyczka", "k": [300.0, 200.0, 200.0, 200.0, 200.0, 200.0, 200.0, 200.0, 200.0, 200.0, 200.0, 200.0]}, {"id": "oso_fryzjer", "grupa": "osobiste", "nazwa": "Fryzjer", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_ubraniaibuty", "grupa": "osobiste", "nazwa": "Ubrania i buty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_restauracje", "grupa": "osobiste", "nazwa": "Restauracje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_hobbydekoracje", "grupa": "osobiste", "nazwa": "Hobby / dekoracje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_drobnewydatkimeza", "grupa": "osobiste", "nazwa": "Drobne wydatki Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_drobnewydatkimonia", "grupa": "osobiste", "nazwa": "Drobne wydatki Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_leki", "grupa": "zdrowie", "nazwa": "Leki", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_wizytylekarskie", "grupa": "zdrowie", "nazwa": "Wizyty lekarskie", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_badaniadietetyk", "grupa": "zdrowie", "nazwa": "Badania, dietetyk", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_jedzenie", "grupa": "zmienne", "nazwa": "Jedzenie", "k": [2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0]}, {"id": "zmi_spizarniazapasy", "grupa": "zmienne", "nazwa": "Spiżarnia (zapasy)", "k": [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]}, {"id": "zmi_chemia", "grupa": "zmienne", "nazwa": "Chemia", "k": [0, 150.0, 0, 150.0, 0, 150.0, 0, 150.0, 0, 150.0, 0, 150.0]}, {"id": "zmi_zwierzetakarmawetery", "grupa": "zmienne", "nazwa": "Zwierzęta (karma)", "k": [200.0, 0, 200.0, 0, 200.0, 0, 200.0, 0, 200.0, 0, 200.0, 0]}, {"id": "zmi_roslinyogrod", "grupa": "zmienne", "nazwa": "Rośliny / ogród", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_paliwo", "grupa": "zmienne", "nazwa": "Paliwo", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_poduszkafinansowa", "grupa": "oszczednosci", "nazwa": "Poduszka finansowa - w zależności od promocji bankow na konta oszczednosciowe", "k": [1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0]}, {"id": "osz_nadpatahipoteki", "grupa": "oszczednosci", "nazwa": "Nadpłata hipoteki - ING", "k": [500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0]}, {"id": "osz_oc", "grupa": "oszczednosci", "nazwa": "OC - ING", "k": [75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0]}, {"id": "osz_prezenty", "grupa": "oszczednosci", "nazwa": "Prezenty - ING", "k": [200.0, 0, 150.0, 0, 0, 200.0, 0, 0, 0, 200.0, 0, 400.0]}, {"id": "got_pelet", "grupa": "gotowka", "nazwa": "Pelet", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_wydatkidrobne", "grupa": "gotowka", "nazwa": "Wydatki drobne", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_naprawyautapaliwo", "grupa": "gotowka", "nazwa": "Naprawy auta / paliwo", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_niezaplanowane", "grupa": "gotowka", "nazwa": "Niezaplanowane", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_rezerwazdrowie", "grupa": "gotowka", "nazwa": "Rezerwa zdrowie", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_wakacje", "grupa": "gotowka", "nazwa": "Wakacje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_oszczednosci", "grupa": "gotowka", "nazwa": "Oszczednosci", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_remont", "grupa": "gotowka", "nazwa": "Remont", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "gwy_drobnewydatkiillia", "grupa": "gotwyd", "nazwa": "Drobne wydatki Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "gwy_drobnewydatkimonia", "grupa": "gotwyd", "nazwa": "Drobne wydatki Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}]}, "2028": {"przychody": [{"id": "przych_wyplatam", "nazwa": "Wypłata Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_premiam", "nazwa": "Premia Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_wyplatai", "nazwa": "Wypłata Illii", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_premiai", "nazwa": "Premia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_mama", "nazwa": "Od mamy na hipotekę", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_zwroty", "nazwa": "Zwroty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}], "pozycje": [{"id": "sta_prad", "grupa": "stale", "nazwa": "Prąd", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_wywozsmieci", "grupa": "stale", "nazwa": "Wywóz śmieci", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_woda", "grupa": "stale", "nazwa": "Woda", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_internettv", "grupa": "stale", "nazwa": "Internet + TV", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_telefonmoj", "grupa": "stale", "nazwa": "Telefon Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_telefonmeza", "grupa": "stale", "nazwa": "Telefon Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_podatekzadom", "grupa": "stale", "nazwa": "Podatek za dom", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_hipotek", "grupa": "stale", "nazwa": "Hipotek", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_abonamentrtv", "grupa": "stale", "nazwa": "Abonament RTV", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_dopatadopradumamy", "grupa": "stale", "nazwa": "Dopłata do prądu mamy", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_siownia", "grupa": "stale", "nazwa": "Siłownia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_alimenty", "grupa": "stale", "nazwa": "Alimenty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_rata129z", "grupa": "stale", "nazwa": "Rata Arnold", "k": [128.7, 128.7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_rata346z", "grupa": "stale", "nazwa": "Rata rowery", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_ike", "grupa": "stale", "nazwa": "IKE", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_ikze", "grupa": "stale", "nazwa": "IKZE", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_kartakredytowaing", "grupa": "stale", "nazwa": "Karta kredytowa ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_fundacje", "grupa": "stale", "nazwa": "Fundacje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_cda", "grupa": "stale", "nazwa": "CDA", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_prime", "grupa": "stale", "nazwa": "Prime", "k": [69.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_hbo", "grupa": "stale", "nazwa": "HBO", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_fitatu", "grupa": "stale", "nazwa": "Fitatu", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_allegrosmart", "grupa": "stale", "nazwa": "Allegro Smart", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_playstation", "grupa": "stale", "nazwa": "PlayStation", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_disney", "grupa": "stale", "nazwa": "Disney", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_netflix", "grupa": "stale", "nazwa": "Netflix", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_naukakursy", "grupa": "stale", "nazwa": "Nauka / kursy", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_kosmetyczka", "grupa": "osobiste", "nazwa": "Kosmetyczka", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_fryzjer", "grupa": "osobiste", "nazwa": "Fryzjer", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_ubraniaibuty", "grupa": "osobiste", "nazwa": "Ubrania i buty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_restauracje", "grupa": "osobiste", "nazwa": "Restauracje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_hobbydekoracje", "grupa": "osobiste", "nazwa": "Hobby / dekoracje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_drobnewydatkimeza", "grupa": "osobiste", "nazwa": "Drobne wydatki Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_drobnewydatkimonia", "grupa": "osobiste", "nazwa": "Drobne wydatki Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_leki", "grupa": "zdrowie", "nazwa": "Leki", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_wizytylekarskie", "grupa": "zdrowie", "nazwa": "Wizyty lekarskie", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_badaniadietetyk", "grupa": "zdrowie", "nazwa": "Badania, dietetyk", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_jedzenie", "grupa": "zmienne", "nazwa": "Jedzenie", "k": [2000.0, 2000.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_spizarniazapasy", "grupa": "zmienne", "nazwa": "Spiżarnia (zapasy)", "k": [100.0, 100.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_chemia", "grupa": "zmienne", "nazwa": "Chemia", "k": [0, 150.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_zwierzetakarmawetery", "grupa": "zmienne", "nazwa": "Zwierzęta (karma)", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_roslinyogrod", "grupa": "zmienne", "nazwa": "Rośliny / ogród", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_paliwo", "grupa": "zmienne", "nazwa": "Paliwo", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_poduszkafinansowa", "grupa": "oszczednosci", "nazwa": "Poduszka finansowa - w zależności od promocji bankow na konta oszczednosciowe", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_nadpatahipoteki", "grupa": "oszczednosci", "nazwa": "Nadpłata hipoteki - ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_oc", "grupa": "oszczednosci", "nazwa": "OC - ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_prezenty", "grupa": "oszczednosci", "nazwa": "Prezenty - ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_pelet", "grupa": "gotowka", "nazwa": "Pelet", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_wydatkidrobne", "grupa": "gotowka", "nazwa": "Wydatki drobne", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_naprawyautapaliwo", "grupa": "gotowka", "nazwa": "Naprawy auta / paliwo", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_niezaplanowane", "grupa": "gotowka", "nazwa": "Niezaplanowane", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_rezerwazdrowie", "grupa": "gotowka", "nazwa": "Rezerwa zdrowie", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_wakacje", "grupa": "gotowka", "nazwa": "Wakacje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_oszczednosci", "grupa": "gotowka", "nazwa": "Oszczednosci", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_remont", "grupa": "gotowka", "nazwa": "Remont", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "gwy_drobnewydatkiillia", "grupa": "gotwyd", "nazwa": "Drobne wydatki Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "gwy_drobnewydatkimonia", "grupa": "gotwyd", "nazwa": "Drobne wydatki Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}]}};
+
+const fb=initializeApp(firebaseConfig), auth=getAuth(fb), db=getFirestore(fb);
+const $app=document.getElementById("app");
+
+// ================= tłumaczenia =================
+const TX={
+ pl:{logout:"Wyloguj",login:"Zaloguj przez Google",welcome:"Witaj w Naszym domu",loginInfo:"Zaloguj się kontem Google.",noAccess:"Brak dostępu",
+  tStart:"Start",tFin:"Finanse",tCal:"Kalendarz",tShop:"Zakupy",howWeStand:"Jak stoimy?",onAccounts:"Na kontach i w gotówce",
+  thisMonth:"Ten miesiąc",income:"Przychody",expenses:"Wydatki",left:"Zostaje",planned:"Plan",spent:"Wydane",debts:"Zobowiązania",
+  debtLeft:"Zostało do spłaty",goals:"Cele",upcoming:"Najbliższe",nextPay:"Płatności w tym miesiącu",noSaldo:"Salda nie zostały jeszcze wpisane.",
+  plan:"Plan",year:"Cały rok",balances:"Salda",stats:"Statystyki",edit:"Zmień",save:"Zapisz",cancel:"Anuluj",add:"Dodaj",
+  addExpense:"+ Dodaj wydatek",amount:"Kwota zł",desc:"Opis",newExpense:"Nowy wydatek",copyFwd:"Kopiuj na kolejne miesiące",
+  addItem:"+ pozycja",addIncome:"+ przychód",group:"Grupa",name:"Nazwa",total:"Razem",rata:"Rata",ratesLeft:"zostało rat",end:"koniec",
+  noEnd:"bez terminu",payDay:"dzień płatności",allRates:"wszystkich rat",endMonth:"ostatnia rata (miesiąc)",addDebt:"+ zobowiązanie",
+  perMonth:"miesięcznie",accounts:"Konta",addAccount:"+ konto",lastChange:"Ostatnio zmienione",vsPrev:"vs poprzedni miesiąc",
+  planVsSpent:"Plan wydatków a wydane",whereMoney:"Na co planujemy",whereSpent:"Na co wydaliśmy",balHist:"Salda miesiąc do miesiąca",
+  noSpent:"Brak zapisanych wydatków – pojawią się po dodaniu wydatków lub wczytaniu wyciągów.",
+  addToCal:"Dodaj do kalendarza",what:"Co? (np. Święta u siostry)",type:"Rodzaj",who:"Kogo dotyczy",from:"Od",to:"Do (opcjonalnie)",
+  time:"Godzina (opcjonalnie)",note:"Notatka (opcjonalnie)",yearly:"powtarzaj co roku",shopsClosed:"Sklepy zamknięte",shopsOpen:"Niedziela handlowa – sklepy otwarte",
+  shops14:"Sklepy otwarte krócej (zwykle do 14:00)",sundayClosed:"Niedziela – większość sklepów zamknięta",holiday:"Święto państwowe – dzień wolny",
+  important:"Ważny dzień (nie jest wolny)",nothing:"Nic nie zaplanowane.",today:"dziś",tomorrow:"jutro",inDays:"za {n} dni",
+  both:"Oboje",shopEmpty:"Lista jest pusta.",shopAdd:"Dopisz (np. mleko)",removeBought:"Usuń kupione",shopList:"Lista zakupów",
+  confirmDel:"Usunąć?",enterAmount:"Wpisz kwotę.",enterNameDate:"Wpisz nazwę i datę.",addedBy:"dodał(a)",version:"wersja",
+  monthPlanTitle:"Plan na miesiąc",gotowkaNote:"z gotówki Illii",zostajeNote:"przychody minus wszystkie zaplanowane wydatki",nowBtn:"Dziś",category:"Kategoria",summary:"Plan i wydatki",tapGroup:"Kliknij grupę, żeby zobaczyć szczegóły.",where:"Gdzie",yearGoal:"Cel roczny",saved:"Zebrane",cash:"Gotówka",addGoal:"+ cel",imports:"Wyciągi",impTitle:"Wczytaj wyciąg z banku",impInfo:"Wybierz pliki z banku: ING i VeloBank (CSV), CA24 i Millennium (PDF). Możesz kilka naraz. Pliki są czytane tylko na tym urządzeniu – do bazy trafiają tylko data, kwota, opis i kategoria.",impChoose:"Wybierz pliki",impNone:"Brak wydatków do zaimportowania w tych plikach.",impSkip:"— pomiń —",impSave:"Zapisz zaznaczone wydatki",impStatusT:"przelew własny",impStatusL:"zapamiętane",impStatusA:"automatycznie",impStatusQ:"do przypisania",impDone:"Zapisano {n} wydatków.",impReading:"Czytam pliki…",impSkipped:"Pominięto {n} wpływów (przychody, zwroty, przelewy od siebie).",impUnknown:"Nie rozpoznano formatu pliku: {f}",fullTable:"Pełna tabela",compact:"Widok na telefon",tapMonth:"Kliknij miesiąc, żeby zobaczyć szczegóły.",name2:"Nazwa",left2:"Zostało",editDebts:"Zmień zobowiązania",
+  tSpiz:"Spiżarnia",toShop:"Brakujące do zakupów",ready:"Gotowe",spizInfo:"„Mam” – ile jest w domu (zmieniaj + i −). „Potrzeba” – ile chcesz mieć. Na czerwono to, czego brakuje.",
+  have:"Mam",need:"Potrzeba",addedToShop:"Dodano do listy zakupów: {n}",yearEditInfo:"Wpisuj kwoty jak w Excelu. Nazwę zmienisz, klikając w nią. Grupę (konto) zmienisz listą obok nazwy. Sumy liczą się na bieżąco – na koniec kliknij Zapisz.",
+  impBal:"Salda z wyciągów",savingsAcc:"oszczędnościowe",impBalDone:"Zapisano salda: {n}.",fromBal:"z salda",goalBalInfo:"Jeśli wybierzesz konto, „Zebrane” bierze się z salda tego konta. Dla gotówki wpisuj ręcznie.",
+  mortgage:"Hipoteka",fromMom:"od mamy",fromYou:"dopłacasz Ty",
+  gsTitle:"Arkusz Google",gsInfo:"Wklej link do swojego arkusza z planem (ten sam układ co w Excelu). Plan będziesz edytować w arkuszu, a tutaj tylko synchronizować.",
+  gsOpen:"Otwórz arkusz",gsSync:"Synchronizuj",gsLast:"Ostatnia synchronizacja",gsNever:"Jeszcze nie synchronizowano",gsDisconnect:"odłącz arkusz",
+  gsWorking:"Wczytuję plan z arkusza…",gsWrongUser:"Wybierz w okienku to samo konto Google, którym jesteś zalogowana.",gsErr:"Nie udało się",
+  gsApiOff:"W Google Cloud trzeba włączyć „Google Sheets API” (instrukcja w czacie).",gsNotFound:"Nie znaleziono arkusza – sprawdź link.",
+  gsNoAccess:"Brak dostępu do arkusza – musi być na koncie, którym się logujesz.",gsEmpty:"W arkuszu nie znaleziono planu (sprawdź układ: miesiące w 2. wierszu).",
+  gsDone:"Gotowe! Wczytano plan na lata: {y}.",gsBadLink:"To nie wygląda na link do arkusza Google.",
+  split:"Podziel na pozycje",part:"część",byPlan:"Kwoty wg planu",unsplit:"Nie dziel",toSplit:"Do rozdzielenia:"},
+ ru:{logout:"Выйти",login:"Войти через Google",welcome:"Добро пожаловать в «Наш дом»",loginInfo:"Войдите через аккаунт Google.",noAccess:"Нет доступа",
+  tStart:"Главная",tFin:"Финансы",tCal:"Календарь",tShop:"Покупки",howWeStand:"Как у нас дела?",onAccounts:"На счетах и наличными",
+  thisMonth:"Этот месяц",income:"Доходы",expenses:"Расходы",left:"Остаётся",planned:"План",spent:"Потрачено",debts:"Кредиты и обязательства",
+  debtLeft:"Осталось выплатить",goals:"Цели (накопления)",upcoming:"Ближайшие события",nextPay:"Платежи в этом месяце",noSaldo:"Остатки на счетах ещё не внесены.",
+  plan:"План",year:"Весь год",balances:"Остатки",stats:"Статистика",edit:"Изменить",save:"Сохранить",cancel:"Отмена",add:"Добавить",
+  addExpense:"+ Добавить расход",amount:"Сумма, зл",desc:"Описание",newExpense:"Новый расход",copyFwd:"Копировать на следующие месяцы",
+  addItem:"+ позиция",addIncome:"+ доход",group:"Группа",name:"Название",total:"Итого",rata:"Платёж",ratesLeft:"осталось платежей",end:"конец",
+  noEnd:"без срока",payDay:"день платежа",allRates:"всего платежей",endMonth:"последний платёж (месяц)",addDebt:"+ обязательство",
+  perMonth:"в месяц",accounts:"Счета",addAccount:"+ счёт",lastChange:"Последнее изменение",vsPrev:"к прошлому месяцу",
+  planVsSpent:"План расходов и потрачено",whereMoney:"На что планируем",whereSpent:"На что потратили",balHist:"Остатки по месяцам",
+  noSpent:"Расходы ещё не внесены – появятся после добавления расходов или загрузки выписок.",
+  addToCal:"Добавить в календарь",what:"Что? (напр. Праздники у сестры)",type:"Тип",who:"Кого касается",from:"С",to:"По (необязательно)",
+  time:"Время (необязательно)",note:"Заметка (необязательно)",yearly:"повторять каждый год",shopsClosed:"Магазины закрыты",shopsOpen:"Торговое воскресенье – магазины открыты",
+  shops14:"Магазины работают короче (обычно до 14:00)",sundayClosed:"Воскресенье – большинство магазинов закрыто",holiday:"Государственный праздник – выходной",
+  important:"Важный день (не выходной)",nothing:"Ничего не запланировано.",today:"сегодня",tomorrow:"завтра",inDays:"через {n} дн.",
+  both:"Оба",shopEmpty:"Список пуст.",shopAdd:"Добавить (напр. молоко)",removeBought:"Удалить купленное",shopList:"Список покупок",
+  confirmDel:"Удалить?",enterAmount:"Введите сумму.",enterNameDate:"Введите название и дату.",addedBy:"добавил(а)",version:"версия",
+  monthPlanTitle:"План на месяц",gotowkaNote:"из наличных Ильи",zostajeNote:"доходы минус все запланированные расходы",nowBtn:"Сегодня",category:"Категория",summary:"План и расходы",tapGroup:"Нажмите на группу, чтобы увидеть подробности.",where:"Где",yearGoal:"Цель на год",saved:"Собрано",cash:"Наличные",addGoal:"+ цель",imports:"Выписки",impTitle:"Загрузить выписку из банка",impInfo:"Выберите файлы из банка: ING и VeloBank (CSV), CA24 и Millennium (PDF). Можно несколько сразу. Файлы читаются только на этом устройстве – в базу попадают только дата, сумма, описание и категория.",impChoose:"Выбрать файлы",impNone:"В этих файлах нет расходов для импорта.",impSkip:"— пропустить —",impSave:"Сохранить отмеченные расходы",impStatusT:"свой перевод",impStatusL:"запомнено",impStatusA:"автоматически",impStatusQ:"нужно выбрать",impDone:"Сохранено расходов: {n}.",impReading:"Читаю файлы…",impSkipped:"Пропущено поступлений: {n} (доходы, возвраты, свои переводы).",impUnknown:"Неизвестный формат файла: {f}",fullTable:"Полная таблица",compact:"Вид для телефона",tapMonth:"Нажмите на месяц, чтобы увидеть подробности.",name2:"Название",left2:"Осталось",editDebts:"Изменить обязательства",
+  tSpiz:"Кладовая",toShop:"Недостающее в покупки",ready:"Готово",spizInfo:"«Есть» – сколько дома (меняй + и −). «Нужно» – сколько хотим иметь. Красным – чего не хватает.",
+  have:"Есть",need:"Нужно",addedToShop:"Добавлено в список покупок: {n}",yearEditInfo:"Вводите суммы как в Excel. Название меняется нажатием на него, группу (счёт) – списком рядом. Суммы считаются сразу – в конце нажмите Сохранить.",
+  impBal:"Остатки из выписок",savingsAcc:"сберегательный",impBalDone:"Сохранено остатков: {n}.",fromBal:"по остатку",goalBalInfo:"Если выбрать счёт, «Собрано» берётся из остатка этого счёта. Для наличных – вручную.",
+  mortgage:"Ипотека",fromMom:"от мамы",fromYou:"доплачивает Моника",
+  gsTitle:"Google Таблица",gsInfo:"Вставьте ссылку на таблицу с планом.",gsOpen:"Открыть таблицу",gsSync:"Синхронизировать",gsLast:"Последняя синхронизация",
+  gsNever:"Ещё не синхронизировано",gsDisconnect:"отключить таблицу",gsWorking:"Загружаю план из таблицы…",gsWrongUser:"Выберите тот же аккаунт Google.",gsErr:"Не удалось",
+  gsApiOff:"Нужно включить Google Sheets API.",gsNotFound:"Таблица не найдена.",gsNoAccess:"Нет доступа к таблице.",gsEmpty:"План в таблице не найден.",
+  gsDone:"Готово! План загружен: {y}.",gsBadLink:"Это не ссылка на Google Таблицу.",
+  split:"Разделить по позициям",part:"часть",byPlan:"Суммы по плану",unsplit:"Не делить",toSplit:"Осталось распределить:"}
+};
+let LANG=localStorage.getItem("lang")||"pl";
+const t=(k,v={})=>(TX[LANG][k]||TX.pl[k]||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]);
+const LOC=()=>LANG==="ru"?"ru-RU":"pl-PL";
+
+const GRUPY=[
+ {id:"stale",pl:"Wydatki stałe (ING)",ru:"Постоянные расходы (ING)",kolor:"#e8833a"},
+ {id:"osobiste",pl:"Wydatki osobiste (Millennium)",ru:"Личные расходы (Millennium)",kolor:"#d4a017"},
+ {id:"zdrowie",pl:"Zdrowie + rezerwa (VeloBank)",ru:"Здоровье (VeloBank)",kolor:"#3aa76d"},
+ {id:"zmienne",pl:"Koszty zmienne (CA24)",ru:"Переменные: еда, бензин (CA24)",kolor:"#3b82c4"},
+ {id:"oszczednosci",pl:"Oszczędności w banku",ru:"Сбережения в банке",kolor:"#159a9c"},
+ {id:"gotowka",pl:"Cele gotówkowe (koperty)",ru:"Наличные цели (конверты)",kolor:"#8e5bc4"},
+ {id:"gotwyd",pl:"Wydatki z gotówki",ru:"Расходы наличными",kolor:"#a0522d"}];
+const gN=g=>GRUPY.find(x=>x.id===g)?.[LANG]||g;
+const gK=g=>GRUPY.find(x=>x.id===g)?.kolor||"#999";
+const TYPY={urodziny:{pl:"🎂 Urodziny",ru:"🎂 День рождения"},urlop:{pl:"🏖️ Urlop",ru:"🏖️ Отпуск"},wydarzenie:{pl:"🎉 Wydarzenie",ru:"🎉 Событие"},
+ platnosc:{pl:"💳 Płatność",ru:"💳 Платёж"},inne:{pl:"📌 Inne",ru:"📌 Другое"}};
+const OSOBY={M:{pl:"Monika",ru:"Моника",k:"var(--m)"},I:{pl:"Illia",ru:"Илья",k:"var(--i)"},O:{pl:"Oboje",ru:"Оба",k:"var(--o)"}};
+
+// ================= święta w Polsce =================
+function wielkanoc(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+ h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da);}
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const cacheSw={};
+function swieta(y){
+ if(cacheSw[y]) return cacheSw[y];
+ const E=wielkanoc(y), r={};
+ const H=(d,pl,ru,opl,oru,wolne=true)=>{r[iso(d)]={pl,ru,opl,oru,wolne}};
+ H(new Date(y,0,1),"Nowy Rok","Новый год","Początek roku. Sklepy zamknięte.","Начало года. Магазины закрыты.");
+ H(new Date(y,0,6),"Trzech Króli","Богоявление (Три короля)","Święto kościelne. Ludzie piszą kredą na drzwiach K+M+B i rok. Sklepy zamknięte.","Католический праздник. Мелом пишут на дверях K+M+B и год. Магазины закрыты.");
+ H(E,"Wielkanoc","Католическая Пасха","Najważniejsze święto katolickie. Rano rodzinne śniadanie z jajkami poświęconymi w sobotę. Sklepy zamknięte.","Главный католический праздник. Утром семейный завтрак с яйцами, освящёнными в субботу. Магазины закрыты.");
+ H(addD(E,1),"Poniedziałek Wielkanocny (Lany Poniedziałek)","Пасхальный понедельник («Мокрый понедельник»)","Tradycja oblewania się wodą – uważaj na ulicy! Sklepy zamknięte.","Традиция обливать друг друга водой – будь осторожен на улице! Магазины закрыты.");
+ H(new Date(y,4,1),"Święto Pracy","Праздник труда","Początek „majówki” – wiele osób bierze wolne do 3 maja. Sklepy zamknięte.","Начало «майских» – многие отдыхают до 3 мая. Магазины закрыты.");
+ H(new Date(y,4,3),"Święto Konstytucji 3 Maja","День Конституции 3 мая","Święto narodowe, flagi na domach. Sklepy zamknięte.","Национальный праздник, на домах флаги. Магазины закрыты.");
+ H(addD(E,49),"Zielone Świątki","Троица (Пятидесятница)","Święto kościelne, zawsze w niedzielę. Sklepy zamknięte.","Церковный праздник, всегда в воскресенье. Магазины закрыты.");
+ H(addD(E,60),"Boże Ciało","Праздник Тела и Крови Христовых","Procesje na ulicach, możliwe utrudnienia w ruchu. Sklepy zamknięte.","Крестные ходы на улицах, возможны помехи движению. Магазины закрыты.");
+ H(new Date(y,7,15),"Wniebowzięcie NMP / Święto Wojska Polskiego","Успение Богородицы / День Войска Польского","Święto kościelne i wojskowe. Sklepy zamknięte.","Церковный и военный праздник. Магазины закрыты.");
+ H(new Date(y,10,1),"Wszystkich Świętych","День всех святых","Rodziny jadą na cmentarze, palą znicze na grobach. Duże korki. Sklepy zamknięte.","Семьи едут на кладбища, зажигают свечи на могилах. Большие пробки. Магазины закрыты.");
+ H(new Date(y,10,11),"Narodowe Święto Niepodległości","День независимости","Najważniejsze święto państwowe, marsze i flagi. Sklepy zamknięte.","Главный государственный праздник, марши и флаги. Магазины закрыты.");
+ H(new Date(y,11,24),"Wigilia","Сочельник (Вигилия)","Od 2025 r. dzień wolny. Wieczorem uroczysta kolacja: 12 potraw, opłatek, puste miejsce przy stole dla gościa. Sklepy zamknięte.","С 2025 г. выходной. Вечером торжественный ужин: 12 блюд, облатка, пустое место за столом для гостя. Магазины закрыты.");
+ H(new Date(y,11,25),"Boże Narodzenie","Католическое Рождество","Rodzinne święto. Sklepy zamknięte.","Семейный праздник. Магазины закрыты.");
+ H(new Date(y,11,26),"Drugi dzień świąt","Второй день Рождества","Odwiedziny u rodziny. Sklepy zamknięte.","Визиты к родственникам. Магазины закрыты.");
+ // ważne dni, nie wolne
+ const W=(d,pl,ru,opl,oru)=>{const k=iso(d); if(!r[k]) r[k]={pl,ru,opl,oru,wolne:false}};
+ W(new Date(y,0,21),"Dzień Babci","День бабушки","Wnuki odwiedzają babcie, kwiaty lub drobny prezent.","Внуки навещают бабушек, цветы или небольшой подарок.");
+ W(new Date(y,0,22),"Dzień Dziadka","День дедушки","Jak Dzień Babci – dla dziadków.","Как День бабушки – для дедушек.");
+ W(addD(E,-52),"Tłusty Czwartek","Жирный четверг","Wszyscy jedzą pączki – kolejki w cukierniach!","Все едят пончики (пончки) – очереди в кондитерских!");
+ W(new Date(y,1,14),"Walentynki","День святого Валентина","Święto zakochanych.","День влюблённых.");
+ W(new Date(y,2,8),"Dzień Kobiet","Международный женский день","Kwiaty dla kobiet – w Polsce mniej hucznie niż w Rosji.","Цветы для женщин – в Польше скромнее, чем в России.");
+ W(addD(E,-1),"Wielka Sobota","Великая суббота","Święcenie pokarmów w kościele (koszyczek). Sklepy otwarte krócej.","Освящение еды в церкви (корзинка). Магазины работают короче.");
+ W(new Date(y,4,26),"Dzień Matki","День матери","Bardzo ważny w Polsce – kwiaty i życzenia dla mamy (i teściowej!).","Очень важен в Польше – цветы и поздравления маме (и тёще!).");
+ W(new Date(y,5,23),"Dzień Ojca","День отца","Życzenia dla taty.","Поздравления папе.");
+ W(new Date(y,10,30),"Andrzejki","Андреевский вечер","Wieczór wróżb – lanie wosku.","Вечер гаданий – льют воск.");
+ W(new Date(y,11,6),"Mikołajki","День святого Николая","Drobne prezenty, zwłaszcza dla dzieci.","Небольшие подарки, особенно детям.");
+ W(new Date(y,11,31),"Sylwester","Новогодняя ночь","Zabawa i fajerwerki o północy.","Праздник и фейерверки в полночь.");
+ // niedziele handlowe
+ const nh=new Set(); const lastSun=m=>{const d=new Date(y,m+1,0);while(d.getDay()!==0)d.setDate(d.getDate()-1);return d};
+ [0,3,5,7].forEach(m=>nh.add(iso(lastSun(m)))); nh.add(iso(addD(E,-7)));
+ const w=new Date(y,11,23); while(w.getDay()!==0) w.setDate(w.getDate()-1); for(let i=0;i<3;i++){nh.add(iso(w)); w.setDate(w.getDate()-7);}
+ return cacheSw[y]={dni:r,nh,ws:iso(addD(E,-1))};
+}
+function sklepy(d){ // zwraca {txt,cls}
+ const s=swieta(d.getFullYear()), k=iso(d);
+ if(s.dni[k]?.wolne) return {txt:t("shopsClosed"),cls:"red"};
+ if(s.nh.has(k)) return {txt:t("shopsOpen"),cls:""};
+ if(k===s.ws) return {txt:t("shops14"),cls:"red"};
+ if(d.getDay()===0) return {txt:t("sundayClosed"),cls:"red"};
+ return null;
+}
+
+
+function plNum(s){s=String(s).trim();let neg=false;if(s.endsWith("-")){neg=true;s=s.slice(0,-1)}if(s.startsWith("-")){neg=true;s=s.slice(1)}
+ s=s.replace(/[\s\u00a0]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",",".");const n=parseFloat(s);return isNaN(n)?0:(neg?-n:n)}
+async function pdfLines(pdfjs,data){
+ const doc=await pdfjs.getDocument({data}).promise;const out=[];
+ for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p);const tc=await pg.getTextContent();
+  const rows=[];tc.items.forEach(it=>{if(!it.str.trim())return;const y=Math.round(it.transform[5]);const x=it.transform[4];
+   let r=rows.find(r=>Math.abs(r.y-y)<=2);if(!r){r={y,it:[]};rows.push(r)}r.it.push({x,s:it.str})});
+  rows.sort((a,b)=>b.y-a.y).forEach(r=>out.push(r.it.sort((a,b)=>a.x-b.x).map(i=>i.s).join(" ").replace(/\s+/g," ").trim()))}
+ return out}
+function parseCA24(L){
+ const tx=[];let cur=null;const AM="(-?\\d{1,3}(?:[ \\u00a0]\\d{3})*,\\d{2})";
+ const re=new RegExp("^(\\d{4}-\\d{2}-\\d{2}) Opis operacji: (.*?) "+AM+" "+AM+"$");
+ for(const l of L){const m=l.match(re);
+  if(m){cur={bank:"CA24",data:m[1],typ:m[2],kwota:plNum(m[3]),opis:"",tytul:"",kontr:""};tx.push(cur);continue}
+  if(!cur)continue;
+  let mm;if(mm=l.match(/^Miejsce transakcji: (.*?)( Data transakcji:.*)?$/))cur.opis=mm[1];
+  else if(mm=l.match(/^Tytuł operacji: (.*)$/))cur.tytul=mm[1];
+  else if(mm=l.match(/^Odbiorca: (.*)$/))cur.kontr=cur.kontr||mm[1];
+  else if(/^(SALDO KOŃCOWE|DOKUMENT SPORZĄDZONY)/.test(l))cur=null}
+ const r=tx.map(t=>({...t,opis:t.opis||[t.typ,t.tytul,t.kontr].filter(Boolean).join(" · ")}));
+ const sk=L.find(l=>/^SALDO KOŃCOWE/.test(l)),dz=(L.find(l=>/z dnia \d{4}-\d{2}-\d{2}/.test(l))||"").match(/z dnia (\d{4}-\d{2}-\d{2})/);
+ r.salda=sk?[{bank:"CA24",typ:"biez",kw:plNum(sk.replace(/^SALDO KOŃCOWE:?/,"")),data:dz?dz[1]:(tx[tx.length-1]?.data||"")}]:[];return r}
+function parseMillennium(L){
+ const tx=[];let cur=null;const re=/^(\d{4}-\d{2}-\d{2}) (\d{4}-\d{2}-\d{2}) (.+?) ([\d.]+,\d{2}-?) ([\d.]+,\d{2}-?)$/;
+ for(const l of L){const m=l.match(re);
+  if(m){cur={bank:"Millennium",data:m[1],typ:m[3],kwota:plNum(m[4]),extra:[]};tx.push(cur);continue}
+  if(!cur)continue;
+  if(/^(SUMA |SALDO |www\.bankmillennium|strona |DATA|KSIĘG|WAL\. OPIS|RACHUNKI BIEŻĄCE|Informujemy)/.test(l)){if(/^(SUMA |RACHUNKI|Informujemy)/.test(l))cur=null;continue}
+  if(/^(Karta:|Dnia:|Kwota transakcji:|ZLECENIODAWCA:|DATA NADANIA:|Na nr tel)/.test(l))continue;
+  cur.extra.push(l)}
+ let sec="biez";const sal=[];const okr=(L.find(l=>/za okres od/.test(l))||"").match(/do (\d\d)\.(\d\d)\.(\d{4})/);const dEnd=okr?okr[3]+"-"+okr[2]+"-"+okr[1]:"";
+ for(const l of L){if(/^Millennium 360.*WALUTA/.test(l))sec="biez";else if(/^Konto Oszcz.*WALUTA/.test(l))sec="oszcz";
+  const m2=l.match(/^SALDO KOŃCOWE: ([\d.]+,\d{2}-?)/);if(m2)sal.push({bank:"Millennium",typ:sec,kw:plNum(m2[1]),data:dEnd})}
+ const r=tx.map(t=>{const ex=t.extra.filter(x=>!/^(Z R-ku|Na R-k):/.test(x));const rk=t.extra.find(x=>/^(Z R-ku|Na R-k):/.test(x));
+  return{bank:t.bank,data:t.data,typ:t.typ,kwota:t.kwota,opis:(ex.slice(0,2).join(" · ")||t.typ),kontr:ex[0]||""}});r.salda=sal;return r}
+function splitCsv(line,sep){const out=[];let cur="",q=false;for(let i=0;i<line.length;i++){const c=line[i];
+ if(c==='"'){if(q&&line[i+1]==='"'){cur+='"';i++}else q=!q}else if(c===sep&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out.map(s=>s.trim())}
+function parseING(text){
+ const L=text.split(/\r?\n/);const h=L.findIndex(l=>l.startsWith('"Data transakcji"'));if(h<0)return[];const tx=[];const sal={};
+ for(const l of L.slice(h+1)){const c=splitCsv(l,";");if(!/^\d{4}-\d{2}-\d{2}$/.test(c[0]||""))continue;
+  if(c[14]&&c[15]&&!sal[c[14]]&&(c[16]||"PLN")==="PLN")sal[c[14]]={bank:"ING",typ:/oszcz/i.test(c[14])?"oszcz":"biez",kw:plNum(c[15]),data:c[0]};
+  if(!c[8])continue; // blokady pomijamy
+  tx.push({bank:"ING",data:c[0],typ:(c[6]||"").trim(),kwota:plNum(c[8]),opis:(c[2]||"").replace(/\s+/g," ").trim(),tytul:(c[3]||"").replace(/\s+/g," ").trim(),kontr:(c[2]||"").trim()})}
+ const r=tx.map(t=>({...t,opis:/Przelew|PRZELEW/.test(t.typ)||!t.opis?[t.opis,t.tytul].filter(Boolean).join(" · "):t.opis}));r.salda=Object.values(sal);return r}
+function parseVelo(text){
+ const L=text.split(/\r?\n/);const h=L.findIndex(l=>l.startsWith("Data księgowania"));if(h<0)return[];const tx=[];let sal=null;
+ for(const l of L.slice(h+1)){const c=splitCsv(l,",");if(!/^\d{4}-\d{2}-\d{2}$/.test(c[1]||""))continue;if(!sal&&c[8])sal={bank:"VeloBank",typ:"biez",kw:plNum(c[8]),data:c[0]};
+  let op=(c[5]||"").split("|")[0];if(/VeloBank/i.test(op)){const m=(c[7]||"").match(/PLN w ([^,]+)/)||(c[7]||"").match(/^([^,]+),/);op=m?m[1]:op}
+  tx.push({bank:"VeloBank",data:c[1],typ:c[2],kwota:plNum(c[3]),opis:[op,/Przelew/.test(c[2])?c[7]:""].filter(Boolean).join(" · "),tytul:c[7]||"",kontr:c[5]||""})}
+ tx.salda=sal?[sal]:[];return tx}
+
+// ================= wyciągi: reguły =================
+const REGULY=[
+ [/KREDYTU NR 107638|GNB SPÓŁKA/i,"sta_hipotek"],[/SPŁATA ZADŁUŻENIA KARTY|SPŁATA KARTY|SPLATA KARTY/i,"sta_kartakredytowaing"],
+ [/WŁASN|WLASN|PRZELEW WŁASNY|WPŁATOMAT|SPŁATA KARTY|SPLATA KARTY|OSZCZĘDNOŚCI$/i,"__T"],
+ [/ALIOR BANK BLIK/i,"sta_rata346z"],[/SPŁATA RATY KREDYTU|^CA24 · SPLATA/i,"sta_rata129z"],
+ [/TAURON/i,"sta_prad"],[/24\.PLAY\.PL/i,"sta_internettv"],[/DOLADOWANIA\.PLAY/i,"sta_telefonmoj"],[/PREMIUMMOBILE/i,"sta_telefonmeza"],
+ [/FITNESS|XTREME FIT/i,"sta_siownia"],[/CDA PL/i,"sta_cda"],[/PLAYSTATION/i,"sta_playstation"],[/NETFLIX/i,"sta_netflix"],[/DISNEY/i,"sta_disney"],
+ [/HBO|MAX\.COM/i,"sta_hbo"],[/AMAZON|PRIME VIDEO/i,"sta_prime"],[/FITATU/i,"sta_fitatu"],[/FUNDACJ/i,"sta_fundacje"],
+ [/APTEKA|DOZ |ZIKO|LEKOSFERA/i,"zdr_leki"],[/SZPITAL|LUX ?MED|MEDICOVER|PRZYCHODNIA|ENEL-MED/i,"zdr_wizytylekarskie"],
+ [/ORLEN|SHELL|BP-|MOYA|CIRCLE K|LOTOS|AMIC|STACJA PALIW/i,"zmi_paliwo"],
+ [/MAXI ZOO|ZOOPLUS|KAKADU|WETERYNAR/i,"zmi_zwierzetakarmawetery"],
+ [/ROSSMANN|HEBE|TEDI|PEPCO/i,"zmi_chemia"],
+ [/BIEDRONKA|DINO |LIDL|KAUFLAND|ALDI|STOKROTKA|AUCHAN|ZABKA|ŻABKA|NETTO|CARREFOUR|LEWIATAN|POLOMARKET|PIEKARNIA|DOLNICKI|INTERMARCHE|MIĘSNY/i,"zmi_jedzenie"],
+ [/KFC|MCDONALD|KEBAB|PIZZ|BURGER|RESTAURAC|SUSHI|NALEŚNIK/i,"oso_restauracje"],
+ [/DEICHMANN|CCC|SINSAY|RESERVED|HOUSE |CROPP|H&M|ZALANDO/i,"oso_ubraniaibuty"],
+ [/TABAK|INMEDIO|RUCH /i,"oso_drobnewydatkimonia"],[/ILLIA SOBOL|ILLLIA|^ILLIA/i,"oso_drobnewydatkimeza"],
+ [/KOKONKI|REKODZIEL|EMPIK/i,"oso_hobbydekoracje"],[/LEANBOOKS|KURS|SZKOLENI/i,"sta_naukakursy"]];
+function znajdzKonto(bank,typ){const key={CA24:/CA24|credit/i,Millennium:/mill?enn?ium|milenium/i,ING:/\bING\b/i,VeloBank:/velo/i}[bank];
+ const k=(S.ust.konta||[]).filter(n=>key.test(n)&&(typ==="oszcz"?/oszcz/i.test(n):!/oszcz/i.test(n)));return k[0]||""}
+const kluczOp=o=>String(o||"").toUpperCase().replace(/[^A-ZĄĆĘŁŃÓŚŹŻ ]/g," ").split(/\s+/).filter(w=>w.length>=3&&!["POL","PLN","SKLEP"].includes(w)).slice(0,2).join(" ");
+const SLOWA_OPLAT=[[/WOD/,"sta_woda"],[/KUBŁ|KUBL|ŚMIECI|SMIECI/,"sta_wywozsmieci"],[/PRĄD|PRAD|PIEC/,"sta_dopatadopradumamy"],[/RTV/,"sta_abonamentrtv"],[/PODAT/,"sta_podatekzadom"]];
+function podzielWgPlanu(rok,miesiac,kwota,pids){
+ const pm=planM(miesiac);const poz=(S.plan[rok]?.pozycje||[]);pids=pids.filter(p=>poz.some(x=>x.id===p));if(!pids.length)return null;
+ const plan=pids.map(p=>num(pm.poz.find(x=>x.id===p)?.kw));const parts=pids.map((pid,j)=>({pid,kw:plan[j]}));
+ const suma=sum(plan);if(suma>kwota||suma===0){const f=suma?kwota/suma:0;parts.forEach((x,j)=>x.kw=suma?Math.round(plan[j]*f*100)/100:Math.round(kwota/pids.length*100)/100)}
+ const reszta=Math.round((kwota-sum(parts.map(x=>x.kw)))*100)/100;parts[parts.length-1].kw=Math.round((parts[parts.length-1].kw+reszta)*100)/100;return parts}
+function kategoria(tx){
+ const txt=(tx.opis+" "+(tx.tytul||"")+" "+(tx.kontr||"")).toUpperCase();
+ const k=kluczOp(tx.opis);const kw=Math.abs(tx.kwota);
+ const lr=k?S.reguly[k]:undefined;
+ if(lr&&typeof lr==="object"&&lr.split){const parts=podzielWgPlanu(tx.data.slice(0,4),tx.data.slice(0,7),kw,lr.split);if(parts)return{pid:"__S",parts,st:"L"}}
+ const op=txt.match(/OPŁATY\s*\(([^)]*)\)|OPLATY\s*\(([^)]*)\)/);
+ if(op&&tx.kwota<0){const lista=(op[1]||op[2]||"");const pids=[];SLOWA_OPLAT.forEach(([re,p])=>{if(re.test(lista)&&!pids.includes(p))pids.push(p)});
+  if(pids.length>1){const parts=podzielWgPlanu(tx.data.slice(0,4),tx.data.slice(0,7),kw,pids);if(parts)return{pid:"__S",parts,st:"A"}}
+  if(pids.length===1)return{pid:pids[0],st:"A"}}
+ if(lr!==undefined&&typeof lr!=="object")return{pid:lr,st:"L"};
+ for(const[re,pid]of REGULY){if(re.test(txt))return pid==="__T"?{pid:"",st:"T"}:{pid,st:"A"}}
+ if(/DYLONG MONIKA|MONIKA DYLONG/i.test(txt)&&!/RATY KREDYTU/i.test(txt))return{pid:"",st:"T"};
+ return{pid:"",st:"Q"}}
+function hashId(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+let PDFJS=null;
+async function czytajPlik(f){
+ const buf=await f.arrayBuffer();
+ if(/\.pdf$/i.test(f.name)||new TextDecoder().decode(buf.slice(0,5))==="%PDF-"){
+  if(!PDFJS){PDFJS=await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs");PDFJS.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.mjs"}
+  const L=await pdfLines(PDFJS,new Uint8Array(buf));const all=L.join("\n");
+  if(/Credit Agricole/i.test(all))return parseCA24(L);if(/millennium/i.test(all))return parseMillennium(L);return null}
+ let txt=new TextDecoder("utf-8").decode(buf);if(txt.includes("\uFFFD"))txt=new TextDecoder("windows-1250").decode(buf);
+ if(/Data księgowania,Data operacji/.test(txt))return parseVelo(txt);
+ if(/"Data transakcji"/.test(txt))return parseING(txt);return null}
+
+// ================= stan =================
+const S={user:null,tab:"start",fin:"plan",miesiac:dzisM(),rok:new Date().getFullYear(),
+ plan:{},ust:{konta:[],cele:[]},zob:[],salda:{},wydatki:[],wydRok:[],zakupy:[],wydarzenia:[],
+ edit:{},formWyd:false,calM:dzisM(),calSel:iso(new Date()),imp:[],impSalda:[],impInfo:"",reguly:{},rokFull:false,rokEdit:false,spiz:[]};
+let unsubs=[],unsubW=null,unsubWR=null;
+
+function dzisM(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+const zl=n=>(Number(n)||0).toLocaleString(LOC(),{style:"currency",currency:"PLN",maximumFractionDigits:0});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=parseFloat(String(v??"").replace(",",".").replace(/\s/g,""));return isNaN(n)?0:n};
+const mName=(m,short)=>{const[y,mm]=m.split("-");const s=new Date(+y,+mm-1,1).toLocaleDateString(LOC(),{month:short?"short":"long",year:short?undefined:"numeric"});return s.charAt(0).toUpperCase()+s.slice(1)};
+const shiftM=(m,d)=>{let[y,mm]=m.split("-").map(Number);mm+=d;while(mm<1){mm+=12;y--}while(mm>12){mm-=12;y++}return y+"-"+String(mm).padStart(2,"0")};
+const me=()=>DOMOWNICY[S.user?.email]||{};
+const ktoTxt=()=>me().imie||"";
+const sum=a=>a.reduce((x,y)=>x+num(y),0);
+
+// ================= logowanie =================
+document.getElementById("lang").onclick=()=>{LANG=LANG==="pl"?"ru":"pl";localStorage.setItem("lang",LANG);upd()};
+document.getElementById("wyloguj").onclick=()=>signOut(auth);
+function upd(){document.getElementById("lang").textContent=LANG==="pl"?"RU":"PL";document.getElementById("wyloguj").textContent=t("logout");navR();render()}
+
+onAuthStateChanged(auth,async user=>{
+ unsubs.forEach(u=>u());unsubs=[];if(unsubW){unsubW();unsubW=null}if(unsubWR){unsubWR();unsubWR=null}
+ S.user=user;
+ document.getElementById("wyloguj").classList.toggle("hidden",!user);
+ if(user&&DOMOWNICY[user.email]&&!localStorage.getItem("lang")){LANG=DOMOWNICY[user.email].jezyk;}
+ upd();
+ if(!user){document.getElementById("nav").classList.add("hidden");return loginScreen()}
+ if(!DOMOWNICY[user.email]){document.getElementById("nav").classList.add("hidden");
+  $app.innerHTML=`<div class="card center"><h2 style="justify-content:center">${t("noAccess")}</h2><p class="muted">${esc(user.email)}</p></div>`;return}
+ document.getElementById("nav").classList.remove("hidden");
+ try{await seed();sub()}catch(e){$app.innerHTML=`<div class="card"><b>Błąd / Ошибка</b><p class="muted">${esc(e.message)}</p></div>`}
+});
+function loginScreen(){
+ $app.innerHTML=`<div class="card center"><div style="font-size:56px">🏡</div><h2 style="justify-content:center">${t("welcome")}</h2>
+ <p class="muted">${t("loginInfo")}</p><button class="btn" id="zaloguj">${t("login")}</button><p class="muted" style="margin-top:18px">${t("version")} ${WERSJA}</p></div>`;
+ document.getElementById("zaloguj").onclick=async()=>{
+  const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+  try{await signInWithPopup(auth,p)}catch(e){
+   if(e.code==="auth/popup-closed-by-user"||e.code==="auth/cancelled-popup-request")return;
+   if(e.code==="auth/popup-blocked")return alert("Przeglądarka zablokowała okienko logowania. Zezwól na wyskakujące okienka.");
+   alert("Błąd logowania ("+e.code+")");}
+ };
+}
+async function seed(){
+ const u=doc(db,"dom","ustawienia");
+ if(!(await getDoc(u)).exists()){
+  let cele=[["💰","Poduszka finansowa",15000],["👵","Emerytura (IKE + IKZE)",0,6000],["🏠","Nadpłata hipoteki",0],["🚗","OC",0],["🔥","Pelet",0],["🛠️","Remont",0],["🏖️","Wakacje",0],["🔧","Naprawy auta",0],["❓","Nieprzewidziane",0]].map(([ikona,nazwa,cel,z])=>({ikona,nazwa,cel,zebrane:z||0}));
+  const stare=await getDoc(doc(db,"dom","cele")); if(stare.exists()&&stare.data().lista?.length) cele=stare.data().lista;
+  const konta=["ING (stałe)","CA24 (zmienne)","VeloBank (zdrowie)","Millennium (osobiste)","ING oszczędnościowe","CA24 oszczędnościowe","Millennium oszczędnościowe","Gotówka – koperty"];
+  const b=writeBatch(db);
+  b.set(u,{konta,cele,wersjaPlanu:4,spizSeed:true});SPIZ.forEach((n,i)=>b.set(doc(db,"spizarnia","s"+i),{nazwa:n,mam:0,potrzeba:1,kol:i}));
+  b.set(doc(db,"dom","zobowiazania"),{lista:[
+   {id:"r129",nazwa:"Rata Arnold (CA24)",rata:128.7,wszystkich:20,koniec:"2028-04",dzien:1},
+   {id:"r346",nazwa:"Rata rowery (Alior)",rata:346.53,wszystkich:15,koniec:"2027-11",dzien:10},
+   {id:"hip",nazwa:"Hipoteka (przelewa mama)",rata:2400,wszystkich:0,koniec:"",dzien:26},
+   {id:"alim",nazwa:"Alimenty",rata:500,wszystkich:0,koniec:"",dzien:10}]});
+  for(const y of Object.keys(SEED)){ if(!(await getDoc(doc(db,"plan",y))).exists()) b.set(doc(db,"plan",y),SEED[y]); }
+  await b.commit();
+ } else await migruj();
+}
+const SPIZ=["Płyn do płukania","Szampon","Chusteczki","Worki na śmieci","Woda","Kawa","Herbata","Mleko","Ryż","Makaron","Kasza","Groch","Mąka","Mleko w proszku","Dżem","Czekolada",
+ "Konserwy mięsne","Konserwy rybne","Kukurydza","Pomidory w puszce","Mrożone warzywa","Mrożone owoce","Miód","Bandaże","Plastry","Tabletki"];
+async function migruj(){
+ const u=doc(db,"dom","ustawienia");const d=(await getDoc(u)).data()||{};
+ const b=writeBatch(db);let zm=false;const nowe={...d};
+ if((d.wersjaPlanu||0)<4){
+  for(const y of Object.keys(SEED)) b.set(doc(db,"plan",y),SEED[y]);
+  let cele=(d.cele||[]).map(c=>({...c,ikona:c.ikona==="🐷"?"💰":c.ikona}));
+  if(!cele.some(c=>/emerytur/i.test(c.nazwa)))cele.push({ikona:"👵",nazwa:"Emerytura (IKE + IKZE)",cel:0,zebrane:6000,konto:""});
+  nowe.cele=cele;nowe.wersjaPlanu=4;zm=true;
+  const z=(await getDoc(doc(db,"dom","zobowiazania"))).data()?.lista||[];
+  const z2=z.map(x=>x.id==="r129"?{...x,nazwa:"Rata Arnold (CA24)"}:x.id==="r346"?{...x,nazwa:"Rata rowery (Alior)"}:x);
+  if(!z2.some(x=>x.id==="hip"))z2.push({id:"hip",nazwa:"Hipoteka (przelewa mama)",rata:2400,wszystkich:0,koniec:"",dzien:26});
+  b.set(doc(db,"dom","zobowiazania"),{lista:z2});
+ }
+ if(!d.spizSeed){SPIZ.forEach((n,i)=>b.set(doc(db,"spizarnia","s"+i),{nazwa:n,mam:0,potrzeba:1,kol:i}));nowe.spizSeed=true;zm=true}
+ if(zm){b.set(u,nowe);await b.commit()}
+}
+function sub(){
+ unsubs.push(onSnapshot(doc(db,"dom","ustawienia"),s=>{S.ust=s.data()||{konta:[],cele:[]};render()}));
+ unsubs.push(onSnapshot(doc(db,"dom","zobowiazania"),s=>{S.zob=s.data()?.lista||[];render()}));
+ unsubs.push(onSnapshot(doc(db,"dom","reguly"),s=>{S.reguly=s.data()?.map||{}}));
+ unsubs.push(onSnapshot(collection(db,"spizarnia"),s=>{S.spiz=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
+ unsubs.push(onSnapshot(collection(db,"plan"),s=>{S.plan={};s.docs.forEach(d=>S.plan[d.id]=d.data());render()}));
+ unsubs.push(onSnapshot(collection(db,"salda"),s=>{S.salda={};s.docs.forEach(d=>S.salda[d.id]=d.data());render()}));
+ unsubs.push(onSnapshot(collection(db,"zakupy"),s=>{S.zakupy=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
+ unsubs.push(onSnapshot(collection(db,"wydarzenia"),s=>{S.wydarzenia=s.docs.map(d=>({id:d.id,...d.data()}));render()}));
+ subW();subWR();
+}
+function subW(){if(unsubW)unsubW();unsubW=onSnapshot(query(collection(db,"wydatki"),where("miesiac","==",S.miesiac)),s=>{S.wydatki=s.docs.map(d=>({id:d.id,...d.data()}));render()})}
+function subWR(){if(unsubWR)unsubWR();unsubWR=onSnapshot(query(collection(db,"wydatki"),where("miesiac",">=",S.rok+"-01"),where("miesiac","<=",S.rok+"-12")),s=>{S.wydRok=s.docs.map(d=>d.data());render()})}
+
+// ================= nawigacja / render =================
+function navR(){const n=document.getElementById("nav");
+ n.innerHTML=[["start","🏠","tStart"],["finanse","💰","tFin"],["kalendarz","📅","tCal"],["zakupy","🛒","tShop"],["spiz","🥫","tSpiz"]]
+  .map(([id,ic,k])=>`<button data-tab="${id}" class="${S.tab===id?"on":""}"><span>${ic}</span>${t(k)}</button>`).join("")}
+document.getElementById("nav").onclick=e=>{const b=e.target.closest("button[data-tab]");if(!b)return;S.tab=b.dataset.tab;navR();render();scrollTo(0,0)};
+
+function render(){
+ if(!S.user||!DOMOWNICY[S.user.email])return;
+ const key=el=>el.id||[...el.attributes].filter(a=>a.name.startsWith("data-")).map(a=>a.name+"="+a.value).join("&");
+ const keep={};let fok=null;
+ $app.querySelectorAll("input,select,textarea").forEach(el=>{if(el.dataset.nokeep!==undefined||el.type==="file")return;if(el.type!=="checkbox"||el.id)keep[key(el)]=el.type==="checkbox"?el.checked:el.value});
+ if(document.activeElement&&$app.contains(document.activeElement))fok=key(document.activeElement);
+ const v={start,finanse,kalendarz,zakupy,spiz:spizarnia}[S.tab];$app.innerHTML=v();
+ $app.querySelectorAll("input,select,textarea").forEach(el=>{const k=key(el);if(!(k in keep))return;
+  if(el.type==="checkbox"){if(el.id)el.checked=keep[k]}else el.value=keep[k];if(k===fok)el.focus()});
+ przeliczRok();
+}
+const clr=(...ids)=>ids.forEach(id=>{const e=document.getElementById(id);if(e){if(e.type==="checkbox")e.checked=false;else e.value=""}});
+
+// ================= obliczenia =================
+function planM(m){const[y,mm]=m.split("-");const p=S.plan[y]||{przychody:[],pozycje:[]};const i=+mm-1;
+ const przy=(p.przychody||[]).map(x=>({...x,kw:num(x.k?.[i])}));const poz=(p.pozycje||[]).map(x=>({...x,kw:num(x.k?.[i])}));
+ return{przy,poz,P:sum(przy.map(x=>x.kw)),W:sum(poz.map(x=>x.kw))}}
+function zobInfo(z){
+ const d=new Date();const cm=d.getFullYear()*12+d.getMonth();
+ if(!z.koniec) return {pozostalo:null,kwota:null};
+ const[ky,km]=z.koniec.split("-").map(Number);let r=ky*12+km-1-cm+(d.getDate()<num(z.dzien||1)?1:0);
+ r=Math.max(0,r);return{pozostalo:r,kwota:r*num(z.rata),proc:num(z.wszystkich)>0?Math.min(100,(num(z.wszystkich)-r)/num(z.wszystkich)*100):0}}
+function ostatnieSalda(){const k=Object.keys(S.salda).filter(x=>Object.keys(S.salda[x].wartosci||{}).length).sort();return k.length?k[k.length-1]:null}
+const sumSald=m=>sum(Object.values(S.salda[m]?.wartosci||{}));
+
+// ================= START =================
+function mp(){
+ const y=+S.miesiac.slice(0,4);const opts=[];for(let yy=y-1;yy<=y+1;yy++)for(let m=1;m<=12;m++){const k=yy+"-"+String(m).padStart(2,"0");opts.push(`<option value="${k}" ${k===S.miesiac?"selected":""}>${mName(k)}</option>`)}
+ return `<div class="mp"><button data-act="mies" data-d="-1">‹</button><select data-nokeep data-mp="1">${opts.join("")}</select><button data-act="mies" data-d="1">›</button><button data-act="mDzis" style="padding:0 10px;font-size:14px">${t("nowBtn")}</button></div>`}
+function podsumowanieHTML(m){
+ const pm=planM(m);const wyd={},wydG={};S.wydRok.filter(w=>w.miesiac===m).forEach(w=>{wyd[w.pozycjaId]=(wyd[w.pozycjaId]||0)+num(w.kwota);wydG[w.grupa]=(wydG[w.grupa]||0)+num(w.kwota)});
+ const wydTot=sum(Object.values(wyd));
+ const rows=GRUPY.map(g=>{const p=pm.poz.filter(x=>x.grupa===g.id);const ps=sum(p.map(x=>x.kw));const ws=wydG[g.id]||0;if(!ps&&!ws)return"";
+  const open=S.edit["g_"+g.id];
+  const sub=open?p.filter(x=>x.kw||wyd[x.id]).map(x=>`<tr class="sub"><td>${esc(x.nazwa)}</td><td>${zl(x.kw)}</td><td class="${(wyd[x.id]||0)>x.kw&&x.kw>0?"neg":""}">${wyd[x.id]?zl(wyd[x.id]):"–"}</td></tr>`).join(""):"";
+  return `<tr class="g" data-act="tog" data-k="g_${g.id}"><td><span style="color:${g.kolor}">■</span> ${esc(g[LANG])} <span class="muted">${open?"▾":"▸"}</span></td><td>${zl(ps)}</td><td class="${ws>ps&&ps>0?"neg":""}">${ws?zl(ws):"–"}</td></tr>${sub}`}).join("");
+ return `<table class="t3"><tr><th>${t("category")}</th><th>${t("planned")}</th><th>${t("spent")}</th></tr>
+  <tr class="g"><td><span style="color:var(--green)">■</span> ${t("income")}</td><td>${zl(pm.P)}</td><td></td></tr>${rows}
+  <tr class="tot"><td>${t("expenses")}</td><td>${zl(pm.W)}</td><td>${wydTot?zl(wydTot):"–"}</td></tr>
+  <tr class="tot" style="border-top:none"><td>${t("left")}</td><td class="${pm.P-pm.W<0?"neg":"pos"}">${zl(pm.P-pm.W)}</td><td class="${wydTot&&pm.P-wydTot<0?"neg":""}">${wydTot?zl(pm.P-wydTot):"–"}</td></tr></table>
+  <p class="muted" style="margin:6px 0 0">${t("tapGroup")}</p>`}
+function hipotekaHTML(m){const pm=planM(m);const rata=sum(pm.poz.filter(x=>/hipotek/i.test(x.nazwa)&&x.grupa==="stale").map(x=>x.kw));
+ const mama=sum(pm.przy.filter(x=>/hipotek|mam/i.test(x.nazwa)).map(x=>x.kw));if(!rata)return"";const ty=rata-mama;
+ return `<div class="info" style="margin-top:10px">🏠 <b>${t("mortgage")}</b>: ${zl(rata)} · ${t("fromMom")} ${zl(mama)}${ty>0?` · <span class="neg"><b>${t("fromYou")} ${zl(ty)}</b></span>`:" ✅"}</div>`}
+function zobTabela(){
+ const L=S.zob.map(z=>({...z,...zobInfo(z)}));
+ return `<table class="t3"><tr><th>${t("name2")}</th><th>${t("rata")}</th><th>${t("left2")}</th><th>${t("debtLeft")}</th><th>${t("end")}</th></tr>
+ ${L.map(z=>`<tr><td>${esc(z.nazwa)}${z.koniec?`<div class="bar"><i style="width:${z.proc}%"></i></div>`:""}</td><td>${zl(z.rata)}</td><td>${z.koniec?z.pozostalo+(num(z.wszystkich)?"/"+num(z.wszystkich):""):"–"}</td><td>${z.koniec?zl(z.kwota):"–"}</td><td>${z.koniec?mName(z.koniec,true):t("noEnd")}</td></tr>`).join("")}
+ <tr class="tot"><td>${t("total")}</td><td>${zl(sum(L.filter(z=>!z.koniec||z.pozostalo>0).map(z=>z.rata)))}</td><td></td><td>${zl(sum(L.map(z=>z.kwota||0)))}</td><td></td></tr></table>`}
+function start(){
+ const m=S.miesiac;const ls=S.salda[m]&&Object.keys(S.salda[m].wartosci||{}).length?m:ostatnieSalda();
+ const prev=ls?Object.keys(S.salda).filter(x=>x<ls&&Object.keys(S.salda[x].wartosci||{}).length).sort().pop():null;
+ const tot=ls?sumSald(ls):0;const delta=prev?tot-sumSald(prev):null;
+ const day=new Date().getDate();const biez=m===dzisM();
+ const platn=S.zob.filter(z=>!z.koniec||zobInfo(z).pozostalo>0).map(z=>({n:z.nazwa,d:num(z.dzien),k:z.rata})).sort((a,b)=>a.d-b.d);
+ return `${mp()}
+ <div class="card"><h2>${t("howWeStand")}</h2>
+  ${ls?`<div class="muted">${t("onAccounts")} · ${mName(ls)}</div><div class="big">${zl(tot)}</div>
+   ${delta!==null?`<div class="${delta<0?"neg":"pos"}" style="font-size:14px">${delta>=0?"▲":"▼"} ${zl(Math.abs(delta))} ${t("vsPrev")}</div>`:""}`:`<p class="muted">${t("noSaldo")}</p>`}</div>
+ <div class="card"><h2>${t("summary")} · ${mName(m)}</h2>${podsumowanieHTML(m)}${hipotekaHTML(m)}</div>
+ <div class="card"><h2>${t("debts")}<button class="btn light small" data-act="goZob">${t("edit")}</button></h2>${zobTabela()}
+  ${biez?`<h3>${t("nextPay")}</h3>${platn.map(p=>`<div class="row"><span>${p.d<day?"✅":"⏳"} ${esc(p.n)}</span><span>${p.d}. · <b>${zl(p.k)}</b></span></div>`).join("")}`:""}</div>
+ <div class="card"><h2>${t("goals")}<button class="btn light small" data-act="goCele">${t("edit")}</button></h2>${celeHTML(false)}</div>
+ <div class="card"><h2>${t("upcoming")}</h2>${najblizsze(6)||`<p class="muted">${t("nothing")}</p>`}</div>`;
+}
+function celeHTML(ed){
+ const kontaOpt=v=>[...(S.ust.konta||[]),t("cash")].map(k=>`<option ${k===v?"selected":""}>${esc(k)}</option>`).join("");
+ if(ed) return (S.ust.cele||[]).map((c,i)=>`<div class="info form"><div style="display:flex;gap:6px"><input style="width:60px" data-ci="${i}" value="${esc(c.ikona)}"><input data-cn="${i}" value="${esc(c.nazwa)}"><button class="x" data-act="delCel" data-i="${i}">✕</button></div>
+   <p class="muted" style="margin:0">${t("goalBalInfo")}</p><div class="two"><label class="muted">${t("saved")}<input data-cz="${i}" inputmode="decimal" value="${num(c.zebrane)}"></label><label class="muted">${t("yearGoal")}<input data-cc="${i}" inputmode="decimal" value="${num(c.cel)}"></label></div>
+   <label class="muted">${t("where")}<select data-ck="${i}"><option value=""></option>${kontaOpt(c.konto)}</select></label></div>`).join("")+`<button class="btn light small" data-act="addCel">${t("addGoal")}</button>`;
+ return `<table class="t3"><tr><th>${t("goals")}</th><th>${t("saved")} / ${t("yearGoal")}</th></tr>${(S.ust.cele||[]).map(c=>{const p=num(c.cel)>0?Math.min(100,zebrane(c)/num(c.cel)*100):0;
+  const sk=saldoKonta(c.konto);return `<tr><td>${esc(c.ikona)} ${esc(c.nazwa)}${c.konto?`<div class="muted">📍 ${esc(c.konto)}${sk?" · "+t("fromBal")+" "+mName(sk.m,true):""}</div>`:""}</td><td><b>${zl(zebrane(c))}</b>${num(c.cel)>0?` <span class="muted">/ ${zl(c.cel)}</span><div class="bar"><i style="width:${p}%"></i></div>`:""}</td></tr>`}).join("")}</table>`}
+
+// ================= FINANSE =================
+function finanse(){
+ const seg=[["plan","plan"],["imp","imports"],["rok","year"],["zob","debts"],["salda","balances"],["stat","stats"],["cele","goals"]]
+  .map(([id,k])=>`<button data-act="fin" data-v="${id}" class="${S.fin===id?"on":""}">${t(k)}</button>`).join("");
+ return `<div class="seg">${seg}</div>`+({plan:fPlan,imp:fImp,rok:fRok,zob:fZob,salda:fSalda,stat:fStat,cele:fCele}[S.fin])();
+}
+function fPlan(){
+ const pm=planM(S.miesiac),ed=S.edit.plan;const wyd={};S.wydatki.forEach(w=>wyd[w.pozycjaId]=(wyd[w.pozycjaId]||0)+num(w.kwota));
+ const line=(x,typ)=>ed?`<div class="row"><span style="flex:1">${esc(x.nazwa)}</span><input class="num" inputmode="decimal" data-${typ}="${esc(x.id)}" value="${x.kw||""}"><button class="x" data-act="delPoz" data-typ="${typ}" data-id="${esc(x.id)}">✕</button></div>`
+  :(x.kw||wyd[x.id]?`<div class="row"><span>${esc(x.nazwa)}</span><span>${wyd[x.id]?`<span class="muted">${t("spent")} ${zl(wyd[x.id])} / </span>`:""}<b>${zl(x.kw)}</b></span></div>`:"");
+ const grupy=GRUPY.map(g=>{const p=pm.poz.filter(x=>x.grupa===g.id);const s=sum(p.map(x=>x.kw));const body=p.map(x=>line(x,"p")).join("");
+  if(!ed&&!s&&!body)return"";return `<div class="grp" style="border-color:${g.kolor}"><div class="gh"><span>${g[LANG]}</span><span>${zl(s)}</span></div>${body}
+   ${ed?`<button class="btn light small" data-act="addPoz" data-g="${g.id}">${t("addItem")}</button>`:""}</div>`}).join("");
+ const opts=GRUPY.map(g=>`<optgroup label="${esc(g[LANG])}">${pm.poz.filter(x=>x.grupa===g.id).map(x=>`<option value="${esc(x.id)}">${esc(x.nazwa)}</option>`).join("")}</optgroup>`).join("");
+ const listaW=[...S.wydatki].sort((a,b)=>(b.data||"").localeCompare(a.data||"")).map(w=>{const p=pm.poz.find(x=>x.id===w.pozycjaId);
+  return `<div class="row"><div><b>${zl(w.kwota)}</b> · ${esc(w.opis||"")}<div class="muted">${esc(p?p.nazwa:"?")} · ${esc(w.data||"")} · ${esc(w.kto||"")}</div></div><button class="x" data-act="delWyd" data-id="${w.id}">✕</button></div>`}).join("");
+ return `${mp()}${arkuszHTML()}
+ <div class="card"><div class="stats"><div>${t("income")}<b>${zl(pm.P)}</b></div><div>${t("expenses")}<b>${zl(pm.W)}</b></div><div>${t("left")}<b class="${pm.P-pm.W<0?"neg":"pos"}">${zl(pm.P-pm.W)}</b></div></div>
+  <p class="muted" style="margin:8px 0 0">${t("left")} = ${t("zostajeNote")}</p></div>
+ <button class="btn" style="width:100%;margin-bottom:12px" data-act="openWyd">${t("addExpense")}</button>
+ ${S.formWyd?`<div class="card"><h2>${t("newExpense")}<button class="x" data-act="closeWyd">✕</button></h2><div class="form"><select id="wPoz">${opts}</select>
+  <div class="two"><input id="wKw" inputmode="decimal" placeholder="${t("amount")}"><input id="wOp" placeholder="${t("desc")}"></div><button class="btn" data-act="saveWyd">${t("save")}</button></div></div>`:""}
+ <div class="card"><h2>${t("monthPlanTitle")}<span style="display:flex;gap:6px">${ed?`<button class="btn small" data-act="savePlan">${t("save")}</button>`:""}${S.ust.arkuszId?"":`<button class="btn light small" data-act="tog" data-k="plan">${ed?t("cancel"):t("edit")}</button>`}</span></h2>
+  <div class="grp" style="border-color:var(--green)"><div class="gh"><span>${t("income")}</span><span>${zl(pm.P)}</span></div>${pm.przy.map(x=>line(x,"i")).join("")}
+   ${ed?`<button class="btn light small" data-act="addPrz">${t("addIncome")}</button>`:""}</div>${grupy}
+  ${ed?`<button class="btn light" style="width:100%;margin-top:8px" data-act="copyFwd">${t("copyFwd")}</button>`:""}</div>
+ ${S.wydatki.length?`<div class="card"><details><summary>${t("spent")} (${S.wydatki.length})</summary>${listaW}</details></div>`:""}`;
+}
+function fRok(){
+ const y=S.rok,p=S.plan[y]||{przychody:[],pozycje:[]};const ms=[...Array(12)].map((_,i)=>i);
+ const col=arr=>ms.map(i=>sum(arr.map(x=>x.k?.[i])));
+ const P=col(p.przychody||[]);const rows=GRUPY.map(g=>({n:g[LANG],k:g.kolor,v:col((p.pozycje||[]).filter(x=>x.grupa===g.id))}));
+ const W=ms.map(i=>sum(rows.map(r=>r.v[i])));const mk=i=>y+"-"+String(i+1).padStart(2,"0");
+ const wydM=ms.map(i=>sum(S.wydRok.filter(w=>w.miesiac===mk(i)).map(w=>w.kwota)));
+ const td=v=>`<td>${v?zl(v):"–"}</td>`;
+ const nav=`<div class="nav2"><button data-act="rok" data-d="-1">‹</button><b>${y}</b><button data-act="rok" data-d="1">›</button></div>`+arkuszHTML();
+ if(S.rokEdit)return rokEdytuj();
+ const tog=`<span style="display:flex;gap:6px"><button class="btn light small" data-act="rokFull">${S.rokFull?t("compact"):t("fullTable")}</button>${S.ust.arkuszId?"":`<button class="btn small" data-act="rokEdit">✏️ ${t("edit")}</button>`}</span>`;
+ if(!S.rokFull) return nav+`<div class="card"><h2>${t("year")} ${y}${tog}</h2>
+  <div class="monthrow h"><span></span><span>${t("income")}</span><span>${t("expenses")}</span><span>${t("left")}</span></div>
+  ${ms.map(i=>`<div class="monthrow" data-act="goMonth" data-m="${mk(i)}"><span>${mName(mk(i),true)}${wydM[i]?`<div class="muted" style="font-weight:400">${t("spent")} ${zl(wydM[i])}</div>`:""}</span><span>${P[i]?zl(P[i]):"–"}</span><span>${W[i]?zl(W[i]):"–"}</span><span class="${P[i]-W[i]<0?"neg":"pos"}"><b>${zl(P[i]-W[i])}</b></span></div>`).join("")}
+  <div class="monthrow h" style="font-weight:700;color:var(--ink)"><span>${t("total")}</span><span>${zl(sum(P))}</span><span>${zl(sum(W))}</span><span>${zl(sum(P)-sum(W))}</span></div>
+  <p class="muted">${t("tapMonth")}</p></div>`;
+ return nav+`<div class="card"><h2>${t("year")} ${y}${tog}</h2><div class="tbl"><table><tr><th></th>${ms.map(i=>`<th>${mName(mk(i),true)}</th>`).join("")}<th>${t("total")}</th></tr>
+ <tr><td><b>${t("income")}</b></td>${P.map(td).join("")}<td><b>${zl(sum(P))}</b></td></tr>
+ ${rows.map(r=>`<tr><td><span style="color:${r.k}">■</span> ${esc(r.n)}</td>${r.v.map(td).join("")}<td>${zl(sum(r.v))}</td></tr>`).join("")}
+ <tr><td><b>${t("expenses")}</b></td>${W.map(td).join("")}<td><b>${zl(sum(W))}</b></td></tr>
+ <tr><td><b>${t("left")}</b></td>${ms.map(i=>`<td class="${P[i]-W[i]<0?"neg":""}"><b>${zl(P[i]-W[i])}</b></td>`).join("")}<td><b>${zl(sum(P)-sum(W))}</b></td></tr></table></div></div>`;
+}
+function fZob(){
+ if(S.edit.zob) return `<div class="card"><h2>${t("debts")}<span style="display:flex;gap:6px"><button class="btn small" data-act="saveZob">${t("save")}</button><button class="btn light small" data-act="tog" data-k="zob">${t("cancel")}</button></span></h2>
+  ${S.zob.map((z,i)=>`<div class="info form"><div style="display:flex;gap:6px"><input data-zn="${i}" value="${esc(z.nazwa)}"><button class="x" data-act="delZob" data-i="${i}">✕</button></div>
+   <div class="two"><label class="muted">${t("rata")}<input data-zr="${i}" inputmode="decimal" value="${num(z.rata)}"></label><label class="muted">${t("payDay")}<input data-zd="${i}" inputmode="numeric" value="${num(z.dzien)||""}"></label></div>
+   <div class="two"><label class="muted">${t("allRates")}<input data-zw="${i}" inputmode="numeric" value="${num(z.wszystkich)||""}"></label><label class="muted">${t("endMonth")}<input type="month" data-zk="${i}" value="${esc(z.koniec||"")}"></label></div></div>`).join("")}
+  <button class="btn light small" data-act="addZob">${t("addDebt")}</button></div>`;
+ return `<div class="card"><h2>${t("debts")}<button class="btn light small" data-act="tog" data-k="zob">${t("edit")}</button></h2>${zobTabela()}</div>`;
+}
+function fSalda(){
+ const m=S.miesiac,ed=S.edit.salda,w=S.salda[m]?.wartosci||{};const prev=shiftM(m,-1),pw=S.salda[prev]?.wartosci;
+ const k=S.ust.konta||[];const tot=sum(k.map(n=>w[n]));
+ const hist=[...Array(12)].map((_,i)=>shiftM(m,i-11));const mx=Math.max(1,...hist.map(sumSald));
+ return `${mp()}
+ <div class="card"><h2>${t("accounts")}<span style="display:flex;gap:6px">${ed?`<button class="btn small" data-act="saveSalda">${t("save")}</button>`:""}<button class="btn light small" data-act="tog" data-k="salda">${ed?t("cancel"):t("edit")}</button></span></h2>
+  ${k.map((n,i)=>ed?`<div class="row"><input data-kn="${i}" value="${esc(n)}" style="flex:1"><input class="num" data-kv="${i}" inputmode="decimal" value="${w[n]??""}"><button class="x" data-act="delKonto" data-i="${i}">✕</button></div>`
+   :`<div class="row"><span>${esc(n)}</span><span>${pw&&w[n]!==undefined&&pw[n]!==undefined?`<span class="muted ${num(w[n])-num(pw[n])<0?"neg":""}">${num(w[n])-num(pw[n])>=0?"+":""}${zl(num(w[n])-num(pw[n]))} </span>`:""}<b>${w[n]!==undefined?zl(w[n]):"–"}</b></span></div>`).join("")}
+  ${ed?`<button class="btn light small" data-act="addKonto">${t("addAccount")}</button>`:`<div class="row"><b>${t("total")}</b><b>${zl(tot)}</b></div>`}
+  ${S.salda[m]?.kiedy?`<p class="muted">${t("lastChange")}: ${esc(S.salda[m].kiedy)}</p>`:""}</div>
+ <div class="card"><h2>${t("balHist")}</h2><div class="chart">${hist.map(h=>{const v=sumSald(h);return `<div class="c"><div class="b2"><i style="width:60%;height:${v/mx*100}%;background:var(--green)" title="${zl(v)}"></i></div>${mName(h,true)}</div>`}).join("")}</div></div>`;
+}
+function fStat(){
+ const y=S.rok,p=S.plan[y]||{pozycje:[]};const ms=[...Array(12)].map((_,i)=>y+"-"+String(i+1).padStart(2,"0"));
+ const plan=ms.map((_,i)=>sum((p.pozycje||[]).map(x=>x.k?.[i])));const wyd=ms.map(m=>sum(S.wydRok.filter(w=>w.miesiac===m).map(w=>w.kwota)));
+ const mx=Math.max(1,...plan,...wyd);
+ const planG=GRUPY.map(g=>({g,v:sum((p.pozycje||[]).filter(x=>x.grupa===g.id).flatMap(x=>x.k||[]))})).filter(x=>x.v);const pt=sum(planG.map(x=>x.v));
+ const wydG=GRUPY.map(g=>({g,v:sum(S.wydRok.filter(w=>w.grupa===g.id).map(w=>w.kwota))})).filter(x=>x.v);const wt=sum(wydG.map(x=>x.v));
+ const hb=(L,T)=>L.sort((a,b)=>b.v-a.v).map(x=>`<div class="hbar"><span>${esc(x.g[LANG])}</span><span><b>${zl(x.v)}</b> <span class="muted">${Math.round(x.v/T*100)}%</span></span><div class="bar"><i style="width:${x.v/T*100}%;background:${x.g.kolor}"></i></div></div>`).join("");
+ return `<div class="nav2"><button data-act="rok" data-d="-1">‹</button><b>${y}</b><button data-act="rok" data-d="1">›</button></div>
+ <div class="card"><h2>${t("planVsSpent")}</h2><div class="chart">${ms.map((m,i)=>`<div class="c"><div class="b2"><i style="height:${plan[i]/mx*100}%;background:#c9d8d2" title="${zl(plan[i])}"></i><i style="height:${wyd[i]/mx*100}%;background:var(--green)" title="${zl(wyd[i])}"></i></div>${mName(m,true)}</div>`).join("")}</div>
+  <div class="legend"><span><i style="background:#c9d8d2"></i>${t("planned")}</span><span><i style="background:var(--green)"></i>${t("spent")}</span></div></div>
+ <div class="card"><h2>${t("whereMoney")} · ${y}</h2>${hb(planG,pt)||"–"}</div>
+ <div class="card"><h2>${t("whereSpent")} · ${y}</h2>${wt?hb(wydG,wt):`<p class="muted">${t("noSpent")}</p>`}</div>`;
+}
+function fCele(){const ed=S.edit.cele;return `<div class="card"><h2>${t("goals")}<span style="display:flex;gap:6px">${ed?`<button class="btn small" data-act="saveCele">${t("save")}</button>`:""}<button class="btn light small" data-act="tog" data-k="cele">${ed?t("cancel"):t("edit")}</button></span></h2>${celeHTML(ed)}</div>`}
+function fImp(){
+ const y=S.imp.length?null:null;
+ const optsFor=(rok,sel)=>{const pz=(S.plan[rok]?.pozycje)||[];return `<option value="">${t("impSkip")}</option>`+GRUPY.map(g=>`<optgroup label="${esc(g[LANG])}">${pz.filter(x=>x.grupa===g.id).map(x=>`<option value="${esc(x.id)}" ${x.id===sel?"selected":""}>${esc(x.nazwa)}</option>`).join("")}</optgroup>`).join("")};
+ const st={T:["impStatusT",""],L:["impStatusL",""],A:["impStatusA",""],Q:["impStatusQ","red"]};
+ const ok=r=>r.on&&(r.parts?Math.abs(r.kwota-sum(r.parts.map(p=>p.kw)))<0.01&&r.parts.every(p=>p.pid):r.pid);const ile=S.imp.filter(ok).length;
+ return `<div class="card"><h2>${t("impTitle")}</h2><p class="muted">${t("impInfo")}</p>
+  <label class="btn" style="display:inline-block">${t("impChoose")}<input type="file" id="impF" accept=".csv,.pdf,text/csv,application/pdf" multiple style="display:none"></label>
+  ${S.impInfo?`<p class="muted">${esc(S.impInfo)}</p>`:""}</div>
+ ${S.impSalda.length?`<div class="card"><h2>${t("impBal")}<button class="btn small" data-act="impSaveSal">${t("save")}</button></h2>
+  ${S.impSalda.map((x,i)=>`<div class="row"><input type="checkbox" data-act="impSalOn" data-i="${i}" ${x.on?"checked":""}><span style="flex:1">${esc(x.bank)}${x.typ==="oszcz"?" · "+t("savingsAcc"):""}<div class="muted">${esc(x.data)}</div>
+   <select data-nokeep data-impkonto="${i}"><option value=""></option>${(S.ust.konta||[]).map(k=>`<option ${k===x.konto?"selected":""}>${esc(k)}</option>`).join("")}</select></span><b>${zl(x.kw)}</b></div>`).join("")}</div>`:""}
+ ${S.imp.length?`<div class="card"><h2>${S.imp.length} · ${zl(sum(S.imp.filter(ok).map(r=>r.kwota)))}<button class="btn small" data-act="impSave">${t("impSave")} (${ile})</button></h2>
+  <table class="t3 imp"><tr><th></th><th>${t("desc")} / ${t("category")}</th><th>${t("amount")}</th></tr>
+  ${S.imp.map((r,i)=>{const y=r.data.slice(0,4);let body;
+   if(r.parts){const rest=Math.round((r.kwota-sum(r.parts.map(p=>p.kw)))*100)/100;
+    body=`<div class="info" style="padding:6px">✂️ <b>${t("split")}</b>${r.parts.map((p,j)=>`<div style="display:flex;gap:4px;margin-top:4px"><select data-nokeep data-partsel="${i}|${j}" style="flex:1">${optsFor(y,p.pid)}</select>
+      <input data-nokeep data-partkw="${i}|${j}" inputmode="decimal" value="${p.kw}" style="width:80px;text-align:right"><button class="x" data-act="impDelPart" data-i="${i}" data-j="${j}">✕</button></div>`).join("")}
+     <div style="display:flex;gap:6px;margin-top:6px;align-items:center;flex-wrap:wrap"><button class="btn light small" data-act="impAddPart" data-i="${i}">+ ${t("part")}</button><button class="btn light small" data-act="impPlanSplit" data-i="${i}">${t("byPlan")}</button>
+     <button class="btn light small" data-act="impUnsplit" data-i="${i}">${t("unsplit")}</button>
+     <span class="${Math.abs(rest)>0.009?"neg":"pos"}" style="font-size:13px">${Math.abs(rest)>0.009?t("toSplit")+" "+zl(rest):"✅"}</span></div></div>`}
+   else body=`<div style="display:flex;gap:4px;margin-top:4px"><select data-nokeep data-impsel="${i}" style="flex:1">${optsFor(y,r.pid)}</select><button class="btn light small" data-act="impSplit" data-i="${i}" title="${t("split")}">✂️</button></div>`;
+   return `<tr><td><input type="checkbox" data-act="impOn" data-i="${i}" ${r.on?"checked":""}></td>
+   <td style="text-align:left;word-break:break-word">${esc(r.opis)}<div class="muted">${esc(r.data)} · ${esc(r.bank)} · <span class="pill ${st[r.st][1]}">${t(st[r.st][0])}</span></div>${body}</td>
+   <td style="white-space:nowrap"><b>${zl(r.kwota)}</b></td></tr>`}).join("")}</table></div>`:""}`;
+}
+
+function saldoKonta(n){if(!n)return null;const k=Object.keys(S.salda).filter(m=>S.salda[m].wartosci&&S.salda[m].wartosci[n]!==undefined).sort();return k.length?{kw:num(S.salda[k[k.length-1]].wartosci[n]),m:k[k.length-1]}:null}
+const zebrane=c=>{const s=saldoKonta(c.konto);return s?s.kw:num(c.zebrane)};
+// ================= SPIŻARNIA =================
+function spizarnia(){
+ const L=[...S.spiz].sort((a,b)=>num(a.kol)-num(b.kol));const brak=L.filter(x=>num(x.mam)<num(x.potrzeba));const ed=S.edit.spiz;
+ return `<div class="card"><h2>🥫 ${t("tSpiz")}<span style="display:flex;gap:6px">${brak.length&&!ed?`<button class="btn small" data-act="spizDoZak">🛒 ${t("toShop")} (${brak.length})</button>`:""}<button class="btn light small" data-act="tog" data-k="spiz">${ed?t("ready"):t("edit")}</button></span></h2>
+  <p class="muted">${t("spizInfo")}</p>
+  <table class="t3"><tr><th>${t("name2")}</th><th>${t("have")}</th><th>${t("need")}</th>${ed?"<th></th>":""}</tr>
+  ${L.map(x=>{const low=num(x.mam)<num(x.potrzeba);return ed
+   ?`<tr><td><input data-spn="${x.id}" value="${esc(x.nazwa)}"></td><td><input class="num" style="width:60px" data-spm="${x.id}" inputmode="decimal" value="${num(x.mam)}"></td><td><input class="num" style="width:60px" data-spp="${x.id}" inputmode="decimal" value="${num(x.potrzeba)}"></td><td><button class="x" data-act="spizDel" data-id="${x.id}">✕</button></td></tr>`
+   :`<tr><td style="${low?"color:var(--red);font-weight:600":""}">${low?"⚠️ ":""}${esc(x.nazwa)}</td><td style="white-space:nowrap"><button class="btn light small" data-act="spizM" data-id="${x.id}" data-d="-1">−</button> <b style="display:inline-block;min-width:24px;text-align:center">${num(x.mam)}</b> <button class="btn light small" data-act="spizM" data-id="${x.id}" data-d="1">+</button></td><td>${num(x.potrzeba)}</td></tr>`}).join("")}</table>
+  ${ed?`<div style="display:flex;gap:6px;margin-top:10px"><button class="btn light small" data-act="spizAdd">${t("addItem")}</button><button class="btn small" data-act="spizSave">${t("save")}</button></div>`:""}</div>`;
+}
+// ================= TABELA ROCZNA (edycja) =================
+function rokEdytuj(){
+ const y=S.rok,p=S.plan[y]||{przychody:[],pozycje:[]};const ms=[...Array(12)].map((_,i)=>i);const mk=i=>y+"-"+String(i+1).padStart(2,"0");
+ const row=(x,typ)=>`<tr><td><input data-rn="${typ}|${esc(x.id)}" value="${esc(x.nazwa)}" style="min-width:170px"></td>
+  <td>${typ==="p"?`<select data-rg="${esc(x.id)}" style="width:120px">${GRUPY.map(g=>`<option value="${g.id}" ${g.id===x.grupa?"selected":""}>${esc(g[LANG])}</option>`).join("")}</select>`:""}</td>
+  ${ms.map(i=>`<td><input class="rv" data-rv="${typ}|${esc(x.id)}|${i}" data-g="${typ==="i"?"__P":esc(x.grupa)}" value="${num(x.k?.[i])||""}" inputmode="decimal" style="width:76px;text-align:right;padding:5px"></td>`).join("")}
+  <td><button class="x" data-act="delPozY" data-typ="${typ}" data-id="${esc(x.id)}">✕</button></td></tr>`;
+ const sumRow=(g,label,kol)=>`<tr style="background:#f4f7fb"><td colspan="2"><b><span style="color:${kol}">■</span> ${esc(label)}</b> <button class="btn light small" data-act="addPozY" data-g="${g}">+</button></td>${ms.map(i=>`<td><b data-sum="${g}|${i}"></b></td>`).join("")}<td></td></tr>`;
+ return `<div class="nav2"><button data-act="rok" data-d="-1">‹</button><b>${y}</b><button data-act="rok" data-d="1">›</button></div>
+ <div class="card"><h2>${t("year")} ${y} · ${t("edit")}<span style="display:flex;gap:6px"><button class="btn small" data-act="saveRok">${t("save")}</button><button class="btn light small" data-act="rokEdit">${t("cancel")}</button></span></h2>
+ <p class="muted">${t("yearEditInfo")}</p>
+ <div class="tbl"><table><tr><th>${t("name2")}</th><th>${t("group")}</th>${ms.map(i=>`<th>${mName(mk(i),true)}</th>`).join("")}<th></th></tr>
+ ${sumRow("__P",t("income"),"var(--green)")}${(p.przychody||[]).map(x=>row(x,"i")).join("")}
+ ${GRUPY.map(g=>sumRow(g.id,g[LANG],g.kolor)+(p.pozycje||[]).filter(x=>x.grupa===g.id).map(x=>row(x,"p")).join("")).join("")}
+ <tr><td colspan="2"><b>${t("expenses")}</b></td>${ms.map(i=>`<td><b data-sum="__W|${i}"></b></td>`).join("")}<td></td></tr>
+ <tr><td colspan="2"><b>${t("left")}</b></td>${ms.map(i=>`<td><b data-sum="__Z|${i}"></b></td>`).join("")}<td></td></tr></table></div>
+ <div style="margin-top:10px"><button class="btn" data-act="saveRok">${t("save")}</button></div></div>`;
+}
+function przeliczRok(){
+ if(!S.rokEdit||S.tab!=="finanse"||S.fin!=="rok")return;const sums={};
+ $app.querySelectorAll("input.rv").forEach(e=>{const[,,i]=e.dataset.rv.split("|");const g=e.dataset.g;sums[g+"|"+i]=(sums[g+"|"+i]||0)+num(e.value);if(g!=="__P")sums["__W|"+i]=(sums["__W|"+i]||0)+num(e.value)});
+ for(let i=0;i<12;i++)sums["__Z|"+i]=(sums["__P|"+i]||0)-(sums["__W|"+i]||0);
+ $app.querySelectorAll("[data-sum]").forEach(e=>{const v=sums[e.dataset.sum]||0;e.textContent=v?zl(v):"–";e.className=e.dataset.sum.startsWith("__Z")&&v<0?"neg":""});
+}
+
+// ================= ARKUSZ GOOGLE =================
+const MIESIACE_PL=["styczeń","luty","marzec","kwiecień","maj","czerwiec","lipiec","sierpień","wrzesień","październik","listopad","grudzień"];
+function grupaZNaglowka(n){const u=n.toUpperCase().trim();
+ if(/^WYDATKI Z GOTÓWKI/.test(u))return"gotwyd";if(/WYDATKI STAŁE/.test(u))return"stale";if(/WYDATKI OSOBISTE/.test(u))return"osobiste";
+ if(/^ZDROWIE/.test(u))return"zdrowie";if(/KOSZTY ZMIENNE/.test(u))return"zmienne";if(/OSZCZĘDNOŚCI W BANKU/.test(u))return"oszczednosci";if(/CELE GOTÓWKOWE/.test(u))return"gotowka";return null}
+function slugId(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/[^a-z0-9]+/g,"").slice(0,20)}
+function parsujArkusz(rows,stary){
+ // kolumny -> {rok, mies}
+ const r1=rows[0]||[],r2=rows[1]||[];const kol={};let rok=null;
+ for(let c=1;c<Math.max(r1.length,r2.length);c++){const y=parseInt(r1[c]);if(y>2000)rok=y;
+  const m=String(r2[c]||"").toLowerCase().trim();let mi=MIESIACE_PL.findIndex(x=>m.startsWith(x));const ym=m.match(/(\d{4})/);let yy=ym?+ym[1]:rok;
+  if(mi>=0&&yy)kol[c]={rok:String(yy),m:mi}}
+ const znajdzId=(nazwa,grupa,typ)=>{for(const y of Object.keys(stary)){const a=typ==="i"?(stary[y].przychody||[]):(stary[y].pozycje||[]);const f=a.find(x=>x.nazwa.trim().toLowerCase()===nazwa.toLowerCase()&&(typ==="i"||x.grupa===grupa));if(f)return f.id}
+  return (typ==="i"?"przych_":grupa.slice(0,3)+"_")+slugId(nazwa)};
+ const lata={};const rokDoc=y=>lata[y]=lata[y]||{przychody:[],pozycje:[]};
+ const POMIN=/^(rozdzielone|zostaje|konto:|konta oszcz|z gotówki męża|budżet)/i;
+ let grupa=null;const uzyte=new Set();
+ for(let r=2;r<rows.length;r++){const row=rows[r]||[];const nazwa=String(row[0]??"").trim();if(!nazwa||POMIN.test(nazwa))continue;
+  const g=grupaZNaglowka(nazwa);if(g){grupa=g;continue}
+  const typ=grupa?"p":"i";let id=znajdzId(nazwa,grupa,typ);while(uzyte.has(id))id+="x";uzyte.add(id);
+  const per={};Object.entries(kol).forEach(([c,{rok,m}])=>{const v=parseFloat(String(row[c]??"").toString().replace(/\s/g,"").replace(",","."));per[rok]=per[rok]||Array(12).fill(0);if(!isNaN(v))per[rok][m]=Math.round(v*100)/100});
+  Object.keys(per).forEach(y=>{const d=rokDoc(y);if(typ==="i")d.przychody.push({id,nazwa,k:per[y]});else d.pozycje.push({id,grupa,nazwa,k:per[y]})})}
+ return lata}
+
+function arkuszHTML(){
+ const id=S.ust.arkuszId;
+ if(!id)return `<div class="card"><h2>📊 ${t("gsTitle")}</h2><p class="muted">${t("gsInfo")}</p>
+  <div style="display:flex;gap:6px"><input id="gsLink" placeholder="https://docs.google.com/spreadsheets/d/…"><button class="btn small" data-act="gsSave">${t("save")}</button></div></div>`;
+ return `<div class="card"><h2>📊 ${t("gsTitle")}<span style="display:flex;gap:6px"><a class="btn light small" style="text-decoration:none" href="https://docs.google.com/spreadsheets/d/${esc(id)}/edit" target="_blank" rel="noopener">${t("gsOpen")}</a>
+  <button class="btn small" data-act="gsSync">🔄 ${t("gsSync")}</button></span></h2>
+  <p class="muted" style="margin:0">${S.ust.arkuszSync?t("gsLast")+": "+esc(S.ust.arkuszSync):t("gsNever")} · <a href="#" data-act="gsOff">${t("gsDisconnect")}</a></p>
+  ${S.gsInfo?`<p class="muted">${esc(S.gsInfo)}</p>`:""}</div>`}
+async function synchronizuj(){
+ const id=S.ust.arkuszId;if(!id)return;S.gsInfo=t("gsWorking");render();
+ const p=new GoogleAuthProvider();p.addScope("https://www.googleapis.com/auth/spreadsheets.readonly");p.setCustomParameters({login_hint:S.user.email});
+ let tok;try{const res=await reauthenticateWithPopup(auth.currentUser,p);tok=GoogleAuthProvider.credentialFromResult(res)?.accessToken}
+ catch(e){S.gsInfo=e.code==="auth/user-mismatch"?t("gsWrongUser"):(e.code==="auth/popup-closed-by-user"?"":t("gsErr")+" ("+e.code+")");render();return}
+ const r=await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(id)}/values/A1:AZ400?valueRenderOption=UNFORMATTED_VALUE`,{headers:{Authorization:"Bearer "+tok}});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok){const m=j?.error?.message||"";S.gsInfo=/has not been used|disabled/i.test(m)?t("gsApiOff"):r.status===404?t("gsNotFound"):r.status===403?t("gsNoAccess"):t("gsErr")+" "+m;render();return}
+ const lata=parsujArkusz(j.values||[],S.plan);const ys=Object.keys(lata);if(!ys.length){S.gsInfo=t("gsEmpty");render();return}
+ const b=writeBatch(db);ys.forEach(y=>b.set(doc(db,"plan",y),lata[y]));
+ const kiedy=new Date().toLocaleString("pl-PL");b.set(doc(db,"dom","ustawienia"),{...S.ust,arkuszSync:kiedy});await b.commit();
+ S.gsInfo=t("gsDone",{y:ys.join(", ")});render()}
+// ================= KALENDARZ =================
+function evOnDay(k){const d=new Date(k+"T00:00:00");
+ return S.wydarzenia.filter(w=>{if(w.coRok){const x=new Date(w.data+"T00:00:00");return x.getMonth()===d.getMonth()&&x.getDate()===d.getDate()}
+  const a=w.data,b=w.doData||w.data;return k>=a&&k<=b})}
+function najblizsze(n){
+ const dz=new Date();dz.setHours(0,0,0,0);const out=[];
+ for(let i=0;i<60&&out.length<n;i++){const d=addD(dz,i),k=iso(d);const sw=swieta(d.getFullYear()).dni[k];
+  const evs=evOnDay(k).filter(w=>!(w.doData&&k!==w.data&&i>0));
+  const kiedy=i===0?t("today"):i===1?t("tomorrow"):t("inDays",{n:i});const dt=d.toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"short"});
+  if(sw)out.push(`<div class="row"><span>${sw.wolne?"🇵🇱":"⭐"} ${esc(sw[LANG])}${LANG==="ru"?` <span class="muted">(${esc(sw.pl)})</span>`:""}<div class="muted">${dt}${sw.wolne?" · "+t("shopsClosed"):""}</div></span><span class="pill ${sw.wolne?"red":""}">${kiedy}</span></div>`);
+  evs.forEach(w=>out.push(`<div class="row"><span>${(TYPY[w.typ]?.[LANG]||"📌").split(" ")[0]} ${esc(w.tytul)}<div class="muted">${dt}${w.godzina?" · "+esc(w.godzina):""} · ${OSOBY[w.osoba]?.[LANG]||""}</div></span><span class="pill">${kiedy}</span></div>`));
+ }return out.slice(0,n).join("")}
+function kalendarz(){
+ const[y,m]=S.calM.split("-").map(Number);const first=new Date(y,m-1,1);const startD=addD(first,-((first.getDay()+6)%7));
+ const wd=[...Array(7)].map((_,i)=>addD(new Date(2024,0,1),i).toLocaleDateString(LOC(),{weekday:"short"}));
+ const today=iso(new Date());const cells=[];
+ for(let i=0;i<42;i++){const d=addD(startD,i),k=iso(d);if(i>=35&&d.getMonth()!==m-1)break;
+  const sw=swieta(d.getFullYear());const h=sw.dni[k];const nh=sw.nh.has(k);
+  const evs=evOnDay(k);
+  cells.push(`<button class="d ${d.getMonth()!==m-1?"out":""} ${k===today?"today":""} ${k===S.calSel?"sel":""} ${h?.wolne?"hol":""} ${d.getDay()===0?"sun":""}" data-act="day" data-k="${k}">
+   <span class="n"><span>${d.getDate()}</span><span>${nh?"🛒":""}</span></span>
+   ${h?`<span class="ev ${h.wolne?"hol":"imp"}">${esc(h[LANG])}</span>`:""}
+   ${evs.slice(0,3).map(w=>`<span class="ev" style="background:${OSOBY[w.osoba]?.k||"var(--o)"}">${(TYPY[w.typ]?.pl||"📌").split(" ")[0]} ${esc(w.tytul)}</span>`).join("")}</button>`)}
+ const sd=new Date(S.calSel+"T00:00:00");const s=swieta(sd.getFullYear()).dni[S.calSel];const sk=sklepy(sd);const se=evOnDay(S.calSel);
+ const det=`<div class="card"><h2>${sd.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</h2>
+  ${s?`<div class="info"><b>${s.wolne?"🇵🇱":"⭐"} ${esc(s[LANG])}</b>${LANG==="ru"?`<div class="muted">${esc(s.pl)}</div>`:""}<div class="muted">${s.wolne?t("holiday"):t("important")}</div><div style="margin-top:4px">${esc(LANG==="ru"?s.oru:s.opl)}</div></div>`:""}
+  ${sk?`<div class="info"><span class="pill ${sk.cls}">🛒 ${sk.txt}</span></div>`:""}
+  ${se.map(w=>`<div class="row"><span><b>${(TYPY[w.typ]?.[LANG]||"")} · ${esc(w.tytul)}</b><div class="muted">${OSOBY[w.osoba]?.[LANG]||""}${w.godzina?" · "+esc(w.godzina):""}${w.doData?" · "+esc(w.data)+" → "+esc(w.doData):""}${w.coRok?" · "+t("yearly"):""}</div>${w.opis?`<div>${esc(w.opis)}</div>`:""}<div class="muted">${t("addedBy")}: ${esc(w.kto||"")}</div></span><button class="x" data-act="delEv" data-id="${w.id}">✕</button></div>`).join("")}
+  ${!s&&!sk&&!se.length?`<p class="muted">${t("nothing")}</p>`:""}</div>`;
+ const form=`<div class="card"><h2>${t("addToCal")}</h2><div class="form">
+  <input id="kT" placeholder="${t("what")}">
+  <div class="two"><select id="kTyp">${Object.entries(TYPY).map(([k,v])=>`<option value="${k}" ${k==="wydarzenie"?"selected":""}>${v[LANG]}</option>`).join("")}</select>
+  <select id="kOs">${Object.entries(OSOBY).map(([k,v])=>`<option value="${k}" ${k===(me().kod||"O")?"selected":""}>${v[LANG]}</option>`).join("")}</select></div>
+  <div class="two"><label class="muted">${t("from")}<input id="kD" type="date" value="${S.calSel}"></label><label class="muted">${t("to")}<input id="kDo" type="date"></label></div>
+  <div class="two"><input id="kG" placeholder="${t("time")}"><label class="muted" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="kR"> ${t("yearly")}</label></div>
+  <input id="kN" placeholder="${t("note")}"><button class="btn" data-act="addEv">${t("add")}</button></div></div>`;
+ return `<div class="nav2"><button data-act="calM" data-d="-1">‹</button><b>${mName(S.calM)}</b><button data-act="calM" data-d="1">›</button></div>
+ <div class="cal">${wd.map(x=>`<div class="wd">${x}</div>`).join("")}${cells.join("")}</div>
+ <div class="legend"><span><i style="background:var(--m)"></i>${OSOBY.M[LANG]}</span><span><i style="background:var(--i)"></i>${OSOBY.I[LANG]}</span><span><i style="background:var(--o)"></i>${OSOBY.O[LANG]}</span>
+  <span><i style="background:var(--red-soft);border:1px solid var(--red)"></i>${t("holiday")}</span><span>🛒 ${t("shopsOpen")}</span></div>
+ <div style="height:10px"></div>${det}${form}<div class="card"><h2>${t("upcoming")}</h2>${najblizsze(8)||`<p class="muted">${t("nothing")}</p>`}</div>`;
+}
+
+// ================= ZAKUPY =================
+function zakupy(){
+ const l=[...S.zakupy].sort((a,b)=>(a.kupione-b.kupione)||((b.ts?.seconds||0)-(a.ts?.seconds||0)));const ile=S.zakupy.filter(z=>z.kupione).length;
+ return `<div class="card"><div style="display:flex;gap:8px"><input id="zN" placeholder="${t("shopAdd")}" enterkeyhint="done"><button class="btn" data-act="addZak">${t("add")}</button></div></div>
+ <div class="card"><h2>${t("shopList")} ${ile?`<button class="btn light small" data-act="clrZak">${t("removeBought")} (${ile})</button>`:""}</h2>
+ ${l.map(z=>`<div class="row"><label style="display:flex;align-items:center;gap:10px;flex:1"><input type="checkbox" data-act="kup" data-id="${z.id}" ${z.kupione?"checked":""}><span class="${z.kupione?"done":""}">${esc(z.nazwa)}</span></label><span class="muted">${esc(z.kto||"")}</span><button class="x" data-act="delZak" data-id="${z.id}">✕</button></div>`).join("")||`<p class="muted">${t("shopEmpty")}</p>`}</div>`;
+}
+
+// ================= akcje =================
+$app.addEventListener("input",e=>{if(e.target.classList.contains("rv"))przeliczRok();
+ if(e.target.dataset.partkw!==undefined){const[i,j]=e.target.dataset.partkw.split("|").map(Number);S.imp[i].parts[j].kw=num(e.target.value)}});
+function zapamietajPodzial(r){const k=kluczOp(r.opis);const pids=(r.parts||[]).map(p=>p.pid).filter(Boolean);if(k&&pids.length>1){S.ucz=S.ucz||{};S.ucz[k]={split:pids}}}
+$app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="zN")act("addZak")});
+$app.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if(!el)return;if(el.type==="checkbox"&&el.dataset.act!=="kup")return;act(el.dataset.act,el)});
+$app.addEventListener("change",async e=>{const el=e.target;
+ if(el.id==="kTyp"){const r=document.getElementById("kR");if(r)r.checked=el.value==="urodziny"}
+ if(el.dataset.partsel!==undefined){const[i,j]=el.dataset.partsel.split("|").map(Number);S.imp[i].parts[j].pid=el.value;zapamietajPodzial(S.imp[i]);render()}
+ if(el.dataset.partkw!==undefined){render()}
+ if(el.dataset.impkonto!==undefined){S.impSalda[+el.dataset.impkonto].konto=el.value}
+ if(el.dataset.mp){S.miesiac=el.value;S.rok=+S.miesiac.slice(0,4);S.wydatki=[];subW();subWR();render()}
+ if(el.dataset.impsel!==undefined){const r=S.imp[+el.dataset.impsel];r.pid=el.value;r.st=el.value?"L":"Q";r.on=!!el.value;const k=kluczOp(r.opis);
+  if(k){S.ucz=S.ucz||{};S.ucz[k]=el.value;S.imp.forEach(x=>{if(x!==r&&kluczOp(x.opis)===k&&x.st!=="T"){x.pid=el.value;x.st=el.value?"L":"Q";x.on=!!el.value}})}render()}
+ if(el.id==="impF"&&el.files.length){S.impInfo=t("impReading");S.imp=[];S.impSalda=[];render();const out=[];let pomin=0;const bledy=[];const sal=[];
+  for(const f of el.files){try{const tx=await czytajPlik(f);if(!tx){bledy.push(f.name);continue}
+    (tx.salda||[]).forEach(x=>sal.push({...x,konto:znajdzKonto(x.bank,x.typ),on:true}));
+    tx.forEach(x=>{if(x.kwota>=0){pomin++;return}let k=kategoria(x);if(k.st==="T"){pomin++;return}
+     if(k.pid&&k.pid!=="__S"&&!(S.plan[x.data.slice(0,4)]?.pozycje||[]).some(p=>p.id===k.pid))k={pid:"",st:"Q"};
+     out.push({bank:x.bank,data:x.data,opis:x.opis,kwota:Math.round(-x.kwota*100)/100,pid:k.pid==="__S"?"":k.pid,parts:k.parts||null,st:k.st,on:!!k.pid})})}catch(err){bledy.push(f.name+" ("+err.message+")")}}
+  out.sort((a,b)=>b.data.localeCompare(a.data));S.imp=out;S.impSalda=sal;
+  S.impInfo=[out.length?"":t("impNone"),pomin?t("impSkipped",{n:pomin}):"",...bledy.map(f=>t("impUnknown",{f}))].filter(Boolean).join(" ");render()}
+});
+const q=s=>document.querySelector(s);
+async function savePlanDoc(y,p){await setDoc(doc(db,"plan",String(y)),p)}
+function planDoc(y){const p=S.plan[y]||{przychody:[],pozycje:[]};return JSON.parse(JSON.stringify({przychody:p.przychody||[],pozycje:p.pozycje||[]}))}
+async function act(a,el){
+ const v=id=>document.getElementById(id)?.value?.trim()||"";
+ try{switch(a){
+  case "fin":S.fin=el.dataset.v;S.edit={};render();break;
+  case "mDzis":S.miesiac=dzisM();S.rok=+S.miesiac.slice(0,4);S.wydatki=[];subW();subWR();render();break;
+  case "goZob":S.tab="finanse";S.fin="zob";S.edit={zob:true};navR();render();scrollTo(0,0);break;
+  case "goCele":S.tab="finanse";S.fin="cele";S.edit={cele:true};navR();render();scrollTo(0,0);break;
+  case "rokFull":S.rokFull=!S.rokFull;render();break;
+  case "rokEdit":S.rokEdit=!S.rokEdit;render();break;
+  case "gsSave":{const v2=v("gsLink");const m=v2.match(/\/d\/([a-zA-Z0-9_-]{20,})/)||v2.match(/^([a-zA-Z0-9_-]{20,})$/);if(!m)return alert(t("gsBadLink"));
+   await setDoc(doc(db,"dom","ustawienia"),{...S.ust,arkuszId:m[1]});S.gsInfo="";break}
+  case "gsSync":await synchronizuj();break;
+  case "gsOff":if(confirm(t("gsDisconnect")+"?")){const u2={...S.ust};delete u2.arkuszId;delete u2.arkuszSync;await setDoc(doc(db,"dom","ustawienia"),u2)}break;
+  case "saveRok":{const y=String(S.rok);const p=planDoc(y);
+   const upd=(arr,typ)=>arr.forEach(x=>{const n=q(`[data-rn="${typ}|${x.id}"]`);if(n)x.nazwa=n.value.trim()||x.nazwa;const g=q(`[data-rg="${x.id}"]`);if(g&&typ==="p")x.grupa=g.value;
+    x.k=[...Array(12)].map((_,i)=>{const e=q(`[data-rv="${typ}|${x.id}|${i}"]`);return e?num(e.value):num(x.k?.[i])})});
+   upd(p.przychody,"i");upd(p.pozycje,"p");await savePlanDoc(y,p);S.rokEdit=false;render();break}
+  case "addPozY":{const n=prompt(t("name")+":");if(!n)return;const y=String(S.rok);const p=planDoc(y);const id="x"+Date.now().toString(36);
+   if(el.dataset.g==="__P")p.przychody.push({id,nazwa:n,k:Array(12).fill(0)});else p.pozycje.push({id,grupa:el.dataset.g,nazwa:n,k:Array(12).fill(0)});
+   // nie zapisuj pozostałych zmian z tabeli – najpierw zachowaj to, co wpisano
+   const upd=(arr,typ)=>arr.forEach(x=>{const nn=q(`[data-rn="${typ}|${x.id}"]`);if(nn)x.nazwa=nn.value.trim()||x.nazwa;const g=q(`[data-rg="${x.id}"]`);if(g&&typ==="p")x.grupa=g.value;
+    x.k=[...Array(12)].map((_,i)=>{const e=q(`[data-rv="${typ}|${x.id}|${i}"]`);return e?num(e.value):num(x.k?.[i])})});
+   upd(p.przychody,"i");upd(p.pozycje,"p");await savePlanDoc(y,p);break}
+  case "delPozY":{if(!confirm(t("confirmDel")))return;const y=String(S.rok);const p=planDoc(y);
+   if(el.dataset.typ==="p")p.pozycje=p.pozycje.filter(x=>x.id!==el.dataset.id);else p.przychody=p.przychody.filter(x=>x.id!==el.dataset.id);await savePlanDoc(y,p);break}
+  case "spizM":{const x=S.spiz.find(z=>z.id===el.dataset.id);await updateDoc(doc(db,"spizarnia",x.id),{mam:Math.max(0,num(x.mam)+num(el.dataset.d))});break}
+  case "spizSave":{const b=writeBatch(db);S.spiz.forEach(x=>{const n=q(`[data-spn="${x.id}"]`);if(!n)return;
+    b.update(doc(db,"spizarnia",x.id),{nazwa:n.value.trim()||x.nazwa,mam:num(q(`[data-spm="${x.id}"]`).value),potrzeba:num(q(`[data-spp="${x.id}"]`).value)})});await b.commit();S.edit.spiz=false;render();break}
+  case "spizAdd":{const n=prompt(t("name")+":");if(n)await addDoc(collection(db,"spizarnia"),{nazwa:n,mam:0,potrzeba:1,kol:S.spiz.length+1});break}
+  case "spizDel":if(confirm(t("confirmDel")))await deleteDoc(doc(db,"spizarnia",el.dataset.id));break;
+  case "spizDoZak":{const brak=S.spiz.filter(x=>num(x.mam)<num(x.potrzeba));const juz=new Set(S.zakupy.filter(z=>!z.kupione).map(z=>z.nazwa.toLowerCase()));
+   const b=writeBatch(db);let n=0;brak.forEach(x=>{if(juz.has(x.nazwa.toLowerCase()))return;b.set(doc(collection(db,"zakupy")),{nazwa:x.nazwa,kupione:false,kto:ktoTxt(),ts:serverTimestamp()});n++});
+   await b.commit();alert(t("addedToShop",{n}));break}
+  case "goMonth":S.miesiac=el.dataset.m;S.fin="plan";S.wydatki=[];subW();render();scrollTo(0,0);break;
+  case "addCel":{const n=prompt(t("name")+":");if(n)await setDoc(doc(db,"dom","ustawienia"),{...S.ust,cele:[...(S.ust.cele||[]),{ikona:"🎯",nazwa:n,cel:0,zebrane:0,konto:""}]});break}
+  case "delCel":if(confirm(t("confirmDel")))await setDoc(doc(db,"dom","ustawienia"),{...S.ust,cele:S.ust.cele.filter((_,i)=>i!=el.dataset.i)});break;
+  case "impOn":S.imp[+el.dataset.i].on=el.checked;render();break;
+  case "impSalOn":S.impSalda[+el.dataset.i].on=el.checked;break;
+  case "impSaveSal":{const L=S.impSalda.filter(x=>x.on&&x.konto&&x.data);for(const x of L){
+    await setDoc(doc(db,"salda",x.data.slice(0,7)),{wartosci:{[x.konto]:x.kw},kiedy:new Date().toLocaleString("pl-PL")+" ("+ktoTxt()+", z wyciągu)"},{merge:true})}
+   S.impSalda=[];S.impInfo=t("impBalDone",{n:L.length});render();break}
+  case "impSave":{const okR=r=>r.on&&(r.parts?Math.abs(r.kwota-sum(r.parts.map(p=>p.kw)))<0.01&&r.parts.every(p=>p.pid):r.pid);
+   const rows=S.imp.filter(okR);if(!rows.length)return;
+   let b=writeBatch(db),n=0;const seen={};
+   for(const r of rows){const base=r.bank+"|"+r.data+"|"+r.kwota+"|"+r.opis;seen[base]=(seen[base]||0)+1;const id=hashId(base+"|"+seen[base]);
+    const pz=S.plan[r.data.slice(0,4)]?.pozycje||[];const rec=(pid,kw,docId)=>b.set(doc(db,"wydatki",docId),{miesiac:r.data.slice(0,7),pozycjaId:pid,grupa:pz.find(x=>x.id===pid)?.grupa||"",kwota:kw,opis:r.opis,kto:ktoTxt(),data:r.data,zrodlo:r.bank,ts:serverTimestamp()});
+    if(r.parts){b.delete(doc(db,"wydatki","imp_"+id));r.parts.forEach((p,j)=>rec(p.pid,p.kw,"imp_"+id+"_p"+j));n+=r.parts.length+1}
+    else{rec(r.pid,r.kwota,"imp_"+id);for(let j=0;j<6;j++)b.delete(doc(db,"wydatki","imp_"+id+"_p"+j));n+=7}
+    if(n>=420){await b.commit();b=writeBatch(db);n=0}}
+   await b.commit();
+   if(Object.keys(S.ucz||{}).length){await setDoc(doc(db,"dom","reguly"),{map:{...S.reguly,...S.ucz}});S.ucz={}}
+   S.impInfo=t("impDone",{n:rows.length});S.imp=[];render();break}
+  case "impSplit":{const r=S.imp[+el.dataset.i];r.parts=[{pid:r.pid||"",kw:r.kwota},{pid:"",kw:0}];r.on=true;render();break}
+  case "impAddPart":{const r=S.imp[+el.dataset.i];r.parts.push({pid:"",kw:0});render();break}
+  case "impDelPart":{const r=S.imp[+el.dataset.i];r.parts.splice(+el.dataset.j,1);if(r.parts.length<2){r.pid=r.parts[0]?.pid||"";r.parts=null}render();break}
+  case "impUnsplit":{const r=S.imp[+el.dataset.i];r.pid=r.parts[0]?.pid||"";r.parts=null;render();break}
+  case "impPlanSplit":{const r=S.imp[+el.dataset.i];const p=podzielWgPlanu(r.data.slice(0,4),r.data.slice(0,7),r.kwota,r.parts.map(x=>x.pid).filter(Boolean));if(p)r.parts=p;zapamietajPodzial(r);render();break}
+  case "tog":S.edit[el.dataset.k]=!S.edit[el.dataset.k];render();break;
+  case "mies":S.miesiac=shiftM(S.miesiac,+el.dataset.d);S.rok=+S.miesiac.slice(0,4);S.edit={};S.wydatki=[];subW();subWR();render();break;
+  case "rok":S.rok+=+el.dataset.d;S.miesiac=S.rok+S.miesiac.slice(4);subW();subWR();render();break;
+  case "openWyd":S.formWyd=true;render();q("#wKw")?.focus();break;
+  case "closeWyd":S.formWyd=false;render();break;
+  case "saveWyd":{const kw=num(v("wKw"));if(!kw)return alert(t("enterAmount"));const pid=v("wPoz");const pm=planM(S.miesiac);const p=pm.poz.find(x=>x.id===pid);
+   const data=S.miesiac===dzisM()?iso(new Date()):S.miesiac+"-01";
+   await addDoc(collection(db,"wydatki"),{miesiac:S.miesiac,pozycjaId:pid,grupa:p?.grupa||"",kwota:kw,opis:v("wOp"),kto:ktoTxt(),data,ts:serverTimestamp()});
+   clr("wKw","wOp");S.formWyd=false;render();break}
+  case "delWyd":if(confirm(t("confirmDel")))await deleteDoc(doc(db,"wydatki",el.dataset.id));break;
+  case "savePlan":{const[y,mm]=S.miesiac.split("-");const i=+mm-1;const p=planDoc(y);
+   p.przychody.forEach(x=>{const e=q(`[data-i="${x.id}"]`);if(e){x.k=x.k||Array(12).fill(0);x.k[i]=num(e.value)}});
+   p.pozycje.forEach(x=>{const e=q(`[data-p="${x.id}"]`);if(e){x.k=x.k||Array(12).fill(0);x.k[i]=num(e.value)}});
+   await savePlanDoc(y,p);S.edit.plan=false;render();break}
+  case "copyFwd":{const[y,mm]=S.miesiac.split("-");const i=+mm-1;if(!confirm(mName(S.miesiac)+" → "+t("copyFwd")+"?"))return;const p=planDoc(y);
+   const rd=(typ,x)=>{const e=q(`[data-${typ}="${x.id}"]`);return e?num(e.value):num(x.k?.[i])};
+   p.przychody.forEach(x=>{const val=rd("i",x);x.k=x.k||Array(12).fill(0);for(let j=i;j<12;j++)x.k[j]=val});
+   p.pozycje.forEach(x=>{const val=rd("p",x);x.k=x.k||Array(12).fill(0);for(let j=i;j<12;j++)x.k[j]=val});
+   await savePlanDoc(y,p);S.edit.plan=false;render();break}
+  case "addPoz":case "addPrz":{const n=prompt(t("name")+":");if(!n)return;const y=S.miesiac.slice(0,4);const p=planDoc(y);const id="x"+Date.now().toString(36);
+   if(a==="addPoz")p.pozycje.push({id,grupa:el.dataset.g,nazwa:n,k:Array(12).fill(0)});else p.przychody.push({id,nazwa:n,k:Array(12).fill(0)});
+   await savePlanDoc(y,p);break}
+  case "delPoz":{if(!confirm(t("confirmDel")))return;const y=S.miesiac.slice(0,4);const p=planDoc(y);
+   if(el.dataset.typ==="p")p.pozycje=p.pozycje.filter(x=>x.id!==el.dataset.id);else p.przychody=p.przychody.filter(x=>x.id!==el.dataset.id);await savePlanDoc(y,p);break}
+  case "saveZob":{const lista=S.zob.map((z,i)=>({...z,nazwa:q(`[data-zn="${i}"]`).value.trim()||z.nazwa,rata:num(q(`[data-zr="${i}"]`).value),
+   dzien:num(q(`[data-zd="${i}"]`).value)||1,wszystkich:num(q(`[data-zw="${i}"]`).value),koniec:q(`[data-zk="${i}"]`).value||""}));
+   await setDoc(doc(db,"dom","zobowiazania"),{lista});S.edit.zob=false;render();break}
+  case "addZob":{const n=prompt(t("name")+":");if(n)await setDoc(doc(db,"dom","zobowiazania"),{lista:[...S.zob,{id:"z"+Date.now().toString(36),nazwa:n,rata:0,wszystkich:0,koniec:"",dzien:1}]});break}
+  case "delZob":if(confirm(t("confirmDel")))await setDoc(doc(db,"dom","zobowiazania"),{lista:S.zob.filter((_,i)=>i!=el.dataset.i)});break;
+  case "saveSalda":{const k=S.ust.konta;const nowe=k.map((n,i)=>q(`[data-kn="${i}"]`).value.trim()||n);const w={};
+   nowe.forEach((n,i)=>{const val=q(`[data-kv="${i}"]`).value;if(val!=="")w[n]=num(val)});
+   if(nowe.join("|")!==k.join("|"))await setDoc(doc(db,"dom","ustawienia"),{...S.ust,konta:nowe});
+   await setDoc(doc(db,"salda",S.miesiac),{wartosci:w,kiedy:new Date().toLocaleString("pl-PL")+" ("+ktoTxt()+")"});S.edit.salda=false;render();break}
+  case "addKonto":{const n=prompt(t("name")+":");if(n)await setDoc(doc(db,"dom","ustawienia"),{...S.ust,konta:[...S.ust.konta,n]});break}
+  case "delKonto":if(confirm(t("confirmDel")))await setDoc(doc(db,"dom","ustawienia"),{...S.ust,konta:S.ust.konta.filter((_,i)=>i!=el.dataset.i)});break;
+  case "saveCele":{const cele=S.ust.cele.map((c,i)=>({...c,ikona:q(`[data-ci="${i}"]`).value.trim()||"🎯",nazwa:q(`[data-cn="${i}"]`).value.trim()||c.nazwa,
+   zebrane:num(q(`[data-cz="${i}"]`).value),cel:num(q(`[data-cc="${i}"]`).value),konto:q(`[data-ck="${i}"]`).value||""}));
+   await setDoc(doc(db,"dom","ustawienia"),{...S.ust,cele});S.edit.cele=false;render();break}
+  case "calM":S.calM=shiftM(S.calM,+el.dataset.d);render();break;
+  case "day":S.calSel=el.dataset.k;render();{const d=q("#kD");if(d)d.value=S.calSel}break;
+  case "addEv":{const tt=v("kT"),d=v("kD");if(!tt||!d)return alert(t("enterNameDate"));
+   await addDoc(collection(db,"wydarzenia"),{tytul:tt,data:d,doData:v("kDo")||null,typ:v("kTyp"),osoba:v("kOs"),godzina:v("kG"),opis:v("kN"),
+    coRok:q("#kR").checked,kto:ktoTxt(),ts:serverTimestamp()});clr("kT","kDo","kG","kN","kR");S.calSel=d;render();break}
+  case "delEv":if(confirm(t("confirmDel")))await deleteDoc(doc(db,"wydarzenia",el.dataset.id));break;
+  case "addZak":{const n=v("zN");if(!n)return;q("#zN").value="";await addDoc(collection(db,"zakupy"),{nazwa:n,kupione:false,kto:ktoTxt(),ts:serverTimestamp()});q("#zN")?.focus();break}
+  case "kup":await updateDoc(doc(db,"zakupy",el.dataset.id),{kupione:el.checked});break;
+  case "delZak":await deleteDoc(doc(db,"zakupy",el.dataset.id));break;
+  case "clrZak":{const b=writeBatch(db);S.zakupy.filter(z=>z.kupione).forEach(z=>b.delete(doc(db,"zakupy",z.id)));await b.commit();break}
+ }}catch(e){alert("Błąd / Ошибка: "+e.message)}
+}
+</script>
+</body>
+</html>
