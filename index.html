@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1d5ea8">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nasz dom">
@@ -101,6 +103,47 @@ nav button.on{color:var(--green);font-weight:700}
 .monthrow{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:4px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:14px;text-align:right;cursor:pointer}
 .monthrow>:first-child{text-align:left;font-weight:600}
 .monthrow.h{font-size:12px;color:var(--muted);cursor:default}
+
+/* ===== v6: nowoczesny wygląd ===== */
+:root{--bg:#f2f5fa;--card:#fff;--ink:#16213a;--muted:#6b7488;--line:#e7ebf2;--green:#2563eb;--green-soft:#e8efff;--r:18px;
+ --shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06)}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 60%,#3b82f6 100%);padding:16px 18px;padding-top:calc(16px + env(safe-area-inset-top));box-shadow:0 6px 24px rgba(37,99,235,.25)}
+header h1{font-size:20px;font-weight:700;letter-spacing:-.3px}
+header button{border:none;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-weight:600;backdrop-filter:blur(6px)}
+main{padding:16px 14px}
+.card{border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--shadow);border:1px solid rgba(231,235,242,.8)}
+.card h2{font-size:17px;font-weight:700;letter-spacing:-.2px;margin-bottom:12px}
+.big{font-size:30px;font-weight:800;letter-spacing:-.6px}
+.btn{border-radius:12px;padding:11px 16px;box-shadow:0 2px 8px rgba(37,99,235,.25);transition:transform .1s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.light,.btn.red{box-shadow:none}
+input,select,textarea{border-radius:12px;border:1.5px solid var(--line);padding:11px 12px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.seg button{border-radius:999px;padding:8px 14px;font-weight:600;border:none;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.seg button.on{background:var(--green);box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.nav2 button,.mp button{border:none;border-radius:12px;box-shadow:0 1px 3px rgba(16,24,40,.08);background:#fff}
+.nav2 b{font-size:20px;font-weight:700;text-transform:capitalize;letter-spacing:-.3px}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border:none;border-radius:22px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(16,24,40,.14);max-width:620px;margin:0 auto}
+nav button{border-radius:16px;padding:7px 0 6px;font-size:11px;font-weight:600;transition:background .2s,color .2s}
+nav button span{font-size:20px;margin-bottom:1px}
+nav button.on{background:var(--green-soft);color:var(--green)}
+.pill{border-radius:999px;padding:3px 10px;font-weight:600}
+.row{padding:10px 0}
+.info{border-radius:14px;background:#f6f8fc}
+.stats div{border-radius:14px;background:#f6f8fc}
+.bar{height:8px;border-radius:999px;background:#edf1f7}.bar>i{border-radius:999px;background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.cal{gap:5px}
+.cal .wd{font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:.4px}
+.cal .d{border-radius:12px;min-height:70px;padding:5px;border:1.5px solid transparent;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.cal .d.today{border-color:transparent;background:#eef3ff}
+.cal .d.today .n>span:first-child{background:var(--green);color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center}
+.cal .d.sel{border-color:var(--green)}
+.cal .ev{border-radius:6px;padding:2px 4px}
+.legend{gap:12px}
+.t3 tr.tot td{border-top:2px solid var(--ink)}
+.center{padding:48px 16px}
+@media (min-width:900px){main{max-width:880px}}
 </style>
 </head>
 <body>
@@ -114,12 +157,12 @@ nav button.on{color:var(--green);font-weight:700}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, reauthenticateWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, addDoc, deleteDoc, updateDoc, query, where, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, addDoc, deleteDoc, updateDoc, getDocs, query, where, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const WERSJA="5.1";
+const WERSJA="6.0";
 const firebaseConfig={apiKey:"AIzaSyCRk-tB5W1NaDHa_5vAj6-w5KKvCTCGrZ8",authDomain:"nasz-dom-44207.firebaseapp.com",projectId:"nasz-dom-44207",
   storageBucket:"nasz-dom-44207.firebasestorage.app",messagingSenderId:"980889237360",appId:"1:980889237360:web:277a19127637b838c681b5"};
-const DOMOWNICY={"moniczka199030@gmail.com":{imie:"Monika",kod:"M",jezyk:"pl"},"sobolila582@gmail.com":{imie:"Illia",kod:"I",jezyk:"ru"}};
+const DOMOWNICY={"moniczka199030@gmail.com":{imie:"Monika",kod:"M",jezyk:"pl"},"sobolila581@gmail.com":{imie:"Illia",kod:"I",jezyk:"ru"}};
 const SEED={"2026": {"przychody": [{"id": "przych_wyplatam", "nazwa": "Wypłata Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7725.63]}, {"id": "przych_premiam", "nazwa": "Premia Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1090.38]}, {"id": "przych_wyplatai", "nazwa": "Wypłata Illii", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2300.0]}, {"id": "przych_premiai", "nazwa": "Premia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13500.0]}, {"id": "przych_mama", "nazwa": "Od mamy na hipotekę", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2400.0]}, {"id": "przych_zwroty", "nazwa": "Zwroty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}], "pozycje": [{"id": "sta_prad", "grupa": "stale", "nazwa": "Prąd", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 250.0]}, {"id": "sta_wywozsmieci", "grupa": "stale", "nazwa": "Wywóz śmieci", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 86.0]}, {"id": "sta_woda", "grupa": "stale", "nazwa": "Woda", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 96.0]}, {"id": "sta_internettv", "grupa": "stale", "nazwa": "Internet + TV", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 131.99]}, {"id": "sta_telefonmoj", "grupa": "stale", "nazwa": "Telefon Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 120.0]}, {"id": "sta_telefonmeza", "grupa": "stale", "nazwa": "Telefon Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 24.7]}, {"id": "sta_podatekzadom", "grupa": "stale", "nazwa": "Podatek za dom", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_hipotek", "grupa": "stale", "nazwa": "Hipotek", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2400.0]}, {"id": "sta_abonamentrtv", "grupa": "stale", "nazwa": "Abonament RTV", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 58.0]}, {"id": "sta_dopatadopradumamy", "grupa": "stale", "nazwa": "Dopłata do prądu mamy", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50.0]}, {"id": "sta_siownia", "grupa": "stale", "nazwa": "Siłownia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 119.0]}, {"id": "sta_alimenty", "grupa": "stale", "nazwa": "Alimenty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 450.0]}, {"id": "sta_rata129z", "grupa": "stale", "nazwa": "Rata Arnold", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128.7]}, {"id": "sta_rata346z", "grupa": "stale", "nazwa": "Rata rowery", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 346.53]}, {"id": "sta_ike", "grupa": "stale", "nazwa": "IKE", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 300.0]}, {"id": "sta_ikze", "grupa": "stale", "nazwa": "IKZE", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 300.0]}, {"id": "sta_kartakredytowaing", "grupa": "stale", "nazwa": "Karta kredytowa ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_fundacje", "grupa": "stale", "nazwa": "Fundacje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45.0]}, {"id": "sta_cda", "grupa": "stale", "nazwa": "CDA", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23.99]}, {"id": "sta_prime", "grupa": "stale", "nazwa": "Prime", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_hbo", "grupa": "stale", "nazwa": "HBO", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 234.99]}, {"id": "sta_fitatu", "grupa": "stale", "nazwa": "Fitatu", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_allegrosmart", "grupa": "stale", "nazwa": "Allegro Smart", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_playstation", "grupa": "stale", "nazwa": "PlayStation", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_disney", "grupa": "stale", "nazwa": "Disney", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_netflix", "grupa": "stale", "nazwa": "Netflix", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_naukakursy", "grupa": "stale", "nazwa": "Nauka / kursy", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_kosmetyczka", "grupa": "osobiste", "nazwa": "Kosmetyczka", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 400.0]}, {"id": "oso_fryzjer", "grupa": "osobiste", "nazwa": "Fryzjer", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_ubraniaibuty", "grupa": "osobiste", "nazwa": "Ubrania i buty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_restauracje", "grupa": "osobiste", "nazwa": "Restauracje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_hobbydekoracje", "grupa": "osobiste", "nazwa": "Hobby / dekoracje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_drobnewydatkimeza", "grupa": "osobiste", "nazwa": "Drobne wydatki Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_drobnewydatkimonia", "grupa": "osobiste", "nazwa": "Drobne wydatki Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_leki", "grupa": "zdrowie", "nazwa": "Leki", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_wizytylekarskie", "grupa": "zdrowie", "nazwa": "Wizyty lekarskie", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_badaniadietetyk", "grupa": "zdrowie", "nazwa": "Badania, dietetyk", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_jedzenie", "grupa": "zmienne", "nazwa": "Jedzenie", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2500.0]}, {"id": "zmi_spizarniazapasy", "grupa": "zmienne", "nazwa": "Spiżarnia (zapasy)", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_chemia", "grupa": "zmienne", "nazwa": "Chemia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 150.0]}, {"id": "zmi_zwierzetakarmawetery", "grupa": "zmienne", "nazwa": "Zwierzęta (karma)", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_roslinyogrod", "grupa": "zmienne", "nazwa": "Rośliny / ogród", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_paliwo", "grupa": "zmienne", "nazwa": "Paliwo", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 200.0]}, {"id": "osz_poduszkafinansowa", "grupa": "oszczednosci", "nazwa": "Poduszka finansowa - w zależności od promocji bankow na konta oszczednosciowe", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_nadpatahipoteki", "grupa": "oszczednosci", "nazwa": "Nadpłata hipoteki - ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_oc", "grupa": "oszczednosci", "nazwa": "OC - ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_prezenty", "grupa": "oszczednosci", "nazwa": "Prezenty - ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_pelet", "grupa": "gotowka", "nazwa": "Pelet", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2000.0]}, {"id": "got_wydatkidrobne", "grupa": "gotowka", "nazwa": "Wydatki drobne", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 500.0]}, {"id": "got_naprawyautapaliwo", "grupa": "gotowka", "nazwa": "Naprawy auta / paliwo", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2000.0]}, {"id": "got_niezaplanowane", "grupa": "gotowka", "nazwa": "Niezaplanowane", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2000.0]}, {"id": "got_rezerwazdrowie", "grupa": "gotowka", "nazwa": "Rezerwa zdrowie", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2000.0]}, {"id": "got_wakacje", "grupa": "gotowka", "nazwa": "Wakacje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1000.0]}, {"id": "got_oszczednosci", "grupa": "gotowka", "nazwa": "Oszczednosci", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2000.0]}, {"id": "got_remont", "grupa": "gotowka", "nazwa": "Remont", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2000.0]}, {"id": "gwy_drobnewydatkiillia", "grupa": "gotwyd", "nazwa": "Drobne wydatki Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "gwy_drobnewydatkimonia", "grupa": "gotwyd", "nazwa": "Drobne wydatki Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 300.0]}]}, "2027": {"przychody": [{"id": "przych_wyplatam", "nazwa": "Wypłata Monia", "k": [7725.63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_premiam", "nazwa": "Premia Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_wyplatai", "nazwa": "Wypłata Illii", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_premiai", "nazwa": "Premia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_mama", "nazwa": "Od mamy na hipotekę", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_zwroty", "nazwa": "Zwroty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}], "pozycje": [{"id": "sta_prad", "grupa": "stale", "nazwa": "Prąd", "k": [250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0]}, {"id": "sta_wywozsmieci", "grupa": "stale", "nazwa": "Wywóz śmieci", "k": [86.0, 86.0, 86.0, 86.0, 86.0, 86.0, 86.0, 86.0, 86.0, 86.0, 86.0, 86.0]}, {"id": "sta_woda", "grupa": "stale", "nazwa": "Woda", "k": [96.0, 96.0, 96.0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_internettv", "grupa": "stale", "nazwa": "Internet + TV", "k": [131.99, 131.99, 131.99, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_telefonmoj", "grupa": "stale", "nazwa": "Telefon Monia", "k": [120.0, 120.0, 120.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0]}, {"id": "sta_telefonmeza", "grupa": "stale", "nazwa": "Telefon Illia", "k": [24.7, 24.7, 24.7, 24.7, 24.7, 24.7, 24.7, 24.7, 24.7, 24.7, 24.7, 24.7]}, {"id": "sta_podatekzadom", "grupa": "stale", "nazwa": "Podatek za dom", "k": [0, 0, 150.0, 0, 0, 150.0, 0, 0, 150.0, 0, 0, 0]}, {"id": "sta_hipotek", "grupa": "stale", "nazwa": "Hipotek", "k": [2400.0, 2400.0, 2400.0, 2400.0, 2400.0, 2400.0, 2400.0, 2400.0, 2400.0, 2400.0, 2400.0, 2400.0]}, {"id": "sta_abonamentrtv", "grupa": "stale", "nazwa": "Abonament RTV", "k": [0, 58.0, 0, 58.0, 0, 58.0, 0, 58.0, 0, 58.0, 0, 58.0]}, {"id": "sta_dopatadopradumamy", "grupa": "stale", "nazwa": "Dopłata do prądu mamy", "k": [50.0, 50.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_siownia", "grupa": "stale", "nazwa": "Siłownia", "k": [119.0, 119.0, 119.0, 119.0, 119.0, 119.0, 119.0, 119.0, 119.0, 119.0, 119.0, 119.0]}, {"id": "sta_alimenty", "grupa": "stale", "nazwa": "Alimenty", "k": [500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0]}, {"id": "sta_rata129z", "grupa": "stale", "nazwa": "Rata Arnold", "k": [128.7, 128.7, 128.7, 128.7, 128.7, 128.7, 128.7, 128.7, 128.7, 128.7, 128.7, 128.7]}, {"id": "sta_rata346z", "grupa": "stale", "nazwa": "Rata rowery", "k": [346.53, 346.53, 346.53, 346.53, 346.53, 346.53, 346.53, 346.53, 346.53, 346.53, 346.58, 0]}, {"id": "sta_ike", "grupa": "stale", "nazwa": "IKE", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_ikze", "grupa": "stale", "nazwa": "IKZE", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_kartakredytowaing", "grupa": "stale", "nazwa": "Karta kredytowa ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_fundacje", "grupa": "stale", "nazwa": "Fundacje", "k": [45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0]}, {"id": "sta_cda", "grupa": "stale", "nazwa": "CDA", "k": [23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99, 23.99]}, {"id": "sta_prime", "grupa": "stale", "nazwa": "Prime", "k": [69.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_hbo", "grupa": "stale", "nazwa": "HBO", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 234.99]}, {"id": "sta_fitatu", "grupa": "stale", "nazwa": "Fitatu", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 99.0, 0]}, {"id": "sta_allegrosmart", "grupa": "stale", "nazwa": "Allegro Smart", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 60.0, 0, 0]}, {"id": "sta_playstation", "grupa": "stale", "nazwa": "PlayStation", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_disney", "grupa": "stale", "nazwa": "Disney", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_netflix", "grupa": "stale", "nazwa": "Netflix", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_naukakursy", "grupa": "stale", "nazwa": "Nauka / kursy", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_kosmetyczka", "grupa": "osobiste", "nazwa": "Kosmetyczka", "k": [300.0, 200.0, 200.0, 200.0, 200.0, 200.0, 200.0, 200.0, 200.0, 200.0, 200.0, 200.0]}, {"id": "oso_fryzjer", "grupa": "osobiste", "nazwa": "Fryzjer", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_ubraniaibuty", "grupa": "osobiste", "nazwa": "Ubrania i buty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_restauracje", "grupa": "osobiste", "nazwa": "Restauracje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_hobbydekoracje", "grupa": "osobiste", "nazwa": "Hobby / dekoracje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_drobnewydatkimeza", "grupa": "osobiste", "nazwa": "Drobne wydatki Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_drobnewydatkimonia", "grupa": "osobiste", "nazwa": "Drobne wydatki Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_leki", "grupa": "zdrowie", "nazwa": "Leki", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_wizytylekarskie", "grupa": "zdrowie", "nazwa": "Wizyty lekarskie", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_badaniadietetyk", "grupa": "zdrowie", "nazwa": "Badania, dietetyk", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_jedzenie", "grupa": "zmienne", "nazwa": "Jedzenie", "k": [2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0, 2000.0]}, {"id": "zmi_spizarniazapasy", "grupa": "zmienne", "nazwa": "Spiżarnia (zapasy)", "k": [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]}, {"id": "zmi_chemia", "grupa": "zmienne", "nazwa": "Chemia", "k": [0, 150.0, 0, 150.0, 0, 150.0, 0, 150.0, 0, 150.0, 0, 150.0]}, {"id": "zmi_zwierzetakarmawetery", "grupa": "zmienne", "nazwa": "Zwierzęta (karma)", "k": [200.0, 0, 200.0, 0, 200.0, 0, 200.0, 0, 200.0, 0, 200.0, 0]}, {"id": "zmi_roslinyogrod", "grupa": "zmienne", "nazwa": "Rośliny / ogród", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_paliwo", "grupa": "zmienne", "nazwa": "Paliwo", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_poduszkafinansowa", "grupa": "oszczednosci", "nazwa": "Poduszka finansowa - w zależności od promocji bankow na konta oszczednosciowe", "k": [1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0]}, {"id": "osz_nadpatahipoteki", "grupa": "oszczednosci", "nazwa": "Nadpłata hipoteki - ING", "k": [500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0, 500.0]}, {"id": "osz_oc", "grupa": "oszczednosci", "nazwa": "OC - ING", "k": [75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0]}, {"id": "osz_prezenty", "grupa": "oszczednosci", "nazwa": "Prezenty - ING", "k": [200.0, 0, 150.0, 0, 0, 200.0, 0, 0, 0, 200.0, 0, 400.0]}, {"id": "got_pelet", "grupa": "gotowka", "nazwa": "Pelet", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_wydatkidrobne", "grupa": "gotowka", "nazwa": "Wydatki drobne", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_naprawyautapaliwo", "grupa": "gotowka", "nazwa": "Naprawy auta / paliwo", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_niezaplanowane", "grupa": "gotowka", "nazwa": "Niezaplanowane", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_rezerwazdrowie", "grupa": "gotowka", "nazwa": "Rezerwa zdrowie", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_wakacje", "grupa": "gotowka", "nazwa": "Wakacje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_oszczednosci", "grupa": "gotowka", "nazwa": "Oszczednosci", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_remont", "grupa": "gotowka", "nazwa": "Remont", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "gwy_drobnewydatkiillia", "grupa": "gotwyd", "nazwa": "Drobne wydatki Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "gwy_drobnewydatkimonia", "grupa": "gotwyd", "nazwa": "Drobne wydatki Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}]}, "2028": {"przychody": [{"id": "przych_wyplatam", "nazwa": "Wypłata Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_premiam", "nazwa": "Premia Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_wyplatai", "nazwa": "Wypłata Illii", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_premiai", "nazwa": "Premia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_mama", "nazwa": "Od mamy na hipotekę", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "przych_zwroty", "nazwa": "Zwroty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}], "pozycje": [{"id": "sta_prad", "grupa": "stale", "nazwa": "Prąd", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_wywozsmieci", "grupa": "stale", "nazwa": "Wywóz śmieci", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_woda", "grupa": "stale", "nazwa": "Woda", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_internettv", "grupa": "stale", "nazwa": "Internet + TV", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_telefonmoj", "grupa": "stale", "nazwa": "Telefon Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_telefonmeza", "grupa": "stale", "nazwa": "Telefon Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_podatekzadom", "grupa": "stale", "nazwa": "Podatek za dom", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_hipotek", "grupa": "stale", "nazwa": "Hipotek", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_abonamentrtv", "grupa": "stale", "nazwa": "Abonament RTV", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_dopatadopradumamy", "grupa": "stale", "nazwa": "Dopłata do prądu mamy", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_siownia", "grupa": "stale", "nazwa": "Siłownia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_alimenty", "grupa": "stale", "nazwa": "Alimenty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_rata129z", "grupa": "stale", "nazwa": "Rata Arnold", "k": [128.7, 128.7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_rata346z", "grupa": "stale", "nazwa": "Rata rowery", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_ike", "grupa": "stale", "nazwa": "IKE", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_ikze", "grupa": "stale", "nazwa": "IKZE", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_kartakredytowaing", "grupa": "stale", "nazwa": "Karta kredytowa ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_fundacje", "grupa": "stale", "nazwa": "Fundacje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_cda", "grupa": "stale", "nazwa": "CDA", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_prime", "grupa": "stale", "nazwa": "Prime", "k": [69.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_hbo", "grupa": "stale", "nazwa": "HBO", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_fitatu", "grupa": "stale", "nazwa": "Fitatu", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_allegrosmart", "grupa": "stale", "nazwa": "Allegro Smart", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_playstation", "grupa": "stale", "nazwa": "PlayStation", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_disney", "grupa": "stale", "nazwa": "Disney", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_netflix", "grupa": "stale", "nazwa": "Netflix", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "sta_naukakursy", "grupa": "stale", "nazwa": "Nauka / kursy", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_kosmetyczka", "grupa": "osobiste", "nazwa": "Kosmetyczka", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_fryzjer", "grupa": "osobiste", "nazwa": "Fryzjer", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_ubraniaibuty", "grupa": "osobiste", "nazwa": "Ubrania i buty", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_restauracje", "grupa": "osobiste", "nazwa": "Restauracje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_hobbydekoracje", "grupa": "osobiste", "nazwa": "Hobby / dekoracje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_drobnewydatkimeza", "grupa": "osobiste", "nazwa": "Drobne wydatki Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "oso_drobnewydatkimonia", "grupa": "osobiste", "nazwa": "Drobne wydatki Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_leki", "grupa": "zdrowie", "nazwa": "Leki", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_wizytylekarskie", "grupa": "zdrowie", "nazwa": "Wizyty lekarskie", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zdr_badaniadietetyk", "grupa": "zdrowie", "nazwa": "Badania, dietetyk", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_jedzenie", "grupa": "zmienne", "nazwa": "Jedzenie", "k": [2000.0, 2000.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_spizarniazapasy", "grupa": "zmienne", "nazwa": "Spiżarnia (zapasy)", "k": [100.0, 100.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_chemia", "grupa": "zmienne", "nazwa": "Chemia", "k": [0, 150.0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_zwierzetakarmawetery", "grupa": "zmienne", "nazwa": "Zwierzęta (karma)", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_roslinyogrod", "grupa": "zmienne", "nazwa": "Rośliny / ogród", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "zmi_paliwo", "grupa": "zmienne", "nazwa": "Paliwo", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_poduszkafinansowa", "grupa": "oszczednosci", "nazwa": "Poduszka finansowa - w zależności od promocji bankow na konta oszczednosciowe", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_nadpatahipoteki", "grupa": "oszczednosci", "nazwa": "Nadpłata hipoteki - ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_oc", "grupa": "oszczednosci", "nazwa": "OC - ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "osz_prezenty", "grupa": "oszczednosci", "nazwa": "Prezenty - ING", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_pelet", "grupa": "gotowka", "nazwa": "Pelet", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_wydatkidrobne", "grupa": "gotowka", "nazwa": "Wydatki drobne", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_naprawyautapaliwo", "grupa": "gotowka", "nazwa": "Naprawy auta / paliwo", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_niezaplanowane", "grupa": "gotowka", "nazwa": "Niezaplanowane", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_rezerwazdrowie", "grupa": "gotowka", "nazwa": "Rezerwa zdrowie", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_wakacje", "grupa": "gotowka", "nazwa": "Wakacje", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_oszczednosci", "grupa": "gotowka", "nazwa": "Oszczednosci", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "got_remont", "grupa": "gotowka", "nazwa": "Remont", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "gwy_drobnewydatkiillia", "grupa": "gotwyd", "nazwa": "Drobne wydatki Illia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"id": "gwy_drobnewydatkimonia", "grupa": "gotwyd", "nazwa": "Drobne wydatki Monia", "k": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}]}};
 
 const fb=initializeApp(firebaseConfig), auth=getAuth(fb), db=getFirestore(fb);
@@ -141,10 +184,10 @@ const TX={
   addToCal:"Dodaj do kalendarza",what:"Co? (np. Święta u siostry)",type:"Rodzaj",who:"Kogo dotyczy",from:"Od",to:"Do (opcjonalnie)",
   time:"Godzina (opcjonalnie)",note:"Notatka (opcjonalnie)",yearly:"powtarzaj co roku",shopsClosed:"Sklepy zamknięte",shopsOpen:"Niedziela handlowa – sklepy otwarte",
   shops14:"Sklepy otwarte krócej (zwykle do 14:00)",sundayClosed:"Niedziela – większość sklepów zamknięta",holiday:"Święto państwowe – dzień wolny",
-  important:"Ważny dzień (nie jest wolny)",nothing:"Nic nie zaplanowane.",today:"dziś",tomorrow:"jutro",inDays:"za {n} dni",
+  important:"Ważny dzień (nie jest wolny)",nothing:"Nic nie zaplanowane.",anniv:"Rocznice i urodziny",annivNone:"Dodaj urodziny lub rocznicę z zaznaczonym „co roku”, a pojawią się tutaj.",today:"dziś",tomorrow:"jutro",inDays:"za {n} dni",
   both:"Oboje",shopEmpty:"Lista jest pusta.",shopAdd:"Dopisz (np. mleko)",removeBought:"Usuń kupione",shopList:"Lista zakupów",
   confirmDel:"Usunąć?",enterAmount:"Wpisz kwotę.",enterNameDate:"Wpisz nazwę i datę.",addedBy:"dodał(a)",version:"wersja",
-  monthPlanTitle:"Plan na miesiąc",gotowkaNote:"z gotówki Illii",zostajeNote:"przychody minus wszystkie zaplanowane wydatki",nowBtn:"Dziś",category:"Kategoria",summary:"Plan i wydatki",tapGroup:"Kliknij grupę, żeby zobaczyć szczegóły.",where:"Gdzie",yearGoal:"Cel roczny",saved:"Zebrane",cash:"Gotówka",addGoal:"+ cel",imports:"Wyciągi",impTitle:"Wczytaj wyciąg z banku",impInfo:"Wybierz pliki z banku: ING i VeloBank (CSV), CA24 i Millennium (PDF). Możesz kilka naraz. Pliki są czytane tylko na tym urządzeniu – do bazy trafiają tylko data, kwota, opis i kategoria.",impChoose:"Wybierz pliki",impNone:"Brak wydatków do zaimportowania w tych plikach.",impSkip:"— pomiń —",impSave:"Zapisz zaznaczone wydatki",impStatusT:"przelew własny",impStatusL:"zapamiętane",impStatusA:"automatycznie",impStatusQ:"do przypisania",impDone:"Zapisano {n} wydatków.",impReading:"Czytam pliki…",impSkipped:"Pominięto {n} wpływów (przychody, zwroty, przelewy od siebie).",impUnknown:"Nie rozpoznano formatu pliku: {f}",fullTable:"Pełna tabela",compact:"Widok na telefon",tapMonth:"Kliknij miesiąc, żeby zobaczyć szczegóły.",name2:"Nazwa",left2:"Zostało",editDebts:"Zmień zobowiązania",
+  monthPlanTitle:"Plan na miesiąc",gotowkaNote:"z gotówki Illii",zostajeNote:"przychody minus wszystkie zaplanowane wydatki",nowBtn:"Dziś",category:"Kategoria",summary:"Plan i wydatki",tapGroup:"Kliknij grupę, żeby zobaczyć szczegóły.",where:"Gdzie",yearGoal:"Cel roczny",saved:"Zebrane",cash:"Gotówka",addGoal:"+ cel",imports:"Wyciągi",impTitle:"Wczytaj wyciąg z banku",impInfo:"Wybierz pliki z banku: wyciągi PDF z ING, VeloBank, CA24 i Millennium (z ING i VeloBank działa też CSV). Możesz kilka naraz. Pliki są czytane tylko na tym urządzeniu – do bazy trafiają tylko data, kwota, opis i kategoria.",impChoose:"Wybierz pliki",impNone:"Brak wydatków do zaimportowania w tych plikach.",impSkip:"— pomiń —",impSave:"Zapisz zaznaczone wydatki",impStatusT:"przelew własny",impStatusL:"zapamiętane",impStatusA:"automatycznie",impStatusQ:"do przypisania",impDone:"Zapisano {n} wydatków.",impReading:"Czytam pliki…",impSkipped:"Pominięto {n} wpływów (przychody, zwroty, przelewy od siebie).",impUnknown:"Nie rozpoznano formatu pliku: {f}",fullTable:"Pełna tabela",compact:"Widok na telefon",tapMonth:"Kliknij miesiąc, żeby zobaczyć szczegóły.",name2:"Nazwa",left2:"Zostało",editDebts:"Zmień zobowiązania",
   tSpiz:"Spiżarnia",toShop:"Brakujące do zakupów",ready:"Gotowe",spizInfo:"„Mam” – ile jest w domu (zmieniaj + i −). „Potrzeba” – ile chcesz mieć. Na czerwono to, czego brakuje.",
   have:"Mam",need:"Potrzeba",addedToShop:"Dodano do listy zakupów: {n}",yearEditInfo:"Wpisuj kwoty jak w Excelu. Nazwę zmienisz, klikając w nią. Grupę (konto) zmienisz listą obok nazwy. Sumy liczą się na bieżąco – na koniec kliknij Zapisz.",
   impBal:"Salda z wyciągów",savingsAcc:"oszczędnościowe",impBalDone:"Zapisano salda: {n}.",fromBal:"z salda",goalBalInfo:"Jeśli wybierzesz konto, „Zebrane” bierze się z salda tego konta. Dla gotówki wpisuj ręcznie.",
@@ -155,7 +198,7 @@ const TX={
   gsApiOff:"W Google Cloud trzeba włączyć „Google Sheets API” (instrukcja w czacie).",gsNotFound:"Nie znaleziono arkusza – sprawdź link.",
   gsNoAccess:"Brak dostępu do arkusza – musi być na koncie, którym się logujesz.",gsEmpty:"W arkuszu nie znaleziono planu (sprawdź układ: miesiące w 2. wierszu).",
   gsDone:"Gotowe! Wczytano plan na lata: {y}.",gsBadLink:"To nie wygląda na link do arkusza Google.",
-  split:"Podziel na pozycje",part:"część",byPlan:"Kwoty wg planu",unsplit:"Nie dziel",toSplit:"Do rozdzielenia:"},
+  cashPay:"Gotówka",cardPay:"Karta / przelew",split:"Podziel na pozycje",part:"część",byPlan:"Kwoty wg planu",unsplit:"Nie dziel",toSplit:"Do rozdzielenia:"},
  ru:{logout:"Выйти",login:"Войти через Google",welcome:"Добро пожаловать в «Наш дом»",loginInfo:"Войдите через аккаунт Google.",noAccess:"Нет доступа",
   tStart:"Главная",tFin:"Финансы",tCal:"Календарь",tShop:"Покупки",howWeStand:"Как у нас дела?",onAccounts:"На счетах и наличными",
   thisMonth:"Этот месяц",income:"Доходы",expenses:"Расходы",left:"Остаётся",planned:"План",spent:"Потрачено",debts:"Кредиты и обязательства",
@@ -170,10 +213,10 @@ const TX={
   addToCal:"Добавить в календарь",what:"Что? (напр. Праздники у сестры)",type:"Тип",who:"Кого касается",from:"С",to:"По (необязательно)",
   time:"Время (необязательно)",note:"Заметка (необязательно)",yearly:"повторять каждый год",shopsClosed:"Магазины закрыты",shopsOpen:"Торговое воскресенье – магазины открыты",
   shops14:"Магазины работают короче (обычно до 14:00)",sundayClosed:"Воскресенье – большинство магазинов закрыто",holiday:"Государственный праздник – выходной",
-  important:"Важный день (не выходной)",nothing:"Ничего не запланировано.",today:"сегодня",tomorrow:"завтра",inDays:"через {n} дн.",
+  important:"Важный день (не выходной)",nothing:"Ничего не запланировано.",anniv:"Годовщины и дни рождения",annivNone:"Добавьте день рождения или годовщину с отметкой «каждый год», и они появятся здесь.",today:"сегодня",tomorrow:"завтра",inDays:"через {n} дн.",
   both:"Оба",shopEmpty:"Список пуст.",shopAdd:"Добавить (напр. молоко)",removeBought:"Удалить купленное",shopList:"Список покупок",
   confirmDel:"Удалить?",enterAmount:"Введите сумму.",enterNameDate:"Введите название и дату.",addedBy:"добавил(а)",version:"версия",
-  monthPlanTitle:"План на месяц",gotowkaNote:"из наличных Ильи",zostajeNote:"доходы минус все запланированные расходы",nowBtn:"Сегодня",category:"Категория",summary:"План и расходы",tapGroup:"Нажмите на группу, чтобы увидеть подробности.",where:"Где",yearGoal:"Цель на год",saved:"Собрано",cash:"Наличные",addGoal:"+ цель",imports:"Выписки",impTitle:"Загрузить выписку из банка",impInfo:"Выберите файлы из банка: ING и VeloBank (CSV), CA24 и Millennium (PDF). Можно несколько сразу. Файлы читаются только на этом устройстве – в базу попадают только дата, сумма, описание и категория.",impChoose:"Выбрать файлы",impNone:"В этих файлах нет расходов для импорта.",impSkip:"— пропустить —",impSave:"Сохранить отмеченные расходы",impStatusT:"свой перевод",impStatusL:"запомнено",impStatusA:"автоматически",impStatusQ:"нужно выбрать",impDone:"Сохранено расходов: {n}.",impReading:"Читаю файлы…",impSkipped:"Пропущено поступлений: {n} (доходы, возвраты, свои переводы).",impUnknown:"Неизвестный формат файла: {f}",fullTable:"Полная таблица",compact:"Вид для телефона",tapMonth:"Нажмите на месяц, чтобы увидеть подробности.",name2:"Название",left2:"Осталось",editDebts:"Изменить обязательства",
+  monthPlanTitle:"План на месяц",gotowkaNote:"из наличных Ильи",zostajeNote:"доходы минус все запланированные расходы",nowBtn:"Сегодня",category:"Категория",summary:"План и расходы",tapGroup:"Нажмите на группу, чтобы увидеть подробности.",where:"Где",yearGoal:"Цель на год",saved:"Собрано",cash:"Наличные",addGoal:"+ цель",imports:"Выписки",impTitle:"Загрузить выписку из банка",impInfo:"Выберите файлы из банка: выписки PDF из ING, VeloBank, CA24 и Millennium (для ING и VeloBank работает и CSV). Можно несколько сразу. Файлы читаются только на этом устройстве – в базу попадают только дата, сумма, описание и категория.",impChoose:"Выбрать файлы",impNone:"В этих файлах нет расходов для импорта.",impSkip:"— пропустить —",impSave:"Сохранить отмеченные расходы",impStatusT:"свой перевод",impStatusL:"запомнено",impStatusA:"автоматически",impStatusQ:"нужно выбрать",impDone:"Сохранено расходов: {n}.",impReading:"Читаю файлы…",impSkipped:"Пропущено поступлений: {n} (доходы, возвраты, свои переводы).",impUnknown:"Неизвестный формат файла: {f}",fullTable:"Полная таблица",compact:"Вид для телефона",tapMonth:"Нажмите на месяц, чтобы увидеть подробности.",name2:"Название",left2:"Осталось",editDebts:"Изменить обязательства",
   tSpiz:"Кладовая",toShop:"Недостающее в покупки",ready:"Готово",spizInfo:"«Есть» – сколько дома (меняй + и −). «Нужно» – сколько хотим иметь. Красным – чего не хватает.",
   have:"Есть",need:"Нужно",addedToShop:"Добавлено в список покупок: {n}",yearEditInfo:"Вводите суммы как в Excel. Название меняется нажатием на него, группу (счёт) – списком рядом. Суммы считаются сразу – в конце нажмите Сохранить.",
   impBal:"Остатки из выписок",savingsAcc:"сберегательный",impBalDone:"Сохранено остатков: {n}.",fromBal:"по остатку",goalBalInfo:"Если выбрать счёт, «Собрано» берётся из остатка этого счёта. Для наличных – вручную.",
@@ -182,7 +225,7 @@ const TX={
   gsNever:"Ещё не синхронизировано",gsDisconnect:"отключить таблицу",gsWorking:"Загружаю план из таблицы…",gsWrongUser:"Выберите тот же аккаунт Google.",gsErr:"Не удалось",
   gsApiOff:"Нужно включить Google Sheets API.",gsNotFound:"Таблица не найдена.",gsNoAccess:"Нет доступа к таблице.",gsEmpty:"План в таблице не найден.",
   gsDone:"Готово! План загружен: {y}.",gsBadLink:"Это не ссылка на Google Таблицу.",
-  split:"Разделить по позициям",part:"часть",byPlan:"Суммы по плану",unsplit:"Не делить",toSplit:"Осталось распределить:"}
+  cashPay:"Наличные",cardPay:"Карта / перевод",split:"Разделить по позициям",part:"часть",byPlan:"Суммы по плану",unsplit:"Не делить",toSplit:"Осталось распределить:"}
 };
 let LANG=localStorage.getItem("lang")||"pl";
 const t=(k,v={})=>(TX[LANG][k]||TX.pl[k]||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]);
@@ -198,7 +241,7 @@ const GRUPY=[
  {id:"gotwyd",pl:"Wydatki z gotówki",ru:"Расходы наличными",kolor:"#a0522d"}];
 const gN=g=>GRUPY.find(x=>x.id===g)?.[LANG]||g;
 const gK=g=>GRUPY.find(x=>x.id===g)?.kolor||"#999";
-const TYPY={urodziny:{pl:"🎂 Urodziny",ru:"🎂 День рождения"},urlop:{pl:"🏖️ Urlop",ru:"🏖️ Отпуск"},wydarzenie:{pl:"🎉 Wydarzenie",ru:"🎉 Событие"},
+const TYPY={urodziny:{pl:"🎂 Urodziny",ru:"🎂 День рождения"},rocznica:{pl:"💍 Rocznica",ru:"💍 Годовщина"},urlop:{pl:"🏖️ Urlop",ru:"🏖️ Отпуск"},wydarzenie:{pl:"🎉 Wydarzenie",ru:"🎉 Событие"},
  platnosc:{pl:"💳 Płatność",ru:"💳 Платёж"},inne:{pl:"📌 Inne",ru:"📌 Другое"}};
 const OSOBY={M:{pl:"Monika",ru:"Моника",k:"var(--m)"},I:{pl:"Illia",ru:"Илья",k:"var(--i)"},O:{pl:"Oboje",ru:"Оба",k:"var(--o)"}};
 
@@ -258,10 +301,11 @@ function sklepy(d){ // zwraca {txt,cls}
 function plNum(s){s=String(s).trim();let neg=false;if(s.endsWith("-")){neg=true;s=s.slice(0,-1)}if(s.startsWith("-")){neg=true;s=s.slice(1)}
  s=s.replace(/[\s\u00a0]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",",".");const n=parseFloat(s);return isNaN(n)?0:(neg?-n:n)}
 async function pdfLines(pdfjs,data){
- const doc=await pdfjs.getDocument({data}).promise;const out=[];
+ const doc=await pdfjs.getDocument({data}).promise;const out=[];out.pages=[];
  for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p);const tc=await pg.getTextContent();
-  const rows=[];tc.items.forEach(it=>{if(!it.str.trim())return;const y=Math.round(it.transform[5]);const x=it.transform[4];
+  const rows=[];const items=[];tc.items.forEach(it=>{if(!it.str.trim())return;const y=Math.round(it.transform[5]);const x=it.transform[4];items.push({x,y,s:it.str.trim()});
    let r=rows.find(r=>Math.abs(r.y-y)<=2);if(!r){r={y,it:[]};rows.push(r)}r.it.push({x,s:it.str})});
+  out.pages.push(items);
   rows.sort((a,b)=>b.y-a.y).forEach(r=>out.push(r.it.sort((a,b)=>a.x-b.x).map(i=>i.s).join(" ").replace(/\s+/g," ").trim()))}
  return out}
 function parseCA24(L){
@@ -290,6 +334,41 @@ function parseMillennium(L){
   const m2=l.match(/^SALDO KOŃCOWE: ([\d.]+,\d{2}-?)/);if(m2)sal.push({bank:"Millennium",typ:sec,kw:plNum(m2[1]),data:dEnd})}
  const r=tx.map(t=>{const ex=t.extra.filter(x=>!/^(Z R-ku|Na R-k):/.test(x));const rk=t.extra.find(x=>/^(Z R-ku|Na R-k):/.test(x));
   return{bank:t.bank,data:t.data,typ:t.typ,kwota:t.kwota,opis:(ex.slice(0,2).join(" · ")||t.typ),kontr:ex[0]||""}});r.salda=sal;return r}
+function parseVeloPDF(L){
+ const tx=[];let cur=null;const AM="(-?\\d{1,3}(?:[ \\u00a0]\\d{3})*,\\d{2})";
+ const re=new RegExp("^(\\d{4})\\.(\\d\\d)\\.(\\d\\d) (\\d{4})\\.(\\d\\d)\\.(\\d\\d) ?(.*?) ?"+AM+" "+AM+"$");
+ const skip=/^(Infolinia|VeloBank S\.A\.|Rejestru Sądowego|numerem KRS|Rondo Ignacego|The Warsaw Hub|00-843|velobank\.pl|Kod BIC|Data Data|księgowania)/;
+ for(const l of L){if(/^(Obroty WN|Saldo końcowe)/.test(l)){cur=null;continue}
+  const m=l.match(re);if(m){cur={data:m[4]+"-"+m[5]+"-"+m[6],kwota:plNum(m[8]),txt:m[7]};tx.push(cur);continue}
+  if(!cur||skip.test(l))continue;cur.txt+=" "+l}
+ const out=tx.map(t=>{const s=t.txt.replace(/\s+/g," ").trim();
+  const typ=(s.match(/^(Przelew (?:wychodzący|przychodzący) (?:wewnętrzny|zewnętrzny)|Operacja kartą|[^:]+?)(?= Odbiorca:| Na rachunek:| Z rachunku:| \d{4} xxxx|$)/)||[,""])[1];
+  const tyt=(s.match(/Tytułem: (.*)$/)||[,""])[1].trim();
+  let kontr=(s.match(/Odbiorca: (.*?)(?: Tytułem:|$)/)||s.match(/na rzecz: (.*?)(?: Tytułem:|$)/i)||[,""])[1].trim();
+  const karta=s.match(/PLN w ([^,]+)/);if(karta)kontr=karta[1].trim();
+  const przel=/^Przelew/.test(typ)&&!/^BLIK/.test(tyt);
+  return{bank:"VeloBank",data:t.data,typ:typ||"Operacja",kwota:t.kwota,opis:[kontr||typ,przel?tyt:""].filter(Boolean).join(" · "),tytul:tyt,kontr}});
+ const sk=L.find(l=>/^Saldo końcowe/.test(l));const ok=(L.find(l=>/za okres od/.test(l))||"").match(/do (\d{4})\.(\d\d)\.(\d\d)/);
+ out.salda=sk?[{bank:"VeloBank",typ:"biez",kw:plNum(sk.replace(/^Saldo końcowe/,"")),data:ok?ok[1]+"-"+ok[2]+"-"+ok[3]:(tx[tx.length-1]?.data||"")}]:[];return out}
+function parseINGPDF(pages){
+ const tx=[];const sal={};const isAm=s=>/^-?\d{1,3}(?: \d{3})*,\d{2} [A-Z]{3}$/.test(s);
+ for(const it of pages){const hk=it.find(i=>i.s==="Kwota");const ft=it.find(i=>/^Dokument ma charakter/.test(i.s));if(!hk)continue;
+  const body=it.filter(i=>i.y<hk.y-4&&(!ft||i.y>ft.y+4));
+  const an=body.filter(i=>i.x>=420&&i.x<512&&isAm(i.s)).sort((a,b)=>b.y-a.y);if(!an.length)continue;
+  const bl=an.map(a=>({a,it:[]}));
+  body.forEach(i=>{let best=bl[0],d=1e9;bl.forEach(b=>{const dd=Math.abs(b.a.y-i.y);if(dd<d){d=dd;best=b}});best.it.push(i)});
+  for(const b of bl){const col=(x0,x1)=>b.it.filter(i=>i.x>=x0&&i.x<x1).sort((p,q)=>q.y-p.y||p.x-q.x).map(i=>i.s);
+   const dates=col(0,95),kontr=col(95,212),tyt=col(212,298),det=col(298,420),kon=col(512,999);
+   if(!/ PLN$/.test(b.a.s))continue;
+   const konto=kon.filter(s=>!isAm(s)).join(" ");const sald=kon.find(isAm);
+   if(dates[1]==="-"||!det.some(s=>/^Nr tr\.:/.test(s)))continue;
+   const d=(dates[0]||"").match(/(\d\d)\.(\d\d)\.(\d{4})/);if(!d)continue;const data=d[3]+"-"+d[2]+"-"+d[1];
+   const typ=det[0]||"";const kontrTxt=kontr.filter(s=>!/^\d{10,}$/.test(s)).join(" ");const kFirst=kontr[0]||"";
+   const tytTxt=tyt.filter(s=>!/^(Nr karty|Nr transakcji|Nr zwrotu|\d{6,}$|\d\d\.\d\d\.\d{4}$)/.test(s)).join(" ").replace(/\s+/g," ").trim();
+   const przel=/PRZELEW|P\.BLIK/.test(typ);
+   if(sald&&!sal[konto])sal[konto]={bank:"ING",typ:/oszcz/i.test(konto)?"oszcz":"biez",kw:plNum(sald.replace(/ PLN$/,"")),data};
+   tx.push({bank:"ING",data,typ:przel?"PRZELEW":(tyt[0]||typ),kwota:plNum(b.a.s.replace(/ [A-Z]{3}$/,"")),opis:przel?[kFirst,tytTxt].filter(Boolean).join(" · "):kFirst,tytul:tytTxt,kontr:kontrTxt})}}
+ tx.salda=Object.values(sal);return tx}
 function splitCsv(line,sep){const out=[];let cur="",q=false;for(let i=0;i<line.length;i++){const c=line[i];
  if(c==='"'){if(q&&line[i+1]==='"'){cur+='"';i++}else q=!q}else if(c===sep&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out.map(s=>s.trim())}
 function parseING(text){
@@ -311,7 +390,7 @@ const REGULY=[
  [/KREDYTU NR 107638|GNB SPÓŁKA/i,"sta_hipotek"],[/SPŁATA ZADŁUŻENIA KARTY|SPŁATA KARTY|SPLATA KARTY/i,"sta_kartakredytowaing"],
  [/WŁASN|WLASN|PRZELEW WŁASNY|WPŁATOMAT|SPŁATA KARTY|SPLATA KARTY|OSZCZĘDNOŚCI$/i,"__T"],
  [/ALIOR BANK BLIK/i,"sta_rata346z"],[/SPŁATA RATY KREDYTU|^CA24 · SPLATA/i,"sta_rata129z"],
- [/TAURON/i,"sta_prad"],[/24\.PLAY\.PL/i,"sta_internettv"],[/DOLADOWANIA\.PLAY/i,"sta_telefonmoj"],[/PREMIUMMOBILE/i,"sta_telefonmeza"],
+ [/TAURON/i,"sta_prad"],[/24\.PLAY\.PL/i,"sta_internettv"],[/DOLADOWANIA\.PLAY/i,"sta_telefonmoj"],[/PREMIUMMOB/i,"sta_telefonmeza"],
  [/FITNESS|XTREME FIT/i,"sta_siownia"],[/CDA PL/i,"sta_cda"],[/PLAYSTATION/i,"sta_playstation"],[/NETFLIX/i,"sta_netflix"],[/DISNEY/i,"sta_disney"],
  [/HBO|MAX\.COM/i,"sta_hbo"],[/AMAZON|PRIME VIDEO/i,"sta_prime"],[/FITATU/i,"sta_fitatu"],[/FUNDACJ/i,"sta_fundacje"],
  [/APTEKA|DOZ |ZIKO|LEKOSFERA/i,"zdr_leki"],[/SZPITAL|LUX ?MED|MEDICOVER|PRZYCHODNIA|ENEL-MED/i,"zdr_wizytylekarskie"],
@@ -352,13 +431,15 @@ async function czytajPlik(f){
  if(/\.pdf$/i.test(f.name)||new TextDecoder().decode(buf.slice(0,5))==="%PDF-"){
   if(!PDFJS){PDFJS=await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs");PDFJS.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.mjs"}
   const L=await pdfLines(PDFJS,new Uint8Array(buf));const all=L.join("\n");
+  if(L.some(l=>/^Lista transakcji$/.test(l))&&/ING Bank Śląski S\.A\. z siedzibą/.test(all))return parseINGPDF(L.pages);
+  if(L.some(l=>/^Wyciąg za okres od \d{4}\.\d\d\.\d\d/.test(l))&&/VeloBank S\.A\. z siedzibą/.test(all))return parseVeloPDF(L);
   if(/Credit Agricole/i.test(all))return parseCA24(L);if(/millennium/i.test(all))return parseMillennium(L);return null}
  let txt=new TextDecoder("utf-8").decode(buf);if(txt.includes("\uFFFD"))txt=new TextDecoder("windows-1250").decode(buf);
  if(/Data księgowania,Data operacji/.test(txt))return parseVelo(txt);
  if(/"Data transakcji"/.test(txt))return parseING(txt);return null}
 
 // ================= stan =================
-const S={user:null,tab:"start",fin:"plan",miesiac:dzisM(),rok:new Date().getFullYear(),
+const S={user:null,tab:"kalendarz",fin:"plan",miesiac:dzisM(),rok:new Date().getFullYear(),
  plan:{},ust:{konta:[],cele:[]},zob:[],salda:{},wydatki:[],wydRok:[],zakupy:[],wydarzenia:[],
  edit:{},formWyd:false,calM:dzisM(),calSel:iso(new Date()),imp:[],impSalda:[],impInfo:"",reguly:{},rokFull:false,rokEdit:false,spiz:[]};
 let unsubs=[],unsubW=null,unsubWR=null;
@@ -416,7 +497,8 @@ async function seed(){
    {id:"alim",nazwa:"Alimenty",rata:500,wszystkich:0,koniec:"",dzien:10}]});
   for(const y of Object.keys(SEED)){ if(!(await getDoc(doc(db,"plan",y))).exists()) b.set(doc(db,"plan",y),SEED[y]); }
   await b.commit();
- } else await migruj();
+ }
+ await migruj();
 }
 const SPIZ=["Płyn do płukania","Szampon","Chusteczki","Worki na śmieci","Woda","Kawa","Herbata","Mleko","Ryż","Makaron","Kasza","Groch","Mąka","Mleko w proszku","Dżem","Czekolada",
  "Konserwy mięsne","Konserwy rybne","Kukurydza","Pomidory w puszce","Mrożone warzywa","Mrożone owoce","Miód","Bandaże","Plastry","Tabletki"];
@@ -433,6 +515,10 @@ async function migruj(){
   if(!z2.some(x=>x.id==="hip"))z2.push({id:"hip",nazwa:"Hipoteka (przelewa mama)",rata:2400,wszystkich:0,koniec:"",dzien:26});
   b.set(doc(db,"dom","zobowiazania"),{lista:z2});
  }
+ if(!d.kalSeed){const ev=(await getDocs(collection(db,"wydarzenia"))).docs.map(x=>x.data());
+  const md=x=>x.slice(5);[["Rocznica ślubu","2024-03-23","rocznica","O"],["Urodziny Moniki","1990-10-30","urodziny","M"],["Urodziny Illi","1990-04-14","urodziny","I"]]
+   .forEach(([tt,dd,ty,os])=>{if(!ev.some(e=>e.coRok&&e.data&&md(e.data)===md(dd)))b.set(doc(collection(db,"wydarzenia")),{tytul:tt,data:dd,doData:null,typ:ty,osoba:os,godzina:"",opis:"",coRok:true,kto:"auto",ts:serverTimestamp()})});
+  nowe.kalSeed=true;zm=true}
  if(!d.spizSeed){SPIZ.forEach((n,i)=>b.set(doc(db,"spizarnia","s"+i),{nazwa:n,mam:0,potrzeba:1,kol:i}));nowe.spizSeed=true;zm=true}
  if(zm){b.set(u,nowe);await b.commit()}
 }
@@ -452,7 +538,7 @@ function subWR(){if(unsubWR)unsubWR();unsubWR=onSnapshot(query(collection(db,"wy
 
 // ================= nawigacja / render =================
 function navR(){const n=document.getElementById("nav");
- n.innerHTML=[["start","🏠","tStart"],["finanse","💰","tFin"],["kalendarz","📅","tCal"],["zakupy","🛒","tShop"],["spiz","🥫","tSpiz"]]
+ n.innerHTML=[["kalendarz","📅","tCal"],["start","🏠","tStart"],["finanse","💰","tFin"],["zakupy","🛒","tShop"],["spiz","🥫","tSpiz"]]
   .map(([id,ic,k])=>`<button data-tab="${id}" class="${S.tab===id?"on":""}"><span>${ic}</span>${t(k)}</button>`).join("")}
 document.getElementById("nav").onclick=e=>{const b=e.target.closest("button[data-tab]");if(!b)return;S.tab=b.dataset.tab;navR();render();scrollTo(0,0)};
 
@@ -512,6 +598,7 @@ function start(){
  const day=new Date().getDate();const biez=m===dzisM();
  const platn=S.zob.filter(z=>!z.koniec||zobInfo(z).pozostalo>0).map(z=>({n:z.nazwa,d:num(z.dzien),k:z.rata})).sort((a,b)=>a.d-b.d);
  return `${mp()}
+ <button class="btn" style="width:100%;margin-bottom:12px" data-act="startWyd">${t("addExpense")}</button>
  <div class="card"><h2>${t("howWeStand")}</h2>
   ${ls?`<div class="muted">${t("onAccounts")} · ${mName(ls)}</div><div class="big">${zl(tot)}</div>
    ${delta!==null?`<div class="${delta<0?"neg":"pos"}" style="font-size:14px">${delta>=0?"▲":"▼"} ${zl(Math.abs(delta))} ${t("vsPrev")}</div>`:""}`:`<p class="muted">${t("noSaldo")}</p>`}</div>
@@ -542,15 +629,17 @@ function fPlan(){
  const grupy=GRUPY.map(g=>{const p=pm.poz.filter(x=>x.grupa===g.id);const s=sum(p.map(x=>x.kw));const body=p.map(x=>line(x,"p")).join("");
   if(!ed&&!s&&!body)return"";return `<div class="grp" style="border-color:${g.kolor}"><div class="gh"><span>${g[LANG]}</span><span>${zl(s)}</span></div>${body}
    ${ed?`<button class="btn light small" data-act="addPoz" data-g="${g.id}">${t("addItem")}</button>`:""}</div>`}).join("");
- const opts=GRUPY.map(g=>`<optgroup label="${esc(g[LANG])}">${pm.poz.filter(x=>x.grupa===g.id).map(x=>`<option value="${esc(x.id)}">${esc(x.nazwa)}</option>`).join("")}</optgroup>`).join("");
+ const opts=GRUPY.map(g=>`<optgroup label="${esc(g[LANG])}">${pm.poz.filter(x=>x.grupa===g.id).map(x=>`<option value="${esc(x.id)}" ${/jedzenie/.test(x.id)?"selected":""}>${esc(x.nazwa)}</option>`).join("")}</optgroup>`).join("");
  const listaW=[...S.wydatki].sort((a,b)=>(b.data||"").localeCompare(a.data||"")).map(w=>{const p=pm.poz.find(x=>x.id===w.pozycjaId);
-  return `<div class="row"><div><b>${zl(w.kwota)}</b> · ${esc(w.opis||"")}<div class="muted">${esc(p?p.nazwa:"?")} · ${esc(w.data||"")} · ${esc(w.kto||"")}</div></div><button class="x" data-act="delWyd" data-id="${w.id}">✕</button></div>`}).join("");
+  return `<div class="row"><div><b>${zl(w.kwota)}</b> · ${esc(w.opis||"")}<div class="muted">${w.zrodlo==="Gotówka"?"💵":"💳"} ${esc(p?p.nazwa:"?")} · ${esc(w.data||"")} · ${esc(w.zrodlo&&w.zrodlo!=="Gotówka"&&w.zrodlo!=="Karta"?w.zrodlo:"")} · ${esc(w.kto||"")}</div></div><button class="x" data-act="delWyd" data-id="${w.id}">✕</button></div>`}).join("");
  return `${mp()}${arkuszHTML()}
  <div class="card"><div class="stats"><div>${t("income")}<b>${zl(pm.P)}</b></div><div>${t("expenses")}<b>${zl(pm.W)}</b></div><div>${t("left")}<b class="${pm.P-pm.W<0?"neg":"pos"}">${zl(pm.P-pm.W)}</b></div></div>
   <p class="muted" style="margin:8px 0 0">${t("left")} = ${t("zostajeNote")}</p></div>
  <button class="btn" style="width:100%;margin-bottom:12px" data-act="openWyd">${t("addExpense")}</button>
  ${S.formWyd?`<div class="card"><h2>${t("newExpense")}<button class="x" data-act="closeWyd">✕</button></h2><div class="form"><select id="wPoz">${opts}</select>
-  <div class="two"><input id="wKw" inputmode="decimal" placeholder="${t("amount")}"><input id="wOp" placeholder="${t("desc")}"></div><button class="btn" data-act="saveWyd">${t("save")}</button></div></div>`:""}
+  <div class="two"><input id="wKw" inputmode="decimal" placeholder="${t("amount")}"><input id="wOp" placeholder="${t("desc")}"></div>
+  <div class="seg" style="margin:0">${[["Gotówka","💵 "+t("cashPay")],["Karta","💳 "+t("cardPay")]].map(([k,l])=>`<button data-act="wZr" data-v="${k}" class="${(S.wZr||"Gotówka")===k?"on":""}">${l}</button>`).join("")}</div>
+  <button class="btn" data-act="saveWyd">${t("save")}</button></div></div>`:""}
  <div class="card"><h2>${t("monthPlanTitle")}<span style="display:flex;gap:6px">${ed?`<button class="btn small" data-act="savePlan">${t("save")}</button>`:""}${S.ust.arkuszId?"":`<button class="btn light small" data-act="tog" data-k="plan">${ed?t("cancel"):t("edit")}</button>`}</span></h2>
   <div class="grp" style="border-color:var(--green)"><div class="gh"><span>${t("income")}</span><span>${zl(pm.P)}</span></div>${pm.przy.map(x=>line(x,"i")).join("")}
    ${ed?`<button class="btn light small" data-act="addPrz">${t("addIncome")}</button>`:""}</div>${grupy}
@@ -730,8 +819,17 @@ function najblizsze(n){
   const evs=evOnDay(k).filter(w=>!(w.doData&&k!==w.data&&i>0));
   const kiedy=i===0?t("today"):i===1?t("tomorrow"):t("inDays",{n:i});const dt=d.toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"short"});
   if(sw)out.push(`<div class="row"><span>${sw.wolne?"🇵🇱":"⭐"} ${esc(sw[LANG])}${LANG==="ru"?` <span class="muted">(${esc(sw.pl)})</span>`:""}<div class="muted">${dt}${sw.wolne?" · "+t("shopsClosed"):""}</div></span><span class="pill ${sw.wolne?"red":""}">${kiedy}</span></div>`);
-  evs.forEach(w=>out.push(`<div class="row"><span>${(TYPY[w.typ]?.[LANG]||"📌").split(" ")[0]} ${esc(w.tytul)}<div class="muted">${dt}${w.godzina?" · "+esc(w.godzina):""} · ${OSOBY[w.osoba]?.[LANG]||""}</div></span><span class="pill">${kiedy}</span></div>`));
+  evs.forEach(w=>out.push(`<div class="row"><span>${(TYPY[w.typ]?.[LANG]||"📌").split(" ")[0]} ${esc(w.tytul)}<div class="muted">${dt}${opisRaz(w,k)?" · "+opisRaz(w,k):""}${w.godzina?" · "+esc(w.godzina):""} · ${OSOBY[w.osoba]?.[LANG]||""}</div></span><span class="pill">${kiedy}</span></div>`));
  }return out.slice(0,n).join("")}
+function ktoryRaz(w,k){if(!w.coRok||!w.data)return 0;return +k.slice(0,4)-+w.data.slice(0,4)}
+function opisRaz(w,k){const n=ktoryRaz(w,k);if(n<=0)return"";
+ if(w.typ==="urodziny")return LANG==="ru"?n+" лет":n+". urodziny";
+ if(w.typ==="rocznica")return LANG==="ru"?n+"-я годовщина":n+". rocznica";return ""}
+function rocznice(n){const dz=new Date();dz.setHours(0,0,0,0);const out=[];
+ S.wydarzenia.filter(w=>w.coRok&&w.data).forEach(w=>{const[,mm,dd]=w.data.split("-").map(Number);let d=new Date(dz.getFullYear(),mm-1,dd);if(d<dz)d=new Date(dz.getFullYear()+1,mm-1,dd);
+  out.push({w,d,k:iso(d),ile:Math.round((d-dz)/864e5)})});
+ return out.sort((a,b)=>a.ile-b.ile).slice(0,n).map(({w,d,k,ile})=>{const r=opisRaz(w,k);const kiedy=ile===0?t("today"):ile===1?t("tomorrow"):t("inDays",{n:ile});
+  return `<div class="row"><span>${(TYPY[w.typ]?.[LANG]||"📌").split(" ")[0]} <b>${esc(w.tytul)}</b><div class="muted">${d.toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"long"})}${r?" · "+r:""}</div></span><span class="pill ${ile<=7?"red":""}">${kiedy}</span></div>`}).join("")}
 function kalendarz(){
  const[y,m]=S.calM.split("-").map(Number);const first=new Date(y,m-1,1);const startD=addD(first,-((first.getDay()+6)%7));
  const wd=[...Array(7)].map((_,i)=>addD(new Date(2024,0,1),i).toLocaleDateString(LOC(),{weekday:"short"}));
@@ -742,12 +840,12 @@ function kalendarz(){
   cells.push(`<button class="d ${d.getMonth()!==m-1?"out":""} ${k===today?"today":""} ${k===S.calSel?"sel":""} ${h?.wolne?"hol":""} ${d.getDay()===0?"sun":""}" data-act="day" data-k="${k}">
    <span class="n"><span>${d.getDate()}</span><span>${nh?"🛒":""}</span></span>
    ${h?`<span class="ev ${h.wolne?"hol":"imp"}">${esc(h[LANG])}</span>`:""}
-   ${evs.slice(0,3).map(w=>`<span class="ev" style="background:${OSOBY[w.osoba]?.k||"var(--o)"}">${(TYPY[w.typ]?.pl||"📌").split(" ")[0]} ${esc(w.tytul)}</span>`).join("")}</button>`)}
+   ${evs.slice(0,3).map(w=>`<span class="ev" style="background:${OSOBY[w.osoba]?.k||"var(--o)"}">${(TYPY[w.typ]?.pl||"📌").split(" ")[0]} ${esc(w.tytul)}${ktoryRaz(w,k)>0&&/urodziny|rocznica/.test(w.typ)?" ("+ktoryRaz(w,k)+")":""}</span>`).join("")}</button>`)}
  const sd=new Date(S.calSel+"T00:00:00");const s=swieta(sd.getFullYear()).dni[S.calSel];const sk=sklepy(sd);const se=evOnDay(S.calSel);
  const det=`<div class="card"><h2>${sd.toLocaleDateString(LOC(),{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</h2>
   ${s?`<div class="info"><b>${s.wolne?"🇵🇱":"⭐"} ${esc(s[LANG])}</b>${LANG==="ru"?`<div class="muted">${esc(s.pl)}</div>`:""}<div class="muted">${s.wolne?t("holiday"):t("important")}</div><div style="margin-top:4px">${esc(LANG==="ru"?s.oru:s.opl)}</div></div>`:""}
   ${sk?`<div class="info"><span class="pill ${sk.cls}">🛒 ${sk.txt}</span></div>`:""}
-  ${se.map(w=>`<div class="row"><span><b>${(TYPY[w.typ]?.[LANG]||"")} · ${esc(w.tytul)}</b><div class="muted">${OSOBY[w.osoba]?.[LANG]||""}${w.godzina?" · "+esc(w.godzina):""}${w.doData?" · "+esc(w.data)+" → "+esc(w.doData):""}${w.coRok?" · "+t("yearly"):""}</div>${w.opis?`<div>${esc(w.opis)}</div>`:""}<div class="muted">${t("addedBy")}: ${esc(w.kto||"")}</div></span><button class="x" data-act="delEv" data-id="${w.id}">✕</button></div>`).join("")}
+  ${se.map(w=>`<div class="row"><span><b>${(TYPY[w.typ]?.[LANG]||"")} · ${esc(w.tytul)}</b>${opisRaz(w,S.calSel)?` <span class="pill">${opisRaz(w,S.calSel)}</span>`:""}<div class="muted">${OSOBY[w.osoba]?.[LANG]||""}${w.godzina?" · "+esc(w.godzina):""}${w.doData?" · "+esc(w.data)+" → "+esc(w.doData):""}${w.coRok?" · "+t("yearly"):""}</div>${w.opis?`<div>${esc(w.opis)}</div>`:""}<div class="muted">${t("addedBy")}: ${esc(w.kto||"")}</div></span><button class="x" data-act="delEv" data-id="${w.id}">✕</button></div>`).join("")}
   ${!s&&!sk&&!se.length?`<p class="muted">${t("nothing")}</p>`:""}</div>`;
  const form=`<div class="card"><h2>${t("addToCal")}</h2><div class="form">
   <input id="kT" placeholder="${t("what")}">
@@ -760,7 +858,7 @@ function kalendarz(){
  <div class="cal">${wd.map(x=>`<div class="wd">${x}</div>`).join("")}${cells.join("")}</div>
  <div class="legend"><span><i style="background:var(--m)"></i>${OSOBY.M[LANG]}</span><span><i style="background:var(--i)"></i>${OSOBY.I[LANG]}</span><span><i style="background:var(--o)"></i>${OSOBY.O[LANG]}</span>
   <span><i style="background:var(--red-soft);border:1px solid var(--red)"></i>${t("holiday")}</span><span>🛒 ${t("shopsOpen")}</span></div>
- <div style="height:10px"></div>${det}${form}<div class="card"><h2>${t("upcoming")}</h2>${najblizsze(8)||`<p class="muted">${t("nothing")}</p>`}</div>`;
+ <div style="height:10px"></div>${det}<div class="card"><h2>${t("upcoming")}</h2>${najblizsze(8)||`<p class="muted">${t("nothing")}</p>`}</div><div class="card"><h2>🎉 ${t("anniv")}</h2>${rocznice(8)||`<p class="muted">${t("annivNone")}</p>`}</div>${form}`;
 }
 
 // ================= ZAKUPY =================
@@ -861,8 +959,10 @@ async function act(a,el){
   case "closeWyd":S.formWyd=false;render();break;
   case "saveWyd":{const kw=num(v("wKw"));if(!kw)return alert(t("enterAmount"));const pid=v("wPoz");const pm=planM(S.miesiac);const p=pm.poz.find(x=>x.id===pid);
    const data=S.miesiac===dzisM()?iso(new Date()):S.miesiac+"-01";
-   await addDoc(collection(db,"wydatki"),{miesiac:S.miesiac,pozycjaId:pid,grupa:p?.grupa||"",kwota:kw,opis:v("wOp"),kto:ktoTxt(),data,ts:serverTimestamp()});
+   await addDoc(collection(db,"wydatki"),{miesiac:S.miesiac,pozycjaId:pid,grupa:p?.grupa||"",kwota:kw,opis:v("wOp"),kto:ktoTxt(),data,zrodlo:S.wZr||"Gotówka",ts:serverTimestamp()});
    clr("wKw","wOp");S.formWyd=false;render();break}
+  case "wZr":S.wZr=el.dataset.v;render();break;
+  case "startWyd":S.tab="finanse";S.fin="plan";S.formWyd=true;S.miesiac=dzisM();S.rok=+S.miesiac.slice(0,4);subW();subWR();navR();render();scrollTo(0,0);q("#wKw")?.focus();break;
   case "delWyd":if(confirm(t("confirmDel")))await deleteDoc(doc(db,"wydatki",el.dataset.id));break;
   case "savePlan":{const[y,mm]=S.miesiac.split("-");const i=+mm-1;const p=planDoc(y);
    p.przychody.forEach(x=>{const e=q(`[data-i="${x.id}"]`);if(e){x.k=x.k||Array(12).fill(0);x.k[i]=num(e.value)}});
@@ -896,7 +996,7 @@ async function act(a,el){
   case "day":S.calSel=el.dataset.k;render();{const d=q("#kD");if(d)d.value=S.calSel}break;
   case "addEv":{const tt=v("kT"),d=v("kD");if(!tt||!d)return alert(t("enterNameDate"));
    await addDoc(collection(db,"wydarzenia"),{tytul:tt,data:d,doData:v("kDo")||null,typ:v("kTyp"),osoba:v("kOs"),godzina:v("kG"),opis:v("kN"),
-    coRok:q("#kR").checked,kto:ktoTxt(),ts:serverTimestamp()});clr("kT","kDo","kG","kN","kR");S.calSel=d;render();break}
+    coRok:q("#kR").checked||/^(urodziny|rocznica)$/.test(v("kTyp")),kto:ktoTxt(),ts:serverTimestamp()});clr("kT","kDo","kG","kN","kR");S.calSel=d;render();break}
   case "delEv":if(confirm(t("confirmDel")))await deleteDoc(doc(db,"wydarzenia",el.dataset.id));break;
   case "addZak":{const n=v("zN");if(!n)return;q("#zN").value="";await addDoc(collection(db,"zakupy"),{nazwa:n,kupione:false,kto:ktoTxt(),ts:serverTimestamp()});q("#zN")?.focus();break}
   case "kup":await updateDoc(doc(db,"zakupy",el.dataset.id),{kupione:el.checked});break;
